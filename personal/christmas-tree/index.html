@@ -470,11 +470,14 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     <div class="field wide">
       <label for="songSelect" data-i18n="Music">Music</label>
       <select id="songSelect">
-        <option value="jingle" data-i18n="Jingle Bells">Jingle Bells</option>
-        <option value="wish" data-i18n="We Wish You a Merry Christmas">We Wish You a Merry Christmas</option>
-        <option value="deck" data-i18n="Deck the Halls">Deck the Halls</option>
-        <option value="silent" data-i18n="Silent Night">Silent Night</option>
-        <option value="joy" data-i18n="Joy to the World">Joy to the World</option>
+        <option value="r-jingle" data-i18n="Jingle Bells">Jingle Bells</option>
+        <option value="r-wish" data-i18n="We Wish You a Merry Christmas">We Wish You a Merry Christmas</option>
+        <option value="r-joy" data-i18n="Joy to the World">Joy to the World</option>
+        <option value="r-noel" data-i18n="The First Noel">The First Noel</option>
+        <option value="r-silent" data-i18n="Silent Night (choir)">Silent Night (choir)</option>
+        <option value="r-hark" data-i18n="Hark! The Herald Angels Sing (choir)">Hark! The Herald Angels Sing (choir)</option>
+        <option value="r-tree" data-i18n="O Christmas Tree (choir)">O Christmas Tree (choir)</option>
+        <option value="r-deck" data-i18n="Deck the Halls (choir)">Deck the Halls (choir)</option>
         <option value="all" data-i18n="Play all carols">Play all carols</option>
         <option value="own" data-i18n="My own music file…">My own music file…</option>
       </select>
@@ -532,13 +535,13 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     "Festive mix": "节日混色", "Metallic gold": "金属金", "Fluorescent green": "荧光绿", "Christmas red": "圣诞红", "Ice blue": "冰蓝",
     "Custom": "自定义", "Custom particle colour": "自定义粒子颜色", "View": "视图", "Scatter": "散开", "Shape": "图案", "Gather": "收拢",
     "Music": "音乐", "Jingle Bells": "铃儿响叮当", "We Wish You a Merry Christmas": "我们祝你圣诞快乐", "Deck the Halls": "装饰大厅",
-    "Silent Night": "平安夜", "Joy to the World": "普世欢腾", "Play all carols": "连续播放全部", "My own music file…": "使用我自己的音乐…",
+    "Silent Night": "平安夜", "Joy to the World": "普世欢腾", "The First Noel": "第一个圣诞节", "Silent Night (choir)": "平安夜（合唱）", "Hark! The Herald Angels Sing (choir)": "听啊，天使高声唱（合唱）", "O Christmas Tree (choir)": "圣诞树（合唱）", "Deck the Halls (choir)": "装饰大厅（合唱）", "Couldn't load the recording, so the bell version is playing.": "录音加载失败，先播放钟声版。", "Loading music…": "正在加载音乐…", "Play all carols": "连续播放全部", "My own music file…": "使用我自己的音乐…",
     "Enable hand control": "开启手势控制", "Disable hand control": "关闭手势控制", "Play Christmas music": "播放圣诞音乐",
     "Pause Christmas music": "暂停圣诞音乐", "Add family photos": "添加照片", "Clear photos": "清空照片", "Save card": "保存贺卡",
     "Copy link": "复制链接", "Fullscreen": "全屏", "Exit fullscreen": "退出全屏", "Hide": "收起", "Controls": "控制台",
     "Drag to rotate. Click a photo to open it.": "拖动可旋转，点击照片可放大。",
     "Open hand: all exhibits visible": "张开手掌：显示全部照片", "Fist: one object": "握拳：粒子收拢",
-    "Hand control on: show your palm, pinch to open a photo": "手势已开启：张开手掌，捏合手指打开照片",
+    "Hand control on: show your palm, pinch to open a photo": "手势已开启：张开手掌，捏合手指打开照片", "Half-closed hand: shape": "半握拳：显示图案",
     "Scatter: all exhibits visible": "散开：显示全部照片", "Gather: one object": "收拢：合成一个光球",
     "Shape view. Drag to rotate, click a photo.": "图案视图：拖动旋转，点击照片放大。",
     "3D view unavailable": "无法显示 3D 画面", "Add a photo first.": "请先添加照片。", "Pinch: add a photo first": "捏合：请先添加照片",
@@ -568,8 +571,8 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     "A card for you": "给你的贺卡"
   };
   var HINTS = {
-    en: "Keys: S scatter · G gather · N shape · ← → rotate · P open photo. Hand: pinch to open a photo, pinch again for the next, open palm to go back. In a photo, wave left for next, right for previous.",
-    zh: "键盘：S 散开 · G 收拢 · N 图案 · ← → 旋转 · P 打开照片。手势：捏合拇指和食指打开照片，再捏一次看下一张，张开手掌返回。看照片时向左挥手下一张，向右挥手上一张。"
+    en: "Keys: S scatter · G gather · N shape · ← → rotate · P open photo. Hand: open wide to scatter, half-close for the shape, fist to gather. Pinch to open a photo, pinch again for the next, open palm to go back. In a photo, wave left for next, right for previous. Music: U.S. Air Force Band recordings (public domain) via Wikimedia Commons.",
+    zh: "键盘：S 散开 · G 收拢 · N 图案 · ← → 旋转 · P 打开照片。手势：张开手掌散开，半握拳显示图案，握拳收拢。捏合拇指和食指打开照片，再捏一次看下一张，张开手掌返回。看照片时向左挥手下一张，向右挥手上一张。音乐：美国空军乐队录音（公版），来自 Wikimedia Commons。"
   };
   var DEFAULTS = {
     en: { title: "A Christmas Glow for Mum and Dad", to: "Mum and Dad",
@@ -1099,7 +1102,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
   var amt = { open: 0, gather: 0, tree: 1, intro: 0 };
   var segBtns = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
   var MODE_TEXT = {
-    hand: { open: "Open hand: all exhibits visible", fist: "Fist: one object", idle: "Hand control on: show your palm, pinch to open a photo" },
+    hand: { open: "Open hand: all exhibits visible", fist: "Fist: one object", idle: "Half-closed hand: shape" },
     manual: { open: "Scatter: all exhibits visible", fist: "Gather: one object", idle: "Shape view. Drag to rotate, click a photo." }
   };
   var TONE = { open: "open", fist: "fist", idle: "gold" };
@@ -1454,6 +1457,49 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     }
   };
   var PLAYLIST = ["jingle", "wish", "deck", "silent", "joy"];
+  // Real recordings by the U.S. Air Force Band (public domain), streamed from Wikimedia Commons.
+  var WM = "https://upload.wikimedia.org/wikipedia/commons/";
+  var REC = {
+    "r-jingle": { name: "Jingle Bells", synth: "jingle", url: WM + "7/72/Jingle_Bells_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3" },
+    "r-wish": { name: "We Wish You a Merry Christmas", synth: "wish", url: WM + "6/65/We_Wish_You_a_Merry_Christmas_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3" },
+    "r-joy": { name: "Joy to the World", synth: "joy", url: WM + "f/f1/Joy_to_the_World_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3" },
+    "r-noel": { name: "The First Noel", synth: "silent", url: WM + "2/23/The_First_Noel_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3" },
+    "r-silent": { name: "Silent Night (choir)", synth: "silent", url: WM + "8/8e/Silent_Night_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3" },
+    "r-hark": { name: "Hark! The Herald Angels Sing (choir)", synth: "joy", url: WM + "e/ee/Hark_the_Herald_Angels_Sing_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3" },
+    "r-tree": { name: "O Christmas Tree (choir)", synth: "deck", url: WM + "3/30/O_Tannenbaum_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3" },
+    "r-deck": { name: "Deck the Halls (choir)", synth: "deck", url: WM + "8/8a/Deck_the_Halls_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3" }
+  };
+  var REC_ORDER = ["r-jingle", "r-wish", "r-joy", "r-noel", "r-silent", "r-hark", "r-tree", "r-deck"];
+  var recAudio = new Audio();
+  recAudio.preload = "none"; recAudio.volume = 0.55;
+  var recKey = null, synthFallback = null;
+  function recFor(choice) { return choice === "all" ? REC_ORDER[audio.playlistPos % REC_ORDER.length] : (REC[choice] ? choice : null); }
+  function playRecording(key) {
+    recKey = key;
+    var r = REC[key];
+    recAudio.loop = songSelect.value !== "all";
+    if (recAudio.getAttribute("data-key") !== key) { recAudio.src = r.url; recAudio.setAttribute("data-key", key); }
+    setStatus("Loading music…", "ice");
+    return recAudio.play().then(function () {
+      audio.playing = true; audio.started = true; setMusicLabel(true);
+      setStatus(L("Now playing: ") + L(r.name), "gold");
+    });
+  }
+  recAudio.addEventListener("ended", function () {
+    if (songSelect.value !== "all" || !audio.playing) return;
+    audio.playlistPos++;
+    playRecording(recFor("all")).catch(function () { /* handled by error */ });
+  });
+  recAudio.addEventListener("error", function () {
+    if (!recKey || !audio.playing && !recAudio.getAttribute("data-key")) return;
+    // network blocked or offline: fall back to the bell version of the same tune
+    var fb = REC[recKey] ? REC[recKey].synth : "jingle";
+    recAudio.removeAttribute("data-key");
+    recKey = null; audio.playing = false;
+    synthFallback = fb;
+    setStatus("Couldn't load the recording, so the bell version is playing.", "warn");
+    playSynth();
+  });
   function noteFreq(n, tr) {
     var m = /^([A-G])(#|b)?(-?\d)$/.exec(n); if (!m) return 0;
     var semis = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
@@ -1532,7 +1578,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
   var loopStart = 0;
   function currentChoice() { return songSelect.value; }
   function loadSongFor(choice) {
-    var key = choice === "all" ? PLAYLIST[audio.playlistPos % PLAYLIST.length] : choice;
+    var key = synthFallback || (choice === "all" ? PLAYLIST[audio.playlistPos % PLAYLIST.length] : choice);
     audio.song = buildSong(SONGS[key] ? key : "jingle");
   }
   function schedule() {
@@ -1542,7 +1588,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
         // song finished: next song (play all) or the same song again
         loopStart += (song.total + 2) * song.beat;
         audio.idx = 0;
-        if (currentChoice() === "all") { audio.playlistPos++; loadSongFor("all"); song = audio.song; setStatus(L("Now playing: ") + L(song.name), "gold"); }
+        if (currentChoice() === "all" && !synthFallback) { audio.playlistPos++; loadSongFor("all"); song = audio.song; setStatus(L("Now playing: ") + L(song.name), "gold"); }
       }
       var ev = song.ev[audio.idx];
       var when = loopStart + ev.t * song.beat;
@@ -1567,6 +1613,17 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
         .catch(function () { setStatus("The browser blocked sound. Tap “Play Christmas music” to try again.", "warn"); });
       return;
     }
+    var rk = recFor(currentChoice());
+    if (rk) {
+      synthFallback = null;
+      playRecording(rk).catch(function (e) {
+        if (e && e.name === "NotAllowedError") setStatus("The browser blocked sound. Tap “Play Christmas music” to try again.", "warn");
+      });
+      return;
+    }
+    playSynth();
+  }
+  function playSynth() {
     if (!ensureAudio()) return;
     var resume = audio.ctx.state === "suspended" ? audio.ctx.resume() : Promise.resolve();
     resume.then(function () {
@@ -1589,6 +1646,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     if (!audio.playing) return;
     audio.playing = false;
     ownAudio.pause();
+    recAudio.pause();
     if (audio.ctx) {
       clearInterval(audio.timer);
       audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
@@ -1618,7 +1676,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
   musicInput.addEventListener("change", function () {
     var f = musicInput.files && musicInput.files[0];
     musicInput.value = "";
-    if (!f) { if (!ownMusic) songSelect.value = "jingle"; return; }
+    if (!f) { if (!ownMusic) songSelect.value = "r-jingle"; return; }
     if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|flac)$/i.test(f.name)) { setStatus("That file isn't an audio file. Try an MP3.", "warn"); return; }
     ownMusic && (ownMusic.file = null);
     setOwnMusic(URL.createObjectURL(f), f.name);
@@ -1643,7 +1701,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
   var hand = {
     on: false, starting: false, stream: null, hands: null, busy: false, lastSend: 0,
     seen: false, lastSeen: -99, raw: null, rawCount: 0, x: 0.5, y: 0.5, sx: 0.5, sy: 0.5, roll: 0, sroll: 0,
-    pinchArmed: true, lastPinch: -99, pinchIdx: -1, lbOpenedAt: -99, openSince: -1, lastSwipe: -99, trail: []
+    pinchArmed: true, open01: null, lastPinch: -99, pinchIdx: -1, lbOpenedAt: -99, openSince: -1, lastSwipe: -99, trail: []
   };
   function loadScript(src, timeoutMs) {
     return new Promise(function (resolve, reject) {
@@ -1690,7 +1748,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     loadScript(MP_BASE + "hands.js", 20000).then(function () {
       if (!hand.hands) {
         hand.hands = new window.Hands({ locateFile: function (f) { return MP_BASE + f; } });
-        hand.hands.setOptions({ maxNumHands: 1, modelComplexity: isSmall ? 0 : 1, minDetectionConfidence: 0.6, minTrackingConfidence: 0.5 });
+        hand.hands.setOptions({ maxNumHands: 1, modelComplexity: isSmall ? 0 : 1, minDetectionConfidence: 0.55, minTrackingConfidence: 0.4 });
         hand.hands.onResults(onHandResults);
       }
       return withTimeout(hand.hands.initialize ? hand.hands.initialize() : Promise.resolve(), 30000);
@@ -1706,7 +1764,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
         handBtn.disabled = false;
         camBox.hidden = false;
         handLabel(true);
-        setStatus(MODE_TEXT.hand.idle, "ice");
+        setStatus("Hand control on: show your palm, pinch to open a photo", "ice");
       });
     }).catch(function (err) {
       var name = err && err.name, msg;
@@ -1766,10 +1824,9 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     var lm = res && res.multiHandLandmarks && res.multiHandLandmarks[0];
     var now = clock.elapsedTime;
     if (!lm) {
-      hand.trail.length = 0;
       if (hand.seen && now - hand.lastSeen > 1.2) {
         hand.seen = false; cursorEl.hidden = true;
-        if (mode !== "idle") setMode("idle", "hand"); else setStatus(MODE_TEXT.hand.idle, "ice");
+        hand.open01 = null; if (mode !== "idle") setMode("idle", "hand"); setStatus("Hand control on: show your palm, pinch to open a photo", "ice");
       }
       return;
     }
@@ -1784,12 +1841,18 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     hand.roll = -Math.atan2(vy, vx);
     // short history of palm x for swipe detection
     hand.trail.push({ t: now, x: hand.x });
-    while (hand.trail.length && now - hand.trail[0].t > 0.4) hand.trail.shift();
+    while (hand.trail.length && now - hand.trail[0].t > 0.35) hand.trail.shift();
     var xs = hand.trail.map(function (p) { return p.x; });
     var range = xs.length ? Math.max.apply(null, xs) - Math.min.apply(null, xs) : 0;
 
     var raw = classify(lm);
     if (raw === hand.raw) hand.rawCount++; else { hand.raw = raw; hand.rawCount = 1; }
+    // continuous openness: 0 = tight fist, ~0.5 = half-closed (shape), 1 = wide open
+    var ratio = 0, fi = [[8, 5], [12, 9], [16, 13], [20, 17]];
+    fi.forEach(function (f) { ratio += d2(lm[f[0]], lm[0]) / Math.max(1e-4, d2(lm[f[1]], lm[0])); });
+    ratio /= 4;
+    var openness = Math.max(0, Math.min(1, (ratio - 1.1) / (1.85 - 1.1)));
+    if (raw !== "pinch") hand.open01 = hand.open01 == null ? openness : hand.open01 + (openness - hand.open01) * 0.35;
     var stable = hand.rawCount >= 3;
     cursorEl.classList.toggle("fist", raw === "fist" || raw === "pinch");
 
@@ -1803,9 +1866,10 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
 
     if (!lightbox.hidden) {
       // swipe: fast horizontal wave of the open palm
-      if (raw !== "fist" && hand.trail.length > 3 && now - hand.lastSwipe > 0.9 && now - hand.lbOpenedAt > 0.5) {
-        var dx = hand.trail[hand.trail.length - 1].x - hand.trail[0].x;
-        if (Math.abs(dx) > 0.2) {
+      if (raw !== "fist" && raw !== "pinch" && hand.trail.length > 2 && now - hand.lastSwipe > 0.7 && now - hand.lbOpenedAt > 0.4) {
+        var first = hand.trail[0], last = hand.trail[hand.trail.length - 1];
+        var dx = last.x - first.x, speed = Math.abs(dx) / Math.max(0.05, last.t - first.t);
+        if (Math.abs(dx) > 0.11 && speed > 0.45) {
           hand.lastSwipe = now; hand.openSince = -1; hand.trail.length = 0;
           stepPhoto(dx < 0 ? 1 : -1);
           hand.pinchIdx = lbIndex;
@@ -1827,9 +1891,12 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     }
 
     if (now - lbClosedAt < 0.8) return;
-    if (stable && (raw === "fist" || raw === "open")) {
-      if (raw !== mode) setMode(raw, "hand");
-    }
+    // zones with hysteresis, only for the label and buttons; the particles follow open01 smoothly
+    var v = hand.open01, zone = mode;
+    if (v > 0.78 || (mode === "open" && v > 0.68)) zone = "open";
+    else if (v < 0.18 || (mode === "fist" && v < 0.28)) zone = "fist";
+    else if (v > 0.3 && v < 0.62) zone = "idle";
+    if (zone !== mode) setMode(zone, "hand");
   }
   var tmpV = new THREE.Vector3();
   function nearestPhotoToScreen(x, y, maxPx) {
@@ -1895,6 +1962,8 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     }
     if (CARD.music && typeof CARD.music.src === "string" && CARD.music.src.indexOf("data:audio/") === 0) {
       setOwnMusic(CARD.music.src, String(CARD.music.name || "Music"));
+    } else if (CARD.song && ({ jingle: 1, wish: 1, deck: 1, silent: 1, joy: 1 })[CARD.song]) {
+      songSelect.value = "r-" + CARD.song;
     } else if (CARD.song && songSelect.querySelector('option[value="' + CARD.song.replace(/"/g, "") + '"]') && CARD.song !== "own") {
       songSelect.value = CARD.song;
     }
@@ -2019,8 +2088,15 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
 
     var rm = reduceMotion;
     var ease = rm ? 6 : 2.6;
-    amt.open = damp(amt.open, mode === "open" ? 1 : 0, ease, dt);
-    amt.gather = damp(amt.gather, mode === "fist" ? 1 : 0, ease * 1.15, dt);
+    var tOpen = mode === "open" ? 1 : 0, tGather = mode === "fist" ? 1 : 0;
+    if (hand.on && hand.seen && hand.open01 != null && lightbox.hidden) {
+      var v01 = hand.open01;
+      tOpen = Math.max(0, Math.min(1, (v01 - 0.55) / 0.35));
+      tGather = Math.max(0, Math.min(1, (0.4 - v01) / 0.3));
+      tOpen = tOpen * tOpen * (3 - 2 * tOpen); tGather = tGather * tGather * (3 - 2 * tGather);
+    }
+    amt.open = damp(amt.open, tOpen, ease, dt);
+    amt.gather = damp(amt.gather, tGather, ease * 1.15, dt);
     amt.tree = damp(amt.tree, shapeName === "tree" ? 1 : 0, 3, dt);
     amt.intro = damp(amt.intro, 1, rm ? 8 : 1.4, dt);
     uniforms.uTime.value = t;
