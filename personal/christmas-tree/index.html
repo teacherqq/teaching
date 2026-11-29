@@ -183,7 +183,9 @@ input[type="color"] {
   cursor: pointer;
 }
 .seg button[aria-pressed="true"] { color: #08130e; background: linear-gradient(180deg, #ffe08a, var(--gold)); font-weight: 600; }
-.btns { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.btns #handBtn, .btns #musicBtn { grid-column: 1 / -1; }
+.btns .btn:not(#handBtn):not(#musicBtn) { font-size: 12px; padding: 7px 8px; gap: 6px; }
 .btn {
   font: inherit;
   font-size: 12.5px;
@@ -303,6 +305,61 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
   z-index: 1;
 }
 
+.card-head .msg {
+  margin: 10px 0 0;
+  max-width: 300px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+}
+.lang-btn {
+  flex: none;
+  font: inherit;
+  font-size: 11px;
+  color: var(--ice);
+  background: rgba(159, 227, 255, 0.08);
+  border: 1px solid rgba(159, 227, 255, 0.3);
+  border-radius: 999px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  outline: none;
+  resize: vertical;
+  min-height: 44px;
+}
+textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(242, 193, 78, 0.25); }
+.viewer .edit-only { display: none !important; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  transform: translateX(-50%);
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.45;
+  z-index: 11;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
 /* Phones: console becomes a collapsible bottom sheet */
 @media (max-width: 640px) {
   .card-head { max-width: calc(100vw - 36px); top: calc(env(safe-area-inset-top, 0px) + 14px); }
@@ -348,86 +405,97 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
 <div class="fallback" id="fallback" hidden></div>
 
 <header class="card-head">
-  <p class="eyebrow">Christmas Memory Tree</p>
+  <p class="eyebrow" data-i18n="Christmas Memory Tree">Christmas Memory Tree</p>
   <h1 id="cardTitle">A Christmas Glow for Mum and Dad</h1>
-  <p class="to">For <span id="cardTo">Mum and Dad</span>, with love</p>
+  <p class="to"><span data-i18n="For">For</span> <span id="cardTo">Mum and Dad</span><span data-i18n=", with love">, with love</span></p>
+  <p class="msg" id="cardMsg" hidden></p>
 </header>
 
-<aside class="panel" id="panel" aria-label="Card controls">
+<aside class="panel" id="panel" aria-label="Card controls" data-i18n-aria="Card controls">
   <div class="panel-top">
     <div class="status" id="status" data-tone="gold" role="status" aria-live="polite">
       <span class="dot" aria-hidden="true"></span><span id="statusText">Drag to rotate. Click a photo to open it.</span>
     </div>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="切换到中文">中文</button>
     <button class="panel-toggle" id="panelToggle" type="button" aria-expanded="true" aria-controls="panelBody">Hide</button>
   </div>
   <div class="panel-body" id="panelBody">
-    <div class="field wide">
-      <label for="titleInput">Card title</label>
+    <div class="field wide edit-only">
+      <label for="titleInput" data-i18n="Card title">Card title</label>
       <input type="text" id="titleInput" list="titleIdeas" maxlength="70" autocomplete="off" value="A Christmas Glow for Mum and Dad">
-      <datalist id="titleIdeas">
-        <option value="A Christmas Glow for Mum and Dad"></option>
-        <option value="A Christmas Gift for My Teacher"></option>
-        <option value="Merry Christmas, Grandma"></option>
-        <option value="To My Best Friend"></option>
-        <option value="Happy Holidays, My Best Friend"></option>
-      </datalist>
+      <datalist id="titleIdeas"></datalist>
     </div>
-    <div class="field wide">
-      <label for="toInput">Send to</label>
+    <div class="field wide edit-only">
+      <label for="toInput" data-i18n="Send to">Send to</label>
       <input type="text" id="toInput" list="toIdeas" maxlength="50" autocomplete="off" value="Mum and Dad">
-      <datalist id="toIdeas">
-        <option value="Mum and Dad"></option>
-        <option value="Grandma"></option>
-        <option value="My Teacher"></option>
-        <option value="My Best Friend"></option>
-        <option value="Someone Special"></option>
-      </datalist>
+      <datalist id="toIdeas"></datalist>
+    </div>
+    <div class="field wide edit-only">
+      <label for="msgInput" data-i18n="Christmas message">Christmas message</label>
+      <textarea id="msgInput" rows="2" maxlength="300" data-i18n-ph="Write a Christmas wish…" placeholder="Write a Christmas wish…"></textarea>
     </div>
     <div class="field">
-      <label for="shapeSelect">Particle shape</label>
+      <label for="shapeSelect" data-i18n="Particle shape">Particle shape</label>
       <select id="shapeSelect">
-        <option value="tree">Christmas Tree</option>
-        <option value="heart">Heart</option>
-        <option value="flower">Flower</option>
-        <option value="planet">Planet</option>
-        <option value="statue">Statue</option>
-        <option value="firework">Firework</option>
+        <option value="tree" data-i18n="Christmas Tree">Christmas Tree</option>
+        <option value="heart" data-i18n="Heart">Heart</option>
+        <option value="flower" data-i18n="Flower">Flower</option>
+        <option value="planet" data-i18n="Planet">Planet</option>
+        <option value="statue" data-i18n="Statue">Statue</option>
+        <option value="firework" data-i18n="Firework">Firework</option>
       </select>
     </div>
     <div class="field">
-      <label for="colourSelect">Particle colour</label>
+      <label for="colourSelect" data-i18n="Particle colour">Particle colour</label>
       <div class="row">
         <select id="colourSelect">
-          <option value="festive">Festive mix</option>
-          <option value="#f2c14e">Metallic gold</option>
-          <option value="#7cff4f">Fluorescent green</option>
-          <option value="#e0233c">Christmas red</option>
-          <option value="#9fe3ff">Ice blue</option>
-          <option value="custom">Custom</option>
+          <option value="festive" data-i18n="Festive mix">Festive mix</option>
+          <option value="#f2c14e" data-i18n="Metallic gold">Metallic gold</option>
+          <option value="#7cff4f" data-i18n="Fluorescent green">Fluorescent green</option>
+          <option value="#e0233c" data-i18n="Christmas red">Christmas red</option>
+          <option value="#9fe3ff" data-i18n="Ice blue">Ice blue</option>
+          <option value="custom" data-i18n="Custom">Custom</option>
         </select>
-        <input type="color" id="colourPick" value="#f2c14e" aria-label="Custom particle colour">
+        <input type="color" id="colourPick" value="#f2c14e" aria-label="Custom particle colour" data-i18n-aria="Custom particle colour">
       </div>
     </div>
     <div class="field wide">
-      <span class="label" id="viewLabel">View</span>
+      <span class="label" id="viewLabel" data-i18n="View">View</span>
       <div class="seg" role="group" aria-labelledby="viewLabel">
-        <button type="button" data-mode="open" aria-pressed="false">Scatter</button>
-        <button type="button" data-mode="idle" aria-pressed="true">Shape</button>
-        <button type="button" data-mode="fist" aria-pressed="false">Gather</button>
+        <button type="button" data-mode="open" aria-pressed="false" data-i18n="Scatter">Scatter</button>
+        <button type="button" data-mode="idle" aria-pressed="true" data-i18n="Shape">Shape</button>
+        <button type="button" data-mode="fist" aria-pressed="false" data-i18n="Gather">Gather</button>
       </div>
+    </div>
+    <div class="field wide">
+      <label for="songSelect" data-i18n="Music">Music</label>
+      <select id="songSelect">
+        <option value="jingle" data-i18n="Jingle Bells">Jingle Bells</option>
+        <option value="wish" data-i18n="We Wish You a Merry Christmas">We Wish You a Merry Christmas</option>
+        <option value="deck" data-i18n="Deck the Halls">Deck the Halls</option>
+        <option value="silent" data-i18n="Silent Night">Silent Night</option>
+        <option value="joy" data-i18n="Joy to the World">Joy to the World</option>
+        <option value="all" data-i18n="Play all carols">Play all carols</option>
+        <option value="own" data-i18n="My own music file…">My own music file…</option>
+      </select>
+      <input type="file" id="musicInput" accept="audio/*" hidden>
     </div>
     <div class="btns">
       <button class="btn primary" id="handBtn" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">✋</span><span>Enable hand control</span></button>
-      <button class="btn gold" id="photoBtn" type="button"><span class="ic" aria-hidden="true">＋</span><span>Add family photos</span></button>
       <button class="btn" id="musicBtn" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">♪</span><span>Play Christmas music</span></button>
+      <button class="btn gold edit-only" id="photoBtn" type="button"><span class="ic" aria-hidden="true">＋</span><span data-i18n="Add family photos">Add family photos</span></button>
+      <button class="btn edit-only" id="clearBtn" type="button"><span class="ic" aria-hidden="true">↺</span><span data-i18n="Clear photos">Clear photos</span></button>
+      <button class="btn gold edit-only" id="saveBtn" type="button"><span class="ic" aria-hidden="true">✦</span><span data-i18n="Save card">Save card</span></button>
+      <button class="btn edit-only" id="linkBtn" type="button"><span class="ic" aria-hidden="true">⎘</span><span data-i18n="Copy link">Copy link</span></button>
       <button class="btn" id="fsBtn" type="button"><span class="ic" aria-hidden="true">⤢</span><span>Fullscreen</span></button>
     </div>
     <input type="file" id="fileInput" accept="image/*" multiple hidden>
-    <p class="hint wide">Keys: <kbd>S</kbd> scatter · <kbd>G</kbd> gather · <kbd>N</kbd> shape · <kbd>←</kbd><kbd>→</kbd> rotate · <kbd>P</kbd> open photo</p>
+    <p class="hint wide" id="hint"></p>
   </div>
 </aside>
 
 <div class="sr-only" id="photoList" aria-label="Photos"></div>
+<div class="toast" id="toast" role="status" hidden></div>
 <div class="cam" id="cam" hidden><video id="video" playsinline muted></video></div>
 <div class="hand-cursor" id="handCursor" hidden aria-hidden="true"></div>
 
@@ -452,11 +520,101 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
   var reduceMotion = reduceMotionMQ.matches;
   if (reduceMotionMQ.addEventListener) reduceMotionMQ.addEventListener("change", function (e) { reduceMotion = e.matches; });
 
+  var PRISTINE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
   var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------------- Language (English / 中文) ---------------- */
+  var ZH = {
+    "Christmas Memory Tree": "圣诞记忆树", "For": "送给", ", with love": "，满怀爱意",
+    "Card controls": "贺卡控制台", "Card title": "贺卡标题", "Send to": "送给谁", "Christmas message": "圣诞祝福语",
+    "Write a Christmas wish…": "写下你的圣诞祝福…", "Particle shape": "粒子形状", "Christmas Tree": "圣诞树", "Heart": "爱心",
+    "Flower": "花朵", "Planet": "星球", "Statue": "天使雕像", "Firework": "烟花", "Particle colour": "粒子颜色",
+    "Festive mix": "节日混色", "Metallic gold": "金属金", "Fluorescent green": "荧光绿", "Christmas red": "圣诞红", "Ice blue": "冰蓝",
+    "Custom": "自定义", "Custom particle colour": "自定义粒子颜色", "View": "视图", "Scatter": "散开", "Shape": "图案", "Gather": "收拢",
+    "Music": "音乐", "Jingle Bells": "铃儿响叮当", "We Wish You a Merry Christmas": "我们祝你圣诞快乐", "Deck the Halls": "装饰大厅",
+    "Silent Night": "平安夜", "Joy to the World": "普世欢腾", "Play all carols": "连续播放全部", "My own music file…": "使用我自己的音乐…",
+    "Enable hand control": "开启手势控制", "Disable hand control": "关闭手势控制", "Play Christmas music": "播放圣诞音乐",
+    "Pause Christmas music": "暂停圣诞音乐", "Add family photos": "添加照片", "Clear photos": "清空照片", "Save card": "保存贺卡",
+    "Copy link": "复制链接", "Fullscreen": "全屏", "Exit fullscreen": "退出全屏", "Hide": "收起", "Controls": "控制台",
+    "Drag to rotate. Click a photo to open it.": "拖动可旋转，点击照片可放大。",
+    "Open hand: all exhibits visible": "张开手掌：显示全部照片", "Fist: one object": "握拳：粒子收拢",
+    "Hand control on: show your palm, pinch to open a photo": "手势已开启：张开手掌，捏合手指打开照片",
+    "Scatter: all exhibits visible": "散开：显示全部照片", "Gather: one object": "收拢：合成一个光球",
+    "Shape view. Drag to rotate, click a photo.": "图案视图：拖动旋转，点击照片放大。",
+    "3D view unavailable": "无法显示 3D 画面", "Add a photo first.": "请先添加照片。", "Pinch: add a photo first": "捏合：请先添加照片",
+    "Camera isn't available here. Drag to rotate and click photos instead.": "这里无法使用摄像头。可以拖动旋转、点击照片。",
+    "Fullscreen isn't allowed in this view.": "当前页面不允许全屏。", "Fullscreen isn't supported here.": "这个浏览器不支持全屏。",
+    "Loading hand tracking…": "正在加载手势识别…", "Waiting for camera permission…": "等待摄像头权限…",
+    "Music couldn't start in this browser.": "这个浏览器无法播放音乐。", "Music isn't supported in this browser.": "这个浏览器不支持音乐播放。",
+    "No images were selected.": "没有选择图片。", "Now playing: ": "正在播放：", "Open hand: back to the tree": "张开手掌：回到圣诞树",
+    "That file isn't an audio file. Try an MP3.": "这不是音频文件，请换一个 MP3。",
+    "That photo couldn't be read. Try a JPG or PNG.": "这张照片读不出来，请换 JPG 或 PNG。",
+    "The browser blocked sound. Tap “Play Christmas music” to try again.": "浏览器拦截了声音，请点「播放圣诞音乐」再试。",
+    "This music file can't be played here. Try an MP3.": "这个音乐文件无法播放，请换一个 MP3。",
+    "Wave left: next photo": "向左挥手：下一张", "Wave right: previous photo": "向右挥手：上一张",
+    "Hand control off. Use the mouse or keys.": "手势已关闭，可以用鼠标或键盘操作。",
+    "This preview can't use the camera. Download index.html and open it in Chrome to use hand control.": "预览页面无法使用摄像头。请下载 index.html 并用 Chrome 打开。",
+    "Camera permission was blocked. Allow the camera in the address bar, then try again.": "摄像头权限被拒绝。请在地址栏允许摄像头后再试。",
+    "No camera was found. You can still drag, click photos and use the View buttons.": "没有找到摄像头。仍可拖动、点击照片和使用视图按钮。",
+    "The camera is busy in another app. Close it and try again.": "摄像头正被其他程序占用，关闭后再试。",
+    "Hand tracking couldn't load. Check your internet connection. Mouse controls still work.": "手势识别加载失败，请检查网络。鼠标操作仍然可用。",
+    "Hand control couldn't start. Mouse controls still work.": "手势控制无法启动，鼠标操作仍然可用。",
+    "Close ✕": "关闭 ✕", "Previous photo": "上一张", "Next photo": "下一张",
+    "Sample image. Add your own with “Add family photos”.": "示例图片。点「添加照片」换成你自己的。",
+    "Photos cleared.": "照片已清空。", "Link copied. Photos aren't included in links; use Save card for photos.": "链接已复制。链接里没有照片，带照片请用「保存贺卡」。",
+    "Copy this link:": "请复制这条链接：", "Preparing your card…": "正在打包贺卡…",
+    "Card saved: ": "贺卡已保存：", "Send the file, or upload it to your site's cards folder to get a link.": "可以直接发送这个文件，或上传到网站的 cards 文件夹得到链接。",
+    "Your browser blocked the download.": "浏览器拦截了下载。",
+    "A card for you": "给你的贺卡"
+  };
+  var HINTS = {
+    en: "Keys: S scatter · G gather · N shape · ← → rotate · P open photo. Hand: pinch to open a photo, pinch again for the next, open palm to go back. In a photo, wave left for next, right for previous.",
+    zh: "键盘：S 散开 · G 收拢 · N 图案 · ← → 旋转 · P 打开照片。手势：捏合拇指和食指打开照片，再捏一次看下一张，张开手掌返回。看照片时向左挥手下一张，向右挥手上一张。"
+  };
+  var DEFAULTS = {
+    en: { title: "A Christmas Glow for Mum and Dad", to: "Mum and Dad",
+          titles: ["A Christmas Glow for Mum and Dad", "A Christmas Gift for My Teacher", "Merry Christmas, Grandma", "To My Best Friend", "Happy Holidays, My Best Friend"],
+          tos: ["Mum and Dad", "Grandma", "My Teacher", "My Best Friend", "Someone Special"], fallbackTitle: "Merry Christmas", fallbackTo: "Someone Special" },
+    zh: { title: "给爸爸妈妈的圣诞之光", to: "爸爸妈妈",
+          titles: ["给爸爸妈妈的圣诞之光", "送给老师的圣诞礼物", "外婆，圣诞快乐", "给我最好的朋友", "节日快乐，我的好朋友"],
+          tos: ["爸爸妈妈", "外婆", "我的老师", "我最好的朋友", "特别的你"], fallbackTitle: "圣诞快乐", fallbackTo: "特别的你" }
+  };
+  var lang = "en";
+  function L(s) { return lang === "zh" && ZH[s] != null ? ZH[s] : s; }
   var statusEl = $("status"), statusText = $("statusText");
   function setStatus(text, tone) {
-    statusText.textContent = text;
+    statusText.textContent = L(text);
     statusEl.setAttribute("data-tone", tone || "gold");
+  }
+  function fillList(id, items) {
+    var dl = $(id); while (dl.firstChild) dl.removeChild(dl.firstChild);
+    items.forEach(function (v) { var o = document.createElement("option"); o.value = v; dl.appendChild(o); });
+  }
+  var langHooks = [];
+  function applyLang(next, opts) {
+    var prev = lang;
+    lang = next === "zh" ? "zh" : "en";
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) { el.textContent = L(el.getAttribute("data-i18n")); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (el) { el.placeholder = L(el.getAttribute("data-i18n-ph")); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) { el.setAttribute("aria-label", L(el.getAttribute("data-i18n-aria"))); });
+    $("langBtn").textContent = lang === "zh" ? "EN" : "中文";
+    $("langBtn").setAttribute("aria-label", lang === "zh" ? "Switch to English" : "切换到中文");
+    $("hint").textContent = HINTS[lang];
+    $("lbClose").textContent = L("Close ✕");
+    $("lbPrev").setAttribute("aria-label", L("Previous photo"));
+    $("lbNext").setAttribute("aria-label", L("Next photo"));
+    fillList("titleIdeas", DEFAULTS[lang].titles);
+    fillList("toIdeas", DEFAULTS[lang].tos);
+    // swap untouched example text into the new language
+    if (!(opts && opts.keepText) && prev !== lang) {
+      var pi = DEFAULTS[prev].titles.indexOf(titleInput.value.trim());
+      if (pi >= 0) titleInput.value = DEFAULTS[lang].titles[pi];
+      var ti = DEFAULTS[prev].tos.indexOf(toInput.value.trim());
+      if (ti >= 0) toInput.value = DEFAULTS[lang].tos[ti];
+    }
+    langHooks.forEach(function (fn) { fn(); });
+    store("cmt-lang", lang);
   }
 
   function store(key, val) {
@@ -464,23 +622,57 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
     return null;
   }
 
-  /* ---------------- Title & recipient (textContent only) ---------------- */
-  var titleInput = $("titleInput"), toInput = $("toInput");
-  var savedTitle = store("cmt-title"), savedTo = store("cmt-to");
-  if (savedTitle) titleInput.value = savedTitle;
-  if (savedTo) toInput.value = savedTo;
+  /* ---------------- Card data: saved card file or shared link ---------------- */
+  var CARD = null, VIEWER = false;
+  try {
+    var cd = document.getElementById("cardData");
+    if (cd) { CARD = JSON.parse(cd.textContent); VIEWER = true; }
+  } catch (e) { CARD = null; }
+  if (!CARD) {
+    try {
+      var qp = new URLSearchParams(location.search);
+      if (qp.get("title") || qp.get("to") || qp.get("msg")) {
+        CARD = { title: qp.get("title") || "", to: qp.get("to") || "", msg: qp.get("msg") || "", lang: qp.get("lang") || "",
+                 shape: qp.get("shape") || "", colour: qp.get("colour") || "", song: qp.get("song") || "", photos: [] };
+        VIEWER = true;
+      }
+    } catch (e) { /* ignore */ }
+  }
+  if (VIEWER) document.body.classList.add("viewer");
+
+  /* ---------------- Title, recipient & message (textContent only) ---------------- */
+  var titleInput = $("titleInput"), toInput = $("toInput"), msgInput = $("msgInput");
+  if (CARD) {
+    titleInput.value = String(CARD.title || "").slice(0, 70);
+    toInput.value = String(CARD.to || "").slice(0, 50);
+    msgInput.value = String(CARD.msg || "").slice(0, 300);
+  } else {
+    var savedTitle = store("cmt-title"), savedTo = store("cmt-to"), savedMsg = store("cmt-msg");
+    if (savedTitle) titleInput.value = savedTitle;
+    if (savedTo) toInput.value = savedTo;
+    if (savedMsg) msgInput.value = savedMsg;
+  }
   function syncText() {
-    var t = titleInput.value.trim() || "Merry Christmas";
-    var to = toInput.value.trim() || "Someone Special";
+    var t = titleInput.value.trim() || DEFAULTS[lang].fallbackTitle;
+    var to = toInput.value.trim() || DEFAULTS[lang].fallbackTo;
+    var msg = msgInput.value.trim();
     $("cardTitle").textContent = t;
     $("cardTo").textContent = to;
-    document.title = t + " · Christmas Memory Tree";
-    store("cmt-title", titleInput.value);
-    store("cmt-to", toInput.value);
+    $("cardMsg").textContent = msg;
+    $("cardMsg").hidden = !msg;
+    document.title = t + " · " + L("Christmas Memory Tree");
+    if (!VIEWER) {
+      store("cmt-title", titleInput.value);
+      store("cmt-to", toInput.value);
+      store("cmt-msg", msgInput.value);
+    }
   }
   titleInput.addEventListener("input", syncText);
   toInput.addEventListener("input", syncText);
-  syncText();
+  msgInput.addEventListener("input", syncText);
+  langHooks.push(syncText);
+  var startLang = (CARD && CARD.lang) || store("cmt-lang") || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+  $("langBtn").addEventListener("click", function () { applyLang(lang === "zh" ? "en" : "zh"); });
 
   /* ---------------- Mobile panel toggle ---------------- */
   var panel = $("panel"), panelToggle = $("panelToggle");
@@ -488,9 +680,10 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
   function setPanel(open) {
     panel.classList.toggle("collapsed", !open);
     panelToggle.setAttribute("aria-expanded", String(open));
-    panelToggle.textContent = open ? "Hide" : "Controls";
+    panelToggle.textContent = L(open ? "Hide" : "Controls");
   }
   panelToggle.addEventListener("click", function () { setPanel(panel.classList.contains("collapsed")); });
+  langHooks.push(function () { setPanel(!panel.classList.contains("collapsed")); });
   if (smallMQ.matches) setPanel(false);
 
   /* ---------------- Three.js setup ---------------- */
@@ -906,7 +1099,7 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
   var amt = { open: 0, gather: 0, tree: 1, intro: 0 };
   var segBtns = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
   var MODE_TEXT = {
-    hand: { open: "Open hand: all exhibits visible", fist: "Fist: one object", idle: "Hand control on: show your palm" },
+    hand: { open: "Open hand: all exhibits visible", fist: "Fist: one object", idle: "Hand control on: show your palm, pinch to open a photo" },
     manual: { open: "Scatter: all exhibits visible", fist: "Gather: one object", idle: "Shape view. Drag to rotate, click a photo." }
   };
   var TONE = { open: "open", fist: "fist", idle: "gold" };
@@ -977,7 +1170,7 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
     var h = 1.05, w = h * card.aspect;
     if (w > 1.7) { w = 1.7; h = w / card.aspect; }
     sprite.renderOrder = 1;
-    var ph = { sprite: sprite, url: failed ? null : url, name: name, sample: !!sample, w: w, h: h, born: clock.elapsedTime, seed: rnd() * 10, lastOpen: -99 };
+    var ph = { sprite: sprite, img: failed ? null : img, url: failed ? null : url, name: name, sample: !!sample, w: w, h: h, born: clock.elapsedTime, seed: rnd() * 10, lastOpen: -99 };
     sprite.userData.photo = ph;
     photoGroup.add(sprite);
     photos.push(ph);
@@ -1008,7 +1201,7 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
       var b = document.createElement("button");
       b.type = "button";
       b.className = "btn";
-      b.textContent = "Open photo " + (i + 1) + ": " + ph.name;
+      b.textContent = (lang === "zh" ? "打开照片 " : "Open photo ") + (i + 1) + ": " + ph.name;
       b.addEventListener("click", function () { openPhoto(ph); });
       list.appendChild(b);
     });
@@ -1035,10 +1228,10 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
     }
     g.fillStyle = "#f2c14e"; g.textAlign = "center";
     g.font = "600 " + Math.round(w * 0.055) + "px Outfit, sans-serif";
-    g.fillText(["Sample photo", "Your memories here", "Add family photos"][kind], w / 2, h * 0.47);
+    g.fillText((lang === "zh" ? ["示例照片", "这里放你的回忆", "添加家人照片"] : ["Sample photo", "Your memories here", "Add family photos"])[kind], w / 2, h * 0.47);
     g.fillStyle = "rgba(234,246,239,0.8)";
     g.font = Math.round(w * 0.032) + "px Outfit, sans-serif";
-    g.fillText("Replaced when you add your own", w / 2, h * 0.47 + w * 0.06);
+    g.fillText(lang === "zh" ? "添加你的照片后会替换" : "Replaced when you add your own", w / 2, h * 0.47 + w * 0.06);
     return cv;
   }
 
@@ -1050,7 +1243,7 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
     if (!files.length) { setStatus("No images were selected.", "warn"); return; }
     removeSamples();
     var room = MAX_PHOTOS - photos.length;
-    if (room <= 0) { setStatus("The tree holds up to " + MAX_PHOTOS + " photos.", "warn"); return; }
+    if (room <= 0) { setStatus(lang === "zh" ? "最多可以放 " + MAX_PHOTOS + " 张照片。" : "The tree holds up to " + MAX_PHOTOS + " photos.", "warn"); return; }
     var skipped = Math.max(0, files.length - room);
     files = files.slice(0, room);
     var done = 0, failedCount = 0;
@@ -1071,10 +1264,19 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
     });
     function finish() {
       if (++done < files.length) return;
-      var msg = files.length + (files.length === 1 ? " photo" : " photos") + " added to the tree";
-      if (failedCount) msg += " (" + failedCount + " couldn't be read)";
-      if (skipped) msg += ". " + skipped + " skipped (limit " + MAX_PHOTOS + ")";
-      setStatus(msg + ".", failedCount ? "warn" : "ice");
+      var msg;
+      if (lang === "zh") {
+        msg = "已添加 " + files.length + " 张照片";
+        if (failedCount) msg += "（" + failedCount + " 张无法读取）";
+        if (skipped) msg += "，" + skipped + " 张超出上限未添加";
+        msg += "。";
+      } else {
+        msg = files.length + (files.length === 1 ? " photo" : " photos") + " added to the tree";
+        if (failedCount) msg += " (" + failedCount + " couldn't be read)";
+        if (skipped) msg += ". " + skipped + " skipped (limit " + MAX_PHOTOS + ")";
+        msg += ".";
+      }
+      setStatus(msg, failedCount ? "warn" : "ice");
     }
   });
 
@@ -1087,8 +1289,8 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
     var list = viewable();
     lbIndex = list.indexOf(ph);
     lbImg.src = ph.url;
-    lbImg.alt = ph.sample ? "Sample illustration" : "Photo: " + ph.name;
-    lbCap.textContent = ph.sample ? "Sample image. Add your own with “Add family photos”." : ph.name;
+    lbImg.alt = ph.sample ? "Sample illustration" : ph.name;
+    lbCap.textContent = ph.sample ? L("Sample image. Add your own with “Add family photos”.") : ph.name;
     var many = list.length > 1;
     $("lbPrev").hidden = !many; $("lbNext").hidden = !many;
     ph.lastOpen = clock.elapsedTime;
@@ -1190,7 +1392,7 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
   var fsBtn = $("fsBtn");
   function fsLabel() {
     var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    fsBtn.lastElementChild.textContent = on ? "Exit fullscreen" : "Fullscreen";
+    fsBtn.lastElementChild.textContent = L(on ? "Exit fullscreen" : "Fullscreen");
   }
   fsBtn.addEventListener("click", function () {
     var el = document.documentElement;
@@ -1207,32 +1409,75 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
   document.addEventListener("fullscreenchange", fsLabel);
   document.addEventListener("webkitfullscreenchange", fsLabel);
 
-  /* ---------------- Music (Web Audio, Jingle Bells chorus, public domain) ---------------- */
-  var musicBtn = $("musicBtn");
-  var audio = { ctx: null, master: null, playing: false, timer: null, next: 0, idx: 0, userPaused: false, started: false };
-  var NOTE = { C3: 130.81, F2: 87.31, G2: 98.0, D3: 146.83, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
-  var MEL = [
-    "E5 1", "E5 1", "E5 2", "E5 1", "E5 1", "E5 2", "E5 1", "G5 1", "C5 1.5", "D5 0.5", "E5 4",
-    "F5 1", "F5 1", "F5 1.5", "F5 0.5", "F5 1", "E5 1", "E5 1", "E5 0.5", "E5 0.5", "E5 1", "D5 1", "D5 1", "E5 1", "D5 2", "G5 2",
-    "E5 1", "E5 1", "E5 2", "E5 1", "E5 1", "E5 2", "E5 1", "G5 1", "C5 1.5", "D5 0.5", "E5 4",
-    "F5 1", "F5 1", "F5 1.5", "F5 0.5", "F5 1", "E5 1", "E5 1", "E5 0.5", "E5 0.5", "G5 1", "G5 1", "F5 1", "D5 1", "C5 4"
-  ].map(function (s) { var a = s.split(" "); return [NOTE[a[0]], parseFloat(a[1])]; });
-  var BASS = ["C3", "C3", "C3", "C3", "F2", "C3", "D3", "G2", "C3", "C3", "C3", "C3", "F2", "C3", "G2", "C3"];
-  var BEAT = 60 / 128;
-  var events = (function () {
-    var ev = [], t = 0;
-    MEL.forEach(function (m) { ev.push({ t: t, f: m[0], d: m[1], v: "bell" }); t += m[1]; });
-    var total = t;
-    for (var b = 0; b < total; b++) {
-      var bar = Math.floor(b / 4);
-      if (b % 2 === 0) ev.push({ t: b, f: NOTE[BASS[bar % BASS.length]], d: 1.8, v: "bass" });
-      ev.push({ t: b, f: 0, d: 0, v: "jingle", accent: b % 2 === 0 });
-      ev.push({ t: b + 0.5, f: 0, d: 0, v: "jingle", accent: false });
+  /* ---------------- Music: full public-domain carols synthesised with Web Audio, or the sender's own file ---------------- */
+  var musicBtn = $("musicBtn"), songSelect = $("songSelect"), musicInput = $("musicInput");
+  var audio = { ctx: null, master: null, playing: false, timer: null, idx: 0, userPaused: false, started: false, song: null, playlistPos: 0 };
+  var ownAudio = new Audio();
+  ownAudio.loop = true; ownAudio.volume = 0.45; ownAudio.preload = "auto";
+  var ownMusic = null; // {url, name}
+  // Melody: "note beats" pairs (R = rest). Chords: one root per bar for the soft bass.
+  var SONGS = {
+    jingle: {
+      name: "Jingle Bells", bpm: 132, bar: 4, bells: true,
+      mel: "D4 1,B4 1,A4 1,G4 1,D4 3,D4 .5,D4 .5,D4 1,B4 1,A4 1,G4 1,E4 4,E4 1,C5 1,B4 1,A4 1,F#4 4,D5 1,D5 1,C5 1,A4 1,B4 4," +
+           "D4 1,B4 1,A4 1,G4 1,D4 4,D4 1,B4 1,A4 1,G4 1,E4 3,E4 1,E4 1,C5 1,B4 1,A4 1,D5 1,D5 1,D5 1,D5 1,E5 1,D5 1,C5 1,A4 1,G4 2,D5 2," +
+           "B4 1,B4 1,B4 2,B4 1,B4 1,B4 2,B4 1,D5 1,G4 1.5,A4 .5,B4 4,C5 1,C5 1,C5 1.5,C5 .5,C5 1,B4 1,B4 1,B4 .5,B4 .5,B4 1,A4 1,A4 1,B4 1,A4 2,D5 2," +
+           "B4 1,B4 1,B4 2,B4 1,B4 1,B4 2,B4 1,D5 1,G4 1.5,A4 .5,B4 4,C5 1,C5 1,C5 1.5,C5 .5,C5 1,B4 1,B4 1,B4 .5,B4 .5,D5 1,D5 1,C5 1,A4 1,G4 4",
+      chords: "G G G C C D D G G G G C C D D G G G G G C G A D G G G G C G D G"
+    },
+    wish: {
+      name: "We Wish You a Merry Christmas", bpm: 150, bar: 3, pickup: 1, bells: true,
+      mel: "D4 1,G4 1,G4 .5,A4 .5,G4 .5,F#4 .5,E4 1,E4 1,E4 1,A4 1,A4 .5,B4 .5,A4 .5,G4 .5,F#4 1,D4 1,D4 1,B4 1,B4 .5,C5 .5,B4 .5,A4 .5,G4 1,E4 1,D4 .5,D4 .5,E4 1,A4 1,F#4 1,G4 2," +
+           "D4 1,G4 1,G4 1,G4 1,F#4 2,F#4 1,G4 1,F#4 1,E4 1,D4 2,A4 1,B4 1,A4 .5,A4 .5,G4 .5,G4 .5,D5 1,D4 1,D4 .5,D4 .5,E4 1,A4 1,F#4 1,G4 3",
+      chords: "G C A D E C D G G D A D G D D G"
+    },
+    silent: {
+      name: "Silent Night", bpm: 92, bar: 3, bells: false,
+      mel: "G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3," +
+           "A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,F5 1.5,D5 .5,B4 1,C5 3,E5 3,C5 1,G4 1,E4 1,G4 1.5,F4 .5,D4 1,C4 3,R 3",
+      chords: "C C C C G G C C F F C C F F C C G G C C C G C C"
+    },
+    deck: {
+      name: "Deck the Halls", bpm: 120, bar: 4, bells: true, transpose: 12,
+      mel: "G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2," +
+           "G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2," +
+           "D4 1.5,E4 .5,F4 1,D4 1,E4 1.5,F4 .5,G4 1,D4 1,E4 .5,F#4 .5,G4 1,A4 .5,B4 .5,C5 1,B4 1,A4 1,G4 2," +
+           "G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,A4 .5,A4 .5,A4 .5,A4 .5,G4 1.5,F4 .5,E4 1,D4 1,C4 2",
+      chords: "C C G C C C G C G C D G C C F C"
+    },
+    joy: {
+      name: "Joy to the World", bpm: 116, bar: 4, bells: false, transpose: 0,
+      mel: "C5 2,B4 1.5,A4 .5,G4 3,F4 1,E4 2,D4 2,C4 3,G4 1,A4 3,A4 1,B4 3,B4 1,C5 3,C5 1,C5 1,B4 1,A4 1,G4 1,G4 1.5,F4 .5,E4 1,C5 1," +
+           "C5 1,B4 1,A4 1,G4 1,G4 1.5,F4 .5,E4 1,E4 1,E4 1,E4 1,E4 1,E4 .5,F4 .5,G4 3,F4 .5,E4 .5,D4 1,D4 1,D4 1,D4 .5,E4 .5,F4 3,E4 .5,D4 .5," +
+           "C4 1,C5 2,A4 1,G4 1.5,F4 .5,E4 1,F4 1,E4 2,D4 2,C4 4",
+      chords: "C C F C F G C C C C C C C G G C F C C"
     }
+  };
+  var PLAYLIST = ["jingle", "wish", "deck", "silent", "joy"];
+  function noteFreq(n, tr) {
+    var m = /^([A-G])(#|b)?(-?\d)$/.exec(n); if (!m) return 0;
+    var semis = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+    var midi = 12 * (parseInt(m[3], 10) + 1) + semis + (tr || 0);
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+  function buildSong(key) {
+    var s = SONGS[key], ev = [], t = 0, tr = s.transpose || 0;
+    s.mel.split(",").forEach(function (p) {
+      var a = p.trim().split(" "), d = parseFloat(a[1]);
+      if (a[0] !== "R") ev.push({ t: t, f: noteFreq(a[0], tr), d: d, v: "bell" });
+      t += d;
+    });
+    var total = t, roots = s.chords.split(" "), start = s.pickup || 0;
+    for (var b = 0; start + b * s.bar < total; b++) {
+      var root = roots[b % roots.length], bt = start + b * s.bar;
+      ev.push({ t: bt, f: noteFreq(root + "2"), d: s.bar, v: "bass" });
+      if (s.bar === 4) ev.push({ t: bt + 2, f: noteFreq(root + "2") * 1.5, d: 2, v: "bass" });
+      ev.push({ t: bt, f: noteFreq(root + "3"), d: s.bar, v: "pad" });
+    }
+    if (s.bells) for (var k = 0; k < total; k += 0.5) ev.push({ t: k, v: "jingle", accent: k % 1 === 0 });
     ev.sort(function (a, c) { return a.t - c.t; });
-    ev.total = total;
-    return ev;
-  })();
+    return { ev: ev, total: total, beat: 60 / s.bpm, name: s.name };
+  }
   var noiseBuf = null;
   function ensureAudio() {
     if (audio.ctx) return true;
@@ -1250,14 +1495,14 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
       return true;
     } catch (e) { audio.ctx = null; setStatus("Music couldn't start in this browser.", "warn"); return false; }
   }
-  function bell(t, f, dur) {
+  function bell(t, f, dur, beat) {
     var ctx = audio.ctx, g = ctx.createGain();
-    var len = Math.min(1.6, dur * BEAT + 0.6);
+    var len = Math.min(2.2, dur * beat + 0.6);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.32, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.3, t + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, t + len);
     g.connect(audio.master);
-    [[1, "sine", 1], [2.76, "sine", 0.18], [5.4, "sine", 0.06], [1, "triangle", 0.25]].forEach(function (p) {
+    [[1, "sine", 1], [2.76, "sine", 0.16], [5.4, "sine", 0.05], [1, "triangle", 0.25]].forEach(function (p) {
       var o = ctx.createOscillator(), og = ctx.createGain();
       o.type = p[1]; o.frequency.value = f * p[0]; og.gain.value = p[2];
       o.connect(og); og.connect(g); o.start(t); o.stop(t + len + 0.05);
@@ -1266,67 +1511,128 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
   function bass(t, f) {
     var ctx = audio.ctx, o = ctx.createOscillator(), g = ctx.createGain();
     o.type = "sine"; o.frequency.value = f;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.28, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
-    o.connect(g); g.connect(audio.master); o.start(t); o.stop(t + 0.85);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.26, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+    o.connect(g); g.connect(audio.master); o.start(t); o.stop(t + 0.95);
+  }
+  function pad(t, f, len) {
+    var ctx = audio.ctx, g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05, t + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    g.connect(audio.master);
+    [1, 1.26, 1.5].forEach(function (r, i) { // root, major third, fifth
+      var o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f * r; o.detune.value = (i - 1) * 4;
+      o.connect(g); o.start(t); o.stop(t + len + 0.05);
+    });
   }
   function jingle(t, accent) {
     var ctx = audio.ctx, s = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
     s.buffer = noiseBuf; hp.type = "highpass"; hp.frequency.value = 6500;
-    g.gain.value = accent ? 0.09 : 0.05;
+    g.gain.value = accent ? 0.08 : 0.045;
     s.connect(hp); hp.connect(g); g.connect(audio.master); s.start(t);
   }
   var loopStart = 0;
+  function currentChoice() { return songSelect.value; }
+  function loadSongFor(choice) {
+    var key = choice === "all" ? PLAYLIST[audio.playlistPos % PLAYLIST.length] : choice;
+    audio.song = buildSong(SONGS[key] ? key : "jingle");
+  }
   function schedule() {
-    var ctx = audio.ctx;
+    var ctx = audio.ctx, song = audio.song;
     while (true) {
-      var ev = events[audio.idx];
-      var when = loopStart + ev.t * BEAT;
+      if (audio.idx >= song.ev.length) {
+        // song finished: next song (play all) or the same song again
+        loopStart += (song.total + 2) * song.beat;
+        audio.idx = 0;
+        if (currentChoice() === "all") { audio.playlistPos++; loadSongFor("all"); song = audio.song; setStatus(L("Now playing: ") + L(song.name), "gold"); }
+      }
+      var ev = song.ev[audio.idx];
+      var when = loopStart + ev.t * song.beat;
       if (when > ctx.currentTime + 0.25) break;
       if (when >= ctx.currentTime - 0.05) {
-        if (ev.v === "bell") bell(when, ev.f, ev.d);
+        if (ev.v === "bell") bell(when, ev.f, ev.d, song.beat);
         else if (ev.v === "bass") bass(when, ev.f);
+        else if (ev.v === "pad") pad(when, ev.f, ev.d * song.beat);
         else jingle(when, ev.accent);
       }
       audio.idx++;
-      if (audio.idx >= events.length) { audio.idx = 0; loopStart += (events.total + 2) * BEAT; }
     }
   }
+  function setMusicLabel(on) {
+    musicBtn.setAttribute("aria-pressed", String(on));
+    musicBtn.lastElementChild.textContent = L(on ? "Pause Christmas music" : "Play Christmas music");
+  }
   function playMusic() {
+    if (currentChoice() === "own") {
+      if (!ownMusic) { musicInput.click(); return; }
+      ownAudio.play().then(function () { audio.playing = true; audio.started = true; setMusicLabel(true); setStatus(L("Now playing: ") + ownMusic.name, "gold"); })
+        .catch(function () { setStatus("The browser blocked sound. Tap “Play Christmas music” to try again.", "warn"); });
+      return;
+    }
     if (!ensureAudio()) return;
     var resume = audio.ctx.state === "suspended" ? audio.ctx.resume() : Promise.resolve();
     resume.then(function () {
       if (audio.ctx.state !== "running") throw new Error("blocked");
       if (audio.playing) return;
       audio.playing = true; audio.started = true;
-      loopStart = audio.ctx.currentTime + 0.1; audio.idx = 0;
+      loadSongFor(currentChoice());
+      loopStart = audio.ctx.currentTime + 0.15; audio.idx = 0;
       audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
       audio.master.gain.setTargetAtTime(0.13, audio.ctx.currentTime, 0.4);
       schedule();
       audio.timer = setInterval(schedule, 60);
-      musicBtn.setAttribute("aria-pressed", "true");
-      musicBtn.lastElementChild.textContent = "Pause Christmas music";
+      setMusicLabel(true);
+      setStatus(L("Now playing: ") + L(audio.song.name), "gold");
     }).catch(function () {
       setStatus("The browser blocked sound. Tap “Play Christmas music” to try again.", "warn");
     });
   }
   function pauseMusic() {
-    if (!audio.ctx || !audio.playing) return;
+    if (!audio.playing) return;
     audio.playing = false;
-    clearInterval(audio.timer);
-    audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
-    audio.master.gain.setTargetAtTime(0.0001, audio.ctx.currentTime, 0.15);
-    musicBtn.setAttribute("aria-pressed", "false");
-    musicBtn.lastElementChild.textContent = "Play Christmas music";
+    ownAudio.pause();
+    if (audio.ctx) {
+      clearInterval(audio.timer);
+      audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
+      audio.master.gain.setTargetAtTime(0.0001, audio.ctx.currentTime, 0.15);
+    }
+    setMusicLabel(false);
   }
   musicBtn.addEventListener("click", function () {
     if (audio.playing) { audio.userPaused = true; pauseMusic(); }
     else { audio.userPaused = false; playMusic(); }
   });
+  songSelect.addEventListener("change", function () {
+    audio.playlistPos = 0;
+    var was = audio.playing;
+    pauseMusic();
+    if (songSelect.value === "own" && !ownMusic) { musicInput.click(); return; }
+    if (was || songSelect.value !== "own") { audio.userPaused = false; setTimeout(playMusic, 200); }
+  });
+  function setOwnMusic(url, name) {
+    if (ownMusic && ownMusic.url.indexOf("blob:") === 0) URL.revokeObjectURL(ownMusic.url);
+    ownMusic = { url: url, name: name };
+    ownAudio.src = url;
+    var opt = songSelect.querySelector('option[value="own"]');
+    opt.textContent = (lang === "zh" ? "我的音乐：" : "My music: ") + name.replace(/\.[^.]+$/, "").slice(0, 24);
+    songSelect.value = "own";
+  }
+  musicInput.addEventListener("change", function () {
+    var f = musicInput.files && musicInput.files[0];
+    musicInput.value = "";
+    if (!f) { if (!ownMusic) songSelect.value = "jingle"; return; }
+    if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|wav|ogg|oga|flac)$/i.test(f.name)) { setStatus("That file isn't an audio file. Try an MP3.", "warn"); return; }
+    ownMusic && (ownMusic.file = null);
+    setOwnMusic(URL.createObjectURL(f), f.name);
+    ownMusic.file = f;
+    pauseMusic(); audio.userPaused = false; playMusic();
+  });
+  ownAudio.addEventListener("error", function () { if (ownMusic) setStatus("This music file can't be played here. Try an MP3.", "warn"); });
   // Autoplay is blocked by browsers, so start softly on the first interaction anywhere else on the page.
   function firstGesture(e) {
     document.removeEventListener("pointerdown", firstGesture, true);
     document.removeEventListener("keydown", firstGesture, true);
-    if (musicBtn.contains(e.target) || audio.userPaused || audio.started) return;
+    var t = e.target;
+    if (musicBtn.contains(t) || t === songSelect || audio.userPaused || audio.started) return;
+    if (songSelect.value === "own" && !ownMusic) return;
     playMusic();
   }
   document.addEventListener("pointerdown", firstGesture, true);
@@ -1337,7 +1643,7 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
   var hand = {
     on: false, starting: false, stream: null, hands: null, busy: false, lastSend: 0,
     seen: false, lastSeen: -99, raw: null, rawCount: 0, x: 0.5, y: 0.5, sx: 0.5, sy: 0.5, roll: 0, sroll: 0,
-    fistSince: -99, lastTrigger: -99
+    pinchArmed: true, lastPinch: -99, pinchIdx: -1, lbOpenedAt: -99, openSince: -1, lastSwipe: -99, trail: []
   };
   function loadScript(src, timeoutMs) {
     return new Promise(function (resolve, reject) {
@@ -1355,7 +1661,7 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
   }
   function handLabel(on) {
     handBtn.setAttribute("aria-pressed", String(on));
-    handBtn.lastElementChild.textContent = on ? "Disable hand control" : "Enable hand control";
+    handBtn.lastElementChild.textContent = L(on ? "Disable hand control" : "Enable hand control");
   }
   function stopCamera() {
     if (hand.stream) { hand.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) { /* ignore */ } }); }
@@ -1429,6 +1735,10 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
       if (dt > dp * 1.12) ext++;
       if (dt < dp * 0.98 || dt < dm * 1.25) curl++;
     }
+    var palm = d2(lm[0], lm[9]);
+    // pinch: thumb tip touching index tip while the index finger is still reaching out (not a fist)
+    var pinch = d2(lm[4], lm[8]) < palm * 0.3 && d2(lm[8], w) > d2(lm[5], w) * 1.25;
+    if (pinch) return "pinch";
     var thumbOpen = d2(lm[4], lm[13]) > d2(lm[2], lm[13]) * 1.05;
     var palmW = d2(lm[5], lm[17]);
     var spread = d2(lm[8], lm[20]) > palmW * 1.35;
@@ -1436,11 +1746,27 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
     if (ext === 4 && (thumbOpen || spread)) return "open";
     return "neutral";
   }
+  // Pinch → open a photo; pinch again → next photo; open palm (held still) → back to the tree;
+  // in the full-size view, wave the palm left → next photo, right → previous photo.
+  function pinchOpen(now) {
+    var list = viewable();
+    if (!list.length) { setStatus("Pinch: add a photo first", "warn"); return; }
+    var target = null;
+    if (lightbox.hidden && hand.pinchIdx < 0) {
+      target = nearestPhotoToScreen(hand.sx * window.innerWidth, hand.sy * window.innerHeight, 160);
+    }
+    var idx = target ? list.indexOf(target) : (hand.pinchIdx + 1) % list.length;
+    hand.pinchIdx = idx;
+    openPhoto(list[idx]);
+    hand.lbOpenedAt = now;
+    setStatus(lang === "zh" ? "捏合：第 " + (idx + 1) + " / " + list.length + " 张" : "Pinch: photo " + (idx + 1) + " of " + list.length, "fist");
+  }
   function onHandResults(res) {
     if (!hand.on) return;
     var lm = res && res.multiHandLandmarks && res.multiHandLandmarks[0];
     var now = clock.elapsedTime;
     if (!lm) {
+      hand.trail.length = 0;
       if (hand.seen && now - hand.lastSeen > 1.2) {
         hand.seen = false; cursorEl.hidden = true;
         if (mode !== "idle") setMode("idle", "hand"); else setStatus(MODE_TEXT.hand.idle, "ice");
@@ -1456,26 +1782,53 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
     var vx = lm[17].x - lm[5].x, vy = lm[17].y - lm[5].y;
     if (vx < 0) { vx = -vx; vy = -vy; }
     hand.roll = -Math.atan2(vy, vx);
+    // short history of palm x for swipe detection
+    hand.trail.push({ t: now, x: hand.x });
+    while (hand.trail.length && now - hand.trail[0].t > 0.4) hand.trail.shift();
+    var xs = hand.trail.map(function (p) { return p.x; });
+    var range = xs.length ? Math.max.apply(null, xs) - Math.min.apply(null, xs) : 0;
 
     var raw = classify(lm);
     if (raw === hand.raw) hand.rawCount++; else { hand.raw = raw; hand.rawCount = 1; }
-    var paused = !lightbox.hidden || now - lbClosedAt < 1.2;
-    if (!paused && hand.rawCount >= 4 && raw !== "neutral") {
-      var m = raw === "fist" ? "fist" : "open";
-      if (m !== mode) {
-        if (m === "fist") hand.fistSince = now;
-        setMode(m, "hand");
-      }
+    var stable = hand.rawCount >= 3;
+    cursorEl.classList.toggle("fist", raw === "fist" || raw === "pinch");
+
+    // pinch (rising edge, debounced)
+    if (raw !== "pinch" && stable) hand.pinchArmed = true;
+    if (raw === "pinch" && stable && hand.pinchArmed && now - hand.lastPinch > 0.8) {
+      hand.pinchArmed = false; hand.lastPinch = now;
+      pinchOpen(now);
+      return;
     }
-    cursorEl.classList.toggle("fist", raw === "fist");
-    // fist near a photo → open it (only right after the fist forms, with cooldowns)
-    if (!paused && mode === "fist" && now - hand.fistSince < 0.6 && now - hand.lastTrigger > 2.5) {
-      var near = nearestPhotoToScreen(hand.sx * window.innerWidth, hand.sy * window.innerHeight, 130);
-      if (near && now - near.lastOpen > 5) {
-        hand.lastTrigger = now;
-        openPhoto(near);
-        setStatus("Fist near a photo: opened it", "fist");
+
+    if (!lightbox.hidden) {
+      // swipe: fast horizontal wave of the open palm
+      if (raw !== "fist" && hand.trail.length > 3 && now - hand.lastSwipe > 0.9 && now - hand.lbOpenedAt > 0.5) {
+        var dx = hand.trail[hand.trail.length - 1].x - hand.trail[0].x;
+        if (Math.abs(dx) > 0.2) {
+          hand.lastSwipe = now; hand.openSince = -1; hand.trail.length = 0;
+          stepPhoto(dx < 0 ? 1 : -1);
+          hand.pinchIdx = lbIndex;
+          hand.lbOpenedAt = now;
+          setStatus(dx < 0 ? "Wave left: next photo" : "Wave right: previous photo", "ice");
+          return;
+        }
       }
+      // open palm held still → close the photo
+      if (raw === "open" && range < 0.06) {
+        if (hand.openSince < 0) hand.openSince = now;
+        if (now - hand.openSince > 0.6 && now - hand.lbOpenedAt > 1.0 && now - hand.lastSwipe > 0.8) {
+          hand.openSince = -1;
+          closePhoto();
+          setStatus("Open hand: back to the tree", "open");
+        }
+      } else hand.openSince = -1;
+      return;
+    }
+
+    if (now - lbClosedAt < 0.8) return;
+    if (stable && (raw === "fist" || raw === "open")) {
+      if (raw !== mode) setMode(raw, "hand");
     }
   }
   var tmpV = new THREE.Vector3();
@@ -1516,10 +1869,143 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
 
   /* ---------------- Animation loop ---------------- */
   var clock = new THREE.Clock();
-  // seed sample exhibits now that the clock exists
-  [0, 1, 2].forEach(function (k) {
-    var cv = sampleImage(k);
-    addExhibit(cv, cv.toDataURL("image/jpeg", 0.85), ["Sample photo", "Your memories here", "Add family photos"][k], true, false);
+  /* ---------------- Language hooks, then initial content ---------------- */
+  langHooks.push(function () {
+    setMusicLabel(audio.playing); handLabel(hand.on); fsLabel(); renderPhotoList();
+    var own = songSelect.querySelector('option[value="own"]');
+    if (ownMusic) own.textContent = (lang === "zh" ? "我的音乐：" : "My music: ") + ownMusic.name.replace(/\.[^.]+$/, "").slice(0, 24);
+    setStatus(VIEWER ? (lang === "zh" ? "这是一张送给你的圣诞贺卡 ✦" : "A Christmas card for you ✦") : "Drag to rotate. Click a photo to open it.", "gold");
+  });
+  applyLang(startLang, { keepText: true });
+
+  function loadDataPhoto(p) {
+    var img = new Image();
+    img.onload = function () { addExhibit(img, p.src, String(p.name || "Photo"), false, false); };
+    img.onerror = function () { addExhibit(null, null, String(p.name || "Photo"), false, true); };
+    img.src = p.src;
+  }
+  if (CARD) {
+    (CARD.photos || []).slice(0, MAX_PHOTOS).forEach(function (p) {
+      if (p && typeof p.src === "string" && p.src.indexOf("data:image/") === 0) loadDataPhoto(p);
+    });
+    if (CARD.shape && SHAPES[CARD.shape]) { shapeSelect.value = CARD.shape; setShape(CARD.shape); }
+    if (CARD.colour) {
+      if (/^#[0-9a-f]{6}$/i.test(CARD.colourPick || "")) colourPick.value = CARD.colourPick;
+      if (colourSelect.querySelector('option[value="' + CARD.colour.replace(/"/g, "") + '"]')) { colourSelect.value = CARD.colour; computeTargetColours(); }
+    }
+    if (CARD.music && typeof CARD.music.src === "string" && CARD.music.src.indexOf("data:audio/") === 0) {
+      setOwnMusic(CARD.music.src, String(CARD.music.name || "Music"));
+    } else if (CARD.song && songSelect.querySelector('option[value="' + CARD.song.replace(/"/g, "") + '"]') && CARD.song !== "own") {
+      songSelect.value = CARD.song;
+    }
+  } else {
+    [0, 1, 2].forEach(function (k) {
+      var cv = sampleImage(k);
+      addExhibit(cv, cv.toDataURL("image/jpeg", 0.85), lang === "zh" ? ["示例照片", "这里放你的回忆", "添加家人照片"][k] : ["Sample photo", "Your memories here", "Add family photos"][k], true, false);
+    });
+  }
+
+  /* ---------------- Clear photos ---------------- */
+  $("clearBtn").addEventListener("click", function () {
+    photos.forEach(function (ph) {
+      photoGroup.remove(ph.sprite); ph.sprite.material.map.dispose(); ph.sprite.material.dispose();
+      if (ph.url && ph.url.indexOf("blob:") === 0) URL.revokeObjectURL(ph.url);
+    });
+    photos = [];
+    renderPhotoList();
+    setStatus("Photos cleared.", "ice");
+  });
+
+  /* ---------------- Toast ---------------- */
+  var toastEl = $("toast"), toastTimer = null;
+  function toast(text, ms) {
+    toastEl.textContent = text;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, ms || 7000);
+  }
+
+  /* ---------------- Copy link (text only) ---------------- */
+  $("linkBtn").addEventListener("click", function () {
+    var base = location.href.split("#")[0].split("?")[0];
+    var q = new URLSearchParams();
+    q.set("title", titleInput.value.trim()); q.set("to", toInput.value.trim());
+    if (msgInput.value.trim()) q.set("msg", msgInput.value.trim());
+    q.set("lang", lang); q.set("shape", shapeSelect.value); q.set("colour", colourSelect.value);
+    if (songSelect.value !== "own") q.set("song", songSelect.value);
+    var link = base + "?" + q.toString();
+    var done = function () { toast(L("Link copied. Photos aren't included in links; use Save card for photos.")); };
+    var fail = function () { toast(L("Copy this link:") + " " + link, 20000); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, fail);
+      else fail();
+    } catch (e) { fail(); }
+  });
+
+  /* ---------------- Save card (one self-contained HTML file) ---------------- */
+  function photoToDataURL(ph) {
+    var img = ph.img;
+    if (!img) return null;
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    var k = Math.min(1, 1600 / Math.max(iw, ih));
+    var cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(iw * k)); cv.height = Math.max(1, Math.round(ih * k));
+    var g = cv.getContext("2d");
+    g.fillStyle = "#000"; g.fillRect(0, 0, cv.width, cv.height);
+    g.drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL("image/jpeg", 0.86);
+  }
+  function fileToDataURL(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(r.result); };
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+  function slugify(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
+  }
+  $("saveBtn").addEventListener("click", function () {
+    setStatus("Preparing your card…", "ice");
+    var data = {
+      v: 1, title: titleInput.value.trim(), to: toInput.value.trim(), msg: msgInput.value.trim(), lang: lang,
+      shape: shapeSelect.value, colour: colourSelect.value, colourPick: colourPick.value, song: songSelect.value, photos: [], music: null
+    };
+    photos.forEach(function (ph) {
+      if (ph.sample || !ph.url) return;
+      try { var src = photoToDataURL(ph); if (src) data.photos.push({ name: ph.name, src: src }); } catch (e) { /* skip unreadable */ }
+    });
+    var musicP = Promise.resolve();
+    if (songSelect.value === "own" && ownMusic) {
+      if (ownMusic.file && ownMusic.file.size < 15 * 1024 * 1024) {
+        musicP = fileToDataURL(ownMusic.file).then(function (src) { data.music = { name: ownMusic.name, src: src }; });
+      } else if (ownMusic.url.indexOf("data:audio/") === 0) {
+        data.music = { name: ownMusic.name, src: ownMusic.url };
+      }
+    }
+    musicP.catch(function () { /* music left out */ }).then(function () {
+      var json = JSON.stringify(data).replace(/</g, "\\u003c");
+      var html = PRISTINE.replace(/^<script type="application\/json" id="cardData">.*<\/script>\n/mg, "");
+      var marker = "<script>\n(function () {";
+      var at = html.lastIndexOf(marker);
+      if (at < 0) throw new Error("marker");
+      html = html.slice(0, at) + '<script type="application/json" id="cardData">' + json + "<\/script>\n" + html.slice(at);
+      var rand = Math.random().toString(36).slice(2, 8);
+      var slug = slugify(data.to);
+      var filename = "christmas-card-" + (slug ? slug + "-" : "") + rand + ".html";
+      var blob = new Blob([html], { type: "text/html" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = filename; a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      var mb = (blob.size / 1048576).toFixed(1);
+      setStatus(L("Card saved: ") + filename + " (" + mb + " MB)", "open");
+      toast(L("Card saved: ") + filename + " · " + mb + " MB. " + L("Send the file, or upload it to your site's cards folder to get a link."), 12000);
+    }).catch(function () {
+      setStatus("Your browser blocked the download.", "warn");
+    });
   });
 
   var rotY = 0;
@@ -1634,7 +2120,6 @@ button:focus-visible, .btn:focus-visible, input[type="color"]:focus-visible { ou
 
     renderer.render(scene, camera);
   }
-  setStatus("Drag to rotate. Click a photo to open it.", "gold");
   tick();
 })();
 </script>
