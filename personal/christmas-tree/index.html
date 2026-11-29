@@ -549,7 +549,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     "Fullscreen isn't allowed in this view.": "当前页面不允许全屏。", "Fullscreen isn't supported here.": "这个浏览器不支持全屏。",
     "Loading hand tracking…": "正在加载手势识别…", "Waiting for camera permission…": "等待摄像头权限…",
     "Music couldn't start in this browser.": "这个浏览器无法播放音乐。", "Music isn't supported in this browser.": "这个浏览器不支持音乐播放。",
-    "No images were selected.": "没有选择图片。", "Now playing: ": "正在播放：", "Open hand: back to the tree": "张开手掌：回到圣诞树",
+    "No images were selected.": "没有选择图片。", "Now playing: ": "正在播放：", "Open hand: back to the tree": "张开手掌：回到圣诞树", "Pinch: back to the tree": "捏合：回到圣诞树",
     "That file isn't an audio file. Try an MP3.": "这不是音频文件，请换一个 MP3。",
     "That photo couldn't be read. Try a JPG or PNG.": "这张照片读不出来，请换 JPG 或 PNG。",
     "The browser blocked sound. Tap “Play Christmas music” to try again.": "浏览器拦截了声音，请点「播放圣诞音乐」再试。",
@@ -571,8 +571,8 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     "A card for you": "给你的贺卡"
   };
   var HINTS = {
-    en: "Keys: S scatter · G gather · N shape · ← → rotate · P open photo. Hand: open wide to scatter, half-close for the shape, fist to gather. Pinch to open a photo, pinch again for the next, open palm to go back. In a photo, wave left for next, right for previous. Music: U.S. Air Force Band recordings (public domain) via Wikimedia Commons.",
-    zh: "键盘：S 散开 · G 收拢 · N 图案 · ← → 旋转 · P 打开照片。手势：张开手掌散开，半握拳显示图案，握拳收拢。捏合拇指和食指打开照片，再捏一次看下一张，张开手掌返回。看照片时向左挥手下一张，向右挥手上一张。音乐：美国空军乐队录音（公版），来自 Wikimedia Commons。"
+    en: "Keys: S scatter · G gather · N shape · ← → rotate · P open photo. Hand: open wide to scatter, half-close for the shape, fist to gather. Pinch to open a photo, pinch again to close it; the next pinch opens the next photo. In a photo, wave left for next, right for previous. Music: U.S. Air Force Band recordings (public domain) via Wikimedia Commons.",
+    zh: "键盘：S 散开 · G 收拢 · N 图案 · ← → 旋转 · P 打开照片。手势：张开手掌散开，半握拳显示图案，握拳收拢。捏合拇指和食指打开照片大图，再捏一次关闭，下次再捏会打开下一张。看照片时向左挥手下一张，向右挥手上一张。音乐：美国空军乐队录音（公版），来自 Wikimedia Commons。"
   };
   var DEFAULTS = {
     en: { title: "A Christmas Glow for Mum and Dad", to: "Mum and Dad",
@@ -1795,7 +1795,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     }
     var palm = d2(lm[0], lm[9]);
     // pinch: thumb tip touching index tip while the index finger is still reaching out (not a fist)
-    var pinch = d2(lm[4], lm[8]) < palm * 0.3 && d2(lm[8], w) > d2(lm[5], w) * 1.25;
+    var pinch = d2(lm[4], lm[8]) < palm * 0.36 && d2(lm[8], w) > d2(lm[5], w) * 1.15;
     if (pinch) return "pinch";
     var thumbOpen = d2(lm[4], lm[13]) > d2(lm[2], lm[13]) * 1.05;
     var palmW = d2(lm[5], lm[17]);
@@ -1857,10 +1857,12 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     cursorEl.classList.toggle("fist", raw === "fist" || raw === "pinch");
 
     // pinch (rising edge, debounced)
-    if (raw !== "pinch" && stable) hand.pinchArmed = true;
-    if (raw === "pinch" && stable && hand.pinchArmed && now - hand.lastPinch > 0.8) {
+    // pinch toggles the full-size photo: pinch to open, pinch again to close (fingers must part in between)
+    if (raw !== "pinch" && hand.rawCount >= 2) hand.pinchArmed = true;
+    if (raw === "pinch" && hand.rawCount >= 2 && hand.pinchArmed && now - hand.lastPinch > 0.6) {
       hand.pinchArmed = false; hand.lastPinch = now;
-      pinchOpen(now);
+      if (!lightbox.hidden) { closePhoto(); setStatus("Pinch: back to the tree", "open"); }
+      else pinchOpen(now);
       return;
     }
 
@@ -1878,15 +1880,6 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
           return;
         }
       }
-      // open palm held still → close the photo
-      if (raw === "open" && range < 0.06) {
-        if (hand.openSince < 0) hand.openSince = now;
-        if (now - hand.openSince > 0.6 && now - hand.lbOpenedAt > 1.0 && now - hand.lastSwipe > 0.8) {
-          hand.openSince = -1;
-          closePhoto();
-          setStatus("Open hand: back to the tree", "open");
-        }
-      } else hand.openSince = -1;
       return;
     }
 
