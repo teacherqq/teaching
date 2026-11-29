@@ -547,7 +547,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     "3D view unavailable": "无法显示 3D 画面", "Add a photo first.": "请先添加照片。", "Pinch: add a photo first": "捏合：请先添加照片",
     "Camera isn't available here. Drag to rotate and click photos instead.": "这里无法使用摄像头。可以拖动旋转、点击照片。",
     "Fullscreen isn't allowed in this view.": "当前页面不允许全屏。", "Fullscreen isn't supported here.": "这个浏览器不支持全屏。",
-    "Loading hand tracking…": "正在加载手势识别…", "Waiting for camera permission…": "等待摄像头权限…",
+    "Loading hand tracking…": "正在加载手势识别…", "Loading hand tracking (about 8 MB, first time only)…": "正在加载手势识别模型（约 8 MB，只需第一次）…", "Starting… tap to cancel": "启动中…再点一次取消", "Waiting for camera permission…": "等待摄像头权限…",
     "Music couldn't start in this browser.": "这个浏览器无法播放音乐。", "Music isn't supported in this browser.": "这个浏览器不支持音乐播放。",
     "No images were selected.": "没有选择图片。", "Now playing: ": "正在播放：", "Open hand: back to the tree": "张开手掌：回到圣诞树", "Pinch: back to the tree": "捏合：回到圣诞树",
     "That file isn't an audio file. Try an MP3.": "这不是音频文件，请换一个 MP3。",
@@ -1736,6 +1736,23 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
     if (mode !== "idle") setMode("idle", "manual");
     setStatus(msg || "Hand control off. Use the mouse or keys.", tone || "gold");
   }
+  var modelPromise = null;
+  function loadModel() {
+    if (modelPromise) return modelPromise;
+    modelPromise = loadScript(MP_BASE + "hands.js", 20000).then(function () {
+      if (!hand.hands) {
+        hand.hands = new window.Hands({ locateFile: function (f) { return MP_BASE + f; } });
+        hand.hands.setOptions({ maxNumHands: 1, modelComplexity: isSmall ? 0 : 1, minDetectionConfidence: 0.55, minTrackingConfidence: 0.4 });
+        hand.hands.onResults(onHandResults);
+      }
+      return withTimeout(hand.hands.initialize ? hand.hands.initialize() : Promise.resolve(), 45000);
+    });
+    modelPromise.catch(function () { modelPromise = null; });
+    return modelPromise;
+  }
+  // start fetching the model as soon as someone shows interest in the button
+  handBtn.addEventListener("pointerenter", function () { if (!hand.on) loadModel().catch(function () {}); }, { once: true });
+  handBtn.addEventListener("focus", function () { if (!hand.on) loadModel().catch(function () {}); }, { once: true });
   function enableHand() {
     if (hand.on || hand.starting) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -1743,31 +1760,28 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
       return;
     }
     hand.starting = true;
-    handBtn.disabled = true;
-    setStatus("Loading hand tracking…", "ice");
-    loadScript(MP_BASE + "hands.js", 20000).then(function () {
-      if (!hand.hands) {
-        hand.hands = new window.Hands({ locateFile: function (f) { return MP_BASE + f; } });
-        hand.hands.setOptions({ maxNumHands: 1, modelComplexity: isSmall ? 0 : 1, minDetectionConfidence: 0.55, minTrackingConfidence: 0.4 });
-        hand.hands.onResults(onHandResults);
-      }
-      return withTimeout(hand.hands.initialize ? hand.hands.initialize() : Promise.resolve(), 30000);
-    }).then(function () {
-      setStatus("Waiting for camera permission…", "ice");
-      return navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" }, audio: false });
-    }).then(function (stream) {
-      if (!hand.starting) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+    handBtn.lastElementChild.textContent = L("Starting… tap to cancel");
+    setStatus("Waiting for camera permission…", "ice");
+    // ask for the camera first so the permission prompt appears at once; load the model in parallel
+    var model = loadModel();
+    navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" }, audio: false })
+    .then(function (stream) {
+      if (!hand.starting) { stream.getTracks().forEach(function (t) { t.stop(); }); throw { name: "Cancelled" }; }
       hand.stream = stream;
       video.srcObject = stream;
-      return video.play().then(function () {
-        hand.on = true; hand.starting = false;
-        handBtn.disabled = false;
-        camBox.hidden = false;
-        handLabel(true);
-        setStatus("Hand control on: show your palm, pinch to open a photo", "ice");
-      });
+      camBox.hidden = false;
+      return video.play();
+    }).then(function () {
+      setStatus("Loading hand tracking (about 8 MB, first time only)…", "ice");
+      return model;
+    }).then(function () {
+      if (!hand.starting) throw { name: "Cancelled" };
+      hand.on = true; hand.starting = false;
+      handLabel(true);
+      setStatus("Hand control on: show your palm, pinch to open a photo", "ice");
     }).catch(function (err) {
       var name = err && err.name, msg;
+      if (name === "Cancelled") return;
       var framed = false;
       try { framed = window.self !== window.top; } catch (e2) { framed = true; }
       if ((name === "NotAllowedError" || name === "SecurityError") && framed) msg = "This preview can't use the camera. Download index.html and open it in Chrome to use hand control.";
@@ -1780,7 +1794,7 @@ textarea:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(2
       disableHand(msg, "warn");
     });
   }
-  handBtn.addEventListener("click", function () { if (hand.on) disableHand(); else enableHand(); });
+  handBtn.addEventListener("click", function () { if (hand.on || hand.starting) disableHand(); else enableHand(); });
   window.addEventListener("pagehide", stopCamera);
 
   function d2(a, b) { var dx = a.x - b.x, dy = a.y - b.y, dz = (a.z || 0) - (b.z || 0); return Math.sqrt(dx * dx + dy * dy + dz * dz); }
