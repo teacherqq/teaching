@@ -137,6 +137,11 @@ table.plan td[contenteditable]{color:#6b6b6b;font-style:italic;font-size:24px;ou
   .slide{display:block;position:relative;page-break-after:always;width:1920px;height:1080px}
   @page{size:1920px 1080px;margin:0}
 }
+#startov{position:fixed;inset:0;z-index:20;background:rgba(40,6,18,.78);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;font-family:"Segoe UI",Arial,sans-serif}
+#startov button{font:700 28px "Segoe UI",Arial,sans-serif;color:#7A1030;background:#fff;border:0;border-radius:999px;padding:22px 46px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#startov button.alt{font-size:18px;background:transparent;color:#F6DDBE;box-shadow:none;padding:8px 16px;text-decoration:underline}
+#startov .zhs{color:#F6DDBE;font-family:"Kaiti TC","STKaiti","BiauKai","KaiTi",serif;font-size:20px}
+@media print{#startov{display:none}}
 </style>
 </head>
 <body>
@@ -346,6 +351,7 @@ table.plan td[contenteditable]{color:#6b6b6b;font-style:italic;font-size:24px;ou
   <button id="bvo" title="Auto voiceover (V)">🔊 Voiceover</button>
   <button id="bfs" title="Fullscreen (F)">⛶</button>
 </div>
+<div id="startov"><button id="startvo">🔊 Start with voiceover</button><div class="zhs">點擊開始：自動英文配音並翻頁</div><button class="alt" id="startsilent">Present without voiceover · 不用配音，自己翻頁</button></div>
 <div id="toast"></div>
 <audio id="aud" preload="none"></audio>
 
@@ -432,6 +438,8 @@ videoBox.onclick=function(){ stopVoice(); embedVideo(); };
 // auto-hide toolbar
 const bar=document.getElementById('bar');let idle;addEventListener('mousemove',()=>{bar.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>bar.classList.add('idle'),3000)});
 const h=parseInt(location.hash.slice(1)); slides[0].classList.add('active'); show(isNaN(h)?0:h-1);
+document.getElementById('startvo').onclick=()=>{document.getElementById('startov').remove(); if(!vo) toggleVO();};
+document.getElementById('startsilent').onclick=()=>document.getElementById('startov').remove();
 if('speechSynthesis' in window) speechSynthesis.getVoices();
 </script>
 </body>
