@@ -5,9 +5,25 @@
     "GCS 課程",
     "學生數據分析",
     "文學分析 · 口試",
-    "Olivia · Year 3"
+    "Olivia · Year 3",
+    "Advisory · 生活與品格"
   ],
   "docs": [
+    {
+      "slug": "advisory/digital",
+      "cat": "Advisory · 生活與品格",
+      "zh": "數位健康：我有哪些數位習慣？",
+      "en": "Digital Wellbeing · What Are My Digital Habits?",
+      "desc": "Y9 Advisory 中英雙語簡報（11 頁）：英文大字為主、楷體中文小字供老師參考（按 C 切換）。包含影片討論、數位習慣定義、表情反思、行動計劃表（可直接打字）和在家分析螢幕使用時間。按 V 開啟英文配音並自動翻頁（ElevenLabs v4 美式女聲，未生成 mp3 前使用瀏覽器語音）。",
+      "tags": [
+        "Y9",
+        "Advisory",
+        "數位健康",
+        "中英雙語",
+        "配音"
+      ],
+      "date": "2026-11"
+    },
     {
       "slug": "data/y13",
       "cat": "學生數據分析",
