@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Digital Habits Worksheet</title>
+<style>
+:root{--maroon:#7A1030;--tan:#9C7650;--tan-lt:#F4E7D6;--soft:#FBF6F1;--line:#D9C6B2;--ink:#111;--zh:#5A4033}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#EFE9E3;line-height:1.45;font-size:17px}
+.zh{font-family:"Kaiti TC","STKaiti","BiauKai","標楷體","DFKai-SB","KaiTi","楷体",serif;color:var(--zh);font-size:14px;font-weight:400}
+body.hide-zh .zh{display:none!important}
+.page{max-width:860px;margin:24px auto;background:#fff;padding:40px 48px;border-radius:14px;box-shadow:0 4px 20px rgba(60,20,30,.08)}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid var(--maroon);padding-bottom:14px;margin-bottom:8px}
+h1{font-size:30px;color:var(--maroon);line-height:1.15}
+h1 .zh{display:block;font-size:17px;margin-top:2px}
+.sub{font-size:15px;color:#444;margin-top:4px}
+.idrow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:16px 0 6px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--maroon);text-transform:uppercase;letter-spacing:.04em}
+label.f .zh{text-transform:none;letter-spacing:0;margin-left:4px}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--maroon)}
+section{margin-top:28px;break-inside:avoid}
+h2{font-size:21px;color:var(--maroon);display:flex;align-items:center;gap:10px;margin-bottom:4px}
+h2 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--maroon);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center}
+h2 .zh{font-size:15px;color:var(--tan)}
+.hint{font-size:15px;color:#333;margin:2px 0 12px 44px}
+.hint .zh{display:block}
+.q{margin:12px 0}
+.q > p{font-weight:600;margin-bottom:6px}
+.q > p .zh{display:block;font-weight:400}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:2px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer;background:var(--soft)}
+.checks input{margin-top:5px;width:18px;height:18px;accent-color:var(--maroon)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--maroon);color:#fff;text-align:left;padding:8px 10px;font-size:14px}
+th .zh{color:#F6DDBE;display:block;font-size:12px}
+td{border-bottom:1px solid var(--line);padding:6px 6px;vertical-align:top}
+td input,td select{font-size:15px;padding:6px 8px}
+td.num{width:28px;font-weight:700;color:var(--maroon);padding-top:12px}
+.ex{font-size:14px;color:#555;background:var(--soft);border-radius:8px;padding:10px 14px;margin-bottom:10px}
+.ex b{color:var(--maroon)}
+.plan td:first-child{width:38%;background:var(--soft);font-weight:600}
+.plan td:first-child .zh{display:block;font-weight:400}
+.plan td:first-child small{display:block;font-weight:400;color:#444}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;background:rgba(239,233,227,.95);backdrop-filter:blur(4px)}
+.toolbar button,.toolbar a{font:600 15px "Segoe UI",Arial,sans-serif;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;background:#fff;color:var(--maroon);box-shadow:0 1px 4px rgba(0,0,0,.12);text-decoration:none}
+.toolbar .primary{background:var(--maroon);color:#fff}
+.saved{font-size:13px;color:#666;align-self:center}
+footer{margin-top:28px;font-size:13px;color:#666;text-align:center}
+@media (max-width:640px){.page{padding:24px 18px;margin:0;border-radius:0}.idrow,.grid2{grid-template-columns:1fr}.hint{margin-left:0}table.habits thead{display:none}table.habits tr{display:block;border:2px solid var(--line);border-radius:10px;margin-bottom:10px;padding:6px}table.habits td{display:block;border:0}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:12.5px}
+  .toolbar,footer .noprint{display:none}
+  .page{box-shadow:none;margin:0;padding:0;max-width:none}
+  input[type=text],input[type=number],input[type=date],textarea,select{border:0;border-bottom:1px solid #999;border-radius:0;padding:3px 2px;font-size:12.5px;-webkit-appearance:none;appearance:none}
+  .checks input{-webkit-appearance:auto;appearance:auto}
+  section{break-inside:auto}
+  tr,.q,h2{break-inside:avoid}
+  h2{break-after:avoid}
+  section.keep{break-inside:avoid}
+  textarea{min-height:60px;border:1px solid #bbb}
+  .checks label{padding:4px 8px}
+  section{margin-top:16px}
+  h2{font-size:16px}
+  th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2 .n,.plan td:first-child,.checks label,.ex{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="primary" id="print">🖨 Print / Save as PDF</button>
+  <button id="zh">中文 on/off</button>
+  <a href="./">◀ Back to slides</a>
+  <button id="clear">Clear</button>
+  <span class="saved" id="saved"></span>
+</div>
+
+<div class="page">
+<header>
+  <div>
+    <h1>My Digital Habits<span class="zh">我的數位習慣 · 學生工作紙</span></h1>
+    <div class="sub">Year 9 Advisory · Digital Wellbeing <span class="zh">九年級 Advisory · 數位健康</span></div>
+  </div>
+</header>
+
+<div class="idrow">
+  <div><label class="f">Name <span class="zh">姓名</span></label><input type="text" data-k="name"></div>
+  <div><label class="f">Class <span class="zh">班別</span></label><input type="text" data-k="class"></div>
+  <div><label class="f">Date <span class="zh">日期</span></label><input type="date" data-k="date"></div>
+</div>
+
+<!-- 1 Discuss -->
+<section>
+  <h2><span class="n">1</span>After the Video <span class="zh">看完影片</span></h2>
+  <p class="hint">Video: <i>The Pressure to Stay Connected</i><span class="zh">影片：時刻保持連線的壓力</span></p>
+  <div class="q">
+    <p>Which statements sound like you? Tick any that fit.<span class="zh">哪些說法像你？勾選符合的。</span></p>
+    <div class="checks">
+      <label><input type="checkbox" data-k="q1a"><span>“I check my phone more times a day than I can count.”<span class="zh">「我一天查看手機的次數多到數不清。」</span></span></label>
+      <label><input type="checkbox" data-k="q1b"><span>“When I can’t check my phone, I feel like I’m on a different planet.”<span class="zh">「當我不能看手機時，我感覺自己像在另一個星球。」</span></span></label>
+    </div>
+  </div>
+  <div class="q">
+    <p>What was something in the video that resonated with you? Why?<span class="zh">影片中有哪些內容讓你產生共鳴？為什麼？</span></p>
+    <textarea data-k="q1c"></textarea>
+  </div>
+</section>
+
+<!-- 2 Connect & Create -->
+<section>
+  <h2><span class="n">2</span>My Digital Habits <span class="zh">我的數位習慣</span></h2>
+  <p class="hint">A digital habit is something you repeatedly do with a device or app, often without thinking.<span class="zh">數位習慣是指你使用裝置或應用程式時反覆做的事，很多時候是不自覺的。</span></p>
+  <div class="ex"><b>Examples:</b> The first thing I do when I wake up is check my phone. · I check every notification immediately. · I look for new music online every week. · I check in with my parents regularly.<span class="zh" style="display:block">例子：醒來第一件事就是看手機；每則通知都立刻查看；每週上網找新音樂；定期和父母聯絡。</span></div>
+  <table class="habits">
+    <thead><tr><th></th><th>My habit<span class="zh">我的習慣</span></th><th style="width:150px">How often?<span class="zh">多常？</span></th><th style="width:150px">How I feel<span class="zh">我的感受</span></th></tr></thead>
+    <tbody id="habits"></tbody>
+  </table>
+</section>
+
+<!-- 3 Reflect & Act -->
+<section>
+  <h2><span class="n">3</span>How Do My Habits Make Me Feel? <span class="zh">我的習慣讓我有什麼感受？</span></h2>
+  <p class="hint">Look at the feelings you chose above. Not every habit is bad!<span class="zh">看看你在上面選的感受。不是每個習慣都是壞的！</span></p>
+  <div class="grid2">
+    <div class="q"><p>😊 A habit that makes me feel good<span class="zh">讓我感覺好的習慣</span></p><textarea data-k="q3a"></textarea></div>
+    <div class="q"><p>😟 A habit I would like to change<span class="zh">我想改變的習慣</span></p><textarea data-k="q3b"></textarea></div>
+  </div>
+</section>
+
+<!-- 4 Plan -->
+<section>
+  <h2><span class="n">4</span>My Action Plan <span class="zh">我的行動計劃</span></h2>
+  <p class="hint">Start small. Pick one habit and make a pledge you can really keep this week.<span class="zh">從小處開始。選一個習慣，做一個這週真的能做到的承諾。</span></p>
+  <table class="plan">
+    <tr><td>1. Digital Habit<span class="zh">數位習慣</span><small>Which habit do I want to change?</small></td><td><textarea data-k="p1" placeholder="The habit I noticed…"></textarea></td></tr>
+    <tr><td>2. How It Affects Me<span class="zh">對我的影響</span><small>How does it affect my mood, sleep or focus?</small></td><td><textarea data-k="p2" placeholder="It makes me feel…"></textarea></td></tr>
+    <tr><td>3. My Small Pledge<span class="zh">我的小承諾</span><small>One specific action for this week</small></td><td><textarea data-k="p3" placeholder="This week I will…"></textarea></td></tr>
+    <tr><td>4. Support &amp; Reminders<span class="zh">支援與提醒</span><small>What will help me stick to it?</small></td><td><textarea data-k="p4" placeholder="e.g. phone-free bedtime, app limit, a check-in buddy…"></textarea></td></tr>
+    <tr><td>5. Next-Week Check-In<span class="zh">下週檢視</span><small>How did it go? What win can I celebrate?</small></td><td><textarea data-k="p5" placeholder="Complete next week…"></textarea></td></tr>
+  </table>
+</section>
+
+<!-- 5 Extend -->
+<section class="keep">
+  <h2><span class="n">5</span>At Home: Analyse Your Data <span class="zh">在家：分析你的數據</span></h2>
+  <p class="hint">Open <b>Screen Time</b> (Apple) or <b>Digital Wellbeing</b> (Android) on your phone.<span class="zh">在手機打開「螢幕使用時間」或「數位健康」。</span></p>
+  <div class="grid2">
+    <div class="q"><p>Hours on my phone this week<span class="zh">這週使用手機的時數</span></p><input type="text" data-k="h1" placeholder="e.g. 21 hours"></div>
+    <div class="q"><p>When I use my phone most<span class="zh">最常使用手機的時段</span></p><input type="text" data-k="h2" placeholder="e.g. 9–11 pm"></div>
+  </div>
+  <div class="q"><p>My top 3 apps<span class="zh">我用最多時間的 3 個應用程式</span></p>
+    <div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><input type="text" data-k="a1" placeholder="1."><input type="text" data-k="a2" placeholder="2."><input type="text" data-k="a3" placeholder="3."></div></div>
+  <div class="q"><p>What do I learn from the data? Is there anything I might want to change?<span class="zh">我從數據中學到了什麼？有沒有想改變的地方？</span></p><textarea data-k="h3"></textarea></div>
+</section>
+
+<footer><span class="noprint">Your answers are saved in this browser only. Use “Print / Save as PDF” to hand in.<span class="zh" style="display:block">答案只會儲存在這個瀏覽器裡。請按「Print / Save as PDF」交功課。</span></span></footer>
+</div>
+
+<script>
+const KEY='y9-digital-habits-worksheet';
+const FEEL=['','😄 Great','🙂 Good','😐 Okay','😕 Not great','😰 Stressed'];
+const tb=document.getElementById('habits');
+for(let i=1;i<=6;i++){
+  tb.insertAdjacentHTML('beforeend',`<tr><td class="num">${i}</td><td><input type="text" data-k="hb${i}" placeholder="${i===1?'e.g. I scroll TikTok before bed':''}"></td><td><select data-k="hf${i}"><option></option><option>Many times a day</option><option>Every day</option><option>A few times a week</option><option>Sometimes</option></select></td><td><select data-k="he${i}">${FEEL.map(f=>`<option>${f}</option>`).join('')}</select></td></tr>`);
+}
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const fields=[...document.querySelectorAll('[data-k]')];
+fields.forEach(el=>{
+  const v=data[el.dataset.k];
+  if(v!==undefined){ el.type==='checkbox'?el.checked=v:el.value=v; }
+  el.addEventListener('input',save); el.addEventListener('change',save);
+});
+let t;
+function save(){
+  fields.forEach(el=>data[el.dataset.k]=el.type==='checkbox'?el.checked:el.value);
+  try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}
+  const s=document.getElementById('saved'); s.textContent='Saved ✓'; clearTimeout(t); t=setTimeout(()=>s.textContent='',1500);
+}
+document.getElementById('print').onclick=()=>{ const n=(data.name||'').trim(); const old=document.title; if(n) document.title='Digital Habits - '+n; window.print(); document.title=old; };
+document.getElementById('zh').onclick=()=>document.body.classList.toggle('hide-zh');
+document.getElementById('clear').onclick=()=>{ if(!confirm('Clear all answers?'))return; data={}; try{localStorage.removeItem(KEY)}catch(e){} fields.forEach(el=>el.type==='checkbox'?el.checked=false:el.value=''); };
+if(new URLSearchParams(location.search).has('nozh')) document.body.classList.add('hide-zh');
+</script>
+</body>
+</html>
