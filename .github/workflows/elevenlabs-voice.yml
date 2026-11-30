@@ -1,0 +1,66 @@
+name: Generate ElevenLabs voiceover
+
+# Runs when a lesson's narration.json changes (or manually), generates
+# audio/slideNN.mp3 with ElevenLabs Eleven v4 and commits them back.
+# Needs repository secret ELEVENLABS_API_KEY (Settings > Secrets and variables > Actions).
+
+on:
+  push:
+    branches: [main]
+    paths: ['**/narration.json']
+  workflow_dispatch:
+    inputs:
+      path:
+        description: 'Lesson folder (contains narration.json + generate_voice.py)'
+        required: true
+        default: 'advisory/digital'
+      voice:
+        description: 'Voice ID (leave empty = American female voice)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: elevenlabs-voice
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Find lesson folders
+        id: dirs
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "list=${{ inputs.path }}" >> "$GITHUB_OUTPUT"
+          else
+            dirs=$(git diff --name-only HEAD~1 HEAD -- '*narration.json' | xargs -r -n1 dirname | sort -u | tr '\n' ' ')
+            echo "list=$dirs" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Generate audio
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VOICE: ${{ inputs.voice }}
+        run: |
+          if [ -z "$ELEVENLABS_API_KEY" ]; then echo "::error::Add the ELEVENLABS_API_KEY repository secret first"; exit 1; fi
+          for d in ${{ steps.dirs.outputs.list }}; do
+            if [ ! -f "$d/generate_voice.py" ]; then echo "skip $d (no generate_voice.py)"; continue; fi
+            echo "== $d"
+            if [ -n "$VOICE" ]; then python3 "$d/generate_voice.py" --voice "$VOICE"; else python3 "$d/generate_voice.py"; fi
+          done
+      - name: Commit audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.mp3'
+          if git diff --cached --quiet; then echo "No audio changes"; exit 0; fi
+          git commit -m "Add ElevenLabs voiceover audio"
+          git push
