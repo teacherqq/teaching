@@ -32,3 +32,9 @@
 - 不想用程式：也可以把 `narration.json` 的文字逐頁貼到 ElevenLabs 網站，下載 mp3 後改名為 `slide02.mp3` 等等
 
 還沒有 mp3 的頁面，會自動改用瀏覽器內建的英文語音播放。
+
+## 自動生成（GitHub Actions）
+倉庫已設定 `.github/workflows/elevenlabs-voice.yml`：
+- 在 GitHub 倉庫 Settings → Secrets and variables → Actions 新增 `ELEVENLABS_API_KEY`（只需一次）
+- 之後只要修改並推送任何課程資料夾裡的 `narration.json`，就會自動生成 mp3 並提交
+- 也可以在 Actions → Generate ElevenLabs voiceover → Run workflow 手動執行，輸入資料夾（例如 `advisory/digital`）
