@@ -1,17 +1,62 @@
 {
   "cats": [
-    "課堂互動 · 分組比賽",
-    "語文學習",
-    "GCS 課程",
-    "學生數據分析",
-    "文學分析 · 口試",
-    "Olivia · Year 3",
-    "Advisory · 生活與品格"
+    "Great China Study · GCS",
+    "MYP 中文",
+    "DP 中文",
+    "通用課堂工具",
+    "Olivia",
+    "Vibe Coding for Fun"
   ],
   "docs": [
     {
+      "slug": "",
+      "cat": "DP 中文",
+      "zh": "HL 閱讀真題練習",
+      "en": "Chinese B HL · Reading Past Papers",
+      "desc": "歷年 HL Paper 1 閱讀真題：在線作答、按評分標準自動評分、逐題建議、繁簡切換與個人詞彙表。需輸入學生密碼。",
+      "tags": [
+        "DP Chinese B",
+        "HL",
+        "真題",
+        "自動評分"
+      ],
+      "date": "2026-12",
+      "abs": "https://teacherqq.github.io/ib-hl-reading/"
+    },
+    {
+      "slug": "",
+      "cat": "DP 中文",
+      "zh": "SL 閱讀真題練習",
+      "en": "Chinese B SL · Reading Past Papers",
+      "desc": "2002–2016 共 30 份 SL Paper 1 閱讀真題：自動評分、逐題建議、成績自動傳到 Google 試算表。需輸入學生密碼。",
+      "tags": [
+        "DP Chinese B",
+        "SL",
+        "真題",
+        "自動評分",
+        "Google Sheets"
+      ],
+      "date": "2026-12",
+      "abs": "https://teacherqq.github.io/ib-sl-reading/"
+    },
+    {
+      "slug": "gcs/songyuan",
+      "cat": "Great China Study · GCS",
+      "zh": "老張夫婦遊宋朝｜生活動畫",
+      "en": "A Day in Song China · Interactive Animation",
+      "desc": "跟著老張夫婦走進宋朝日常：都城、市集、茶飲、美食、服飾、交子與四大發明等場景動畫，中文配音配中英字幕；穿插生活選擇題、換裝與選餐互動，最後有複習與驚喜動畫。",
+      "tags": [
+        "GCS",
+        "宋朝",
+        "生活動畫",
+        "中英字幕",
+        "互動遊戲"
+      ],
+      "date": "2026-11"
+    },
+    {
       "slug": "advisory/digital",
-      "cat": "Advisory · 生活與品格",
+      "cat": "MYP 中文",
       "zh": "數位健康：我有哪些數位習慣？",
       "en": "Digital Wellbeing · What Are My Digital Habits?",
       "desc": "Y9 Advisory 中英雙語簡報（11 頁）：英文大字為主、楷體中文小字供老師參考（按 C 切換）。包含影片討論、數位習慣定義、表情反思、行動計劃表（可直接打字）和在家分析螢幕使用時間。按 V 開啟英文配音並自動翻頁（ElevenLabs v4 美式女聲，未生成 mp3 前使用瀏覽器語音）。",
@@ -25,53 +70,127 @@
       "date": "2026-11"
     },
     {
-      "slug": "data/y13",
-      "cat": "學生數據分析",
-      "zh": "十三年級數據",
-      "en": "Y13 Student Data",
-      "desc": "Y13 BSL1 成績看板（真實數據，最新版）：全班總覽與預警、紅名學生技能下滑提示、學生個人趨勢、聽說讀寫四項技能（25 分制）、課堂觀察語音輸入、中英雙語學習建議與家長版 PDF。僅老師本人登入後可以打開。",
+      "slug": "Chinesebvocabulary",
+      "cat": "DP 中文",
+      "zh": "BSL 主題重點詞句",
+      "en": "Chinese B SL · Theme Vocabulary",
+      "desc": "按五大 IB 主題整理的重點詞語、拼音、英文釋義、成語俗語與翻譯句；可搜尋、朗讀、背誦和收藏。",
       "tags": [
-        "Y13",
-        "DP Chinese B",
-        "成績分析",
-        "學習建議",
-        "儀表盤"
+        "BSL",
+        "五大主題",
+        "繁簡切換",
+        "朗讀",
+        "我的詞表"
       ],
-      "date": "2026-10"
+      "date": "2026-11"
     },
     {
-      "slug": "data/demo",
-      "cat": "學生數據分析",
-      "zh": "學習數據看板示範",
-      "en": "Demo · Sample Data",
-      "desc": "公開示範版：所有姓名與分數均為虛構。可以體驗全班總覽、名字信號燈、優先反饋名單、四項技能篩選、學生個人頁、單人模式與中英切換。改動只保存在你自己的瀏覽器裏。",
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "Olivia 的學習樂園（主頁）",
+      "en": "Olivia's Learning World",
+      "desc": "Olivia 所有學習網站的入口：中文、注音、數學、時間表。",
       "tags": [
-        "示範",
-        "虛構數據",
-        "成績分析",
-        "學習建議",
-        "儀表盤"
+        "主頁",
+        "Year 3"
       ],
-      "date": "2026-10"
+      "date": "2026-11",
+      "abs": "https://teacherqq.github.io/olivia/"
     },
     {
-      "slug": "olivia/year3unit2",
-      "cat": "Olivia · Year 3",
-      "zh": "守株待兔｜寓言動畫",
-      "en": "Waiting by the Stump for Rabbits · Fable Animation",
-      "desc": "Year 3 Unit 2 寓言《守株待兔》：剪紙立體書風格動畫（約 1 分鐘，帶拼音字幕）和拼音朗讀版（約 51 秒），一頁切換播放，可全螢幕投影。",
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "單元二聽寫｜亡羊補牢・守株待兔",
+      "en": "Unit 2 Dictation · Fables",
+      "desc": "兩篇寓言的聽寫練習，聽音頻寫字、看筆順。",
       "tags": [
         "Year 3",
-        "守株待兔",
-        "寓言",
-        "動畫",
-        "拼音"
+        "聽寫",
+        "寓言"
       ],
-      "date": "2026-10"
+      "date": "2026-11",
+      "abs": "https://teacherqq.github.io/olivia/dictation-fables/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "乘除法冒險島",
+      "en": "Math Adventure Island",
+      "desc": "闖關式乘除法練習，答對收集貼紙。",
+      "tags": [
+        "數學",
+        "乘除法",
+        "貼紙"
+      ],
+      "date": "2026-11",
+      "abs": "https://teacherqq.github.io/olivia/math-adventure-island/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "認識時間",
+      "en": "Telling the Time",
+      "desc": "小二數學互動課堂：認識鐘面、讀時間。",
+      "tags": [
+        "數學",
+        "時間"
+      ],
+      "date": "2026-11",
+      "abs": "https://teacherqq.github.io/olivia/telling-time/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "Olivia 的一週時間表",
+      "en": "Olivia's Weekly Schedule",
+      "desc": "一週課程與活動時間表。",
+      "tags": [
+        "時間表"
+      ],
+      "date": "2026-11",
+      "abs": "https://teacherqq.github.io/olivia/schedule/"
+    },
+    {
+      "slug": "personal/christmas-tree",
+      "cat": "Vibe Coding for Fun",
+      "zh": "互動聖誕記憶樹",
+      "en": "Interactive Christmas Memory Tree",
+      "desc": "Three.js 粒子聖誕樹：上傳照片變成漂浮卡片，自訂賀卡和音樂，攝像頭手勢控制。",
+      "tags": [
+        "Three.js",
+        "手勢控制",
+        "聖誕賀卡"
+      ],
+      "date": "2026-11"
+    },
+    {
+      "slug": "personal",
+      "cat": "Vibe Coding for Fun",
+      "zh": "個人 Vibe Coding 合集",
+      "en": "Personal Vibe Coding Collection",
+      "desc": "和 AI 一起做的個人小作品總入口。",
+      "tags": [
+        "Vibe Coding",
+        "個人作品"
+      ],
+      "date": "2026-11"
+    },
+    {
+      "slug": "research",
+      "cat": "Vibe Coding for Fun",
+      "zh": "Q老師 Research｜知行合一",
+      "en": "Research · AI-native Teaching",
+      "desc": "AI 原生教師的理念短片，以及用 vibe coding 做教學網站、數據看板、真題庫的實踐分享。部分放映需密碼。",
+      "tags": [
+        "AI 教學",
+        "Vibe Coding",
+        "影片"
+      ],
+      "date": "2026-11"
     },
     {
       "slug": "gcs/year9lesson5",
-      "cat": "GCS 課程",
+      "cat": "Great China Study · GCS",
       "zh": "宋朝社會經濟與發展｜講解＋遊戲",
       "en": "Song Dynasty Economy · Narrated Lesson & Games",
       "desc": "Y9 第五課時：約 12 分鐘繁體中文講解（中英字幕、趣味配音、宋代小曲配樂），以農夫老張一家的生活串起經濟重心南移、農業、手工業、海外貿易、夜市與交子；穿插 6 道生活選擇題，最後三關互動遊戲，答對有音效和彩紙。",
@@ -86,148 +205,8 @@
       "date": "2026-10"
     },
     {
-      "slug": "gcs/songyuan",
-      "cat": "GCS 課程",
-      "zh": "老張夫婦遊宋朝｜生活動畫",
-      "en": "A Day in Song China · Interactive Animation",
-      "desc": "跟著老張夫婦走進宋朝日常：都城、市集、茶飲、美食、服飾、交子與四大發明等場景動畫，中文配音配中英字幕；穿插生活選擇題、換裝與選餐互動，最後有複習與驚喜動畫。",
-      "tags": [
-        "GCS",
-        "宋朝",
-        "生活動畫",
-        "中英字幕",
-        "互動遊戲"
-      ],
-      "date": "2026-11"
-    },
-    {
-      "slug": "bhl/jimodeshiqisui",
-      "cat": "文學分析 · 口試",
-      "zh": "寂寞的十七歲｜文學遊戲",
-      "en": "Lonely Seventeen · Literary Exploration Game",
-      "desc": "白先勇《寂寞的十七歲》文學探索遊戲：13 個場景插畫配原文線索，五類共 50 道題（錯題提示、重答、文本證據與解析），最後整理 3–4 分鐘口語提綱；本機自動保存進度與草稿。",
-      "tags": [
-        "白先勇",
-        "寂寞的十七歲",
-        "文學遊戲",
-        "文本證據",
-        "文學手法",
-        "口試提綱"
-      ],
-      "date": "2026-10"
-    },
-    {
-      "slug": "word-games",
-      "cat": "課堂互動 · 分組比賽",
-      "zh": "詞語小遊戲｜生詞五子棋・詞語翻翻樂",
-      "en": "Vocabulary Games · Word Line & Flip Cards",
-      "desc": "兩個課堂詞語遊戲：生詞五子棋（2–4 隊輪流說出生詞並在棋盤上標記，先連成一線獲勝，可選 3×3 至 6×6 棋盤、重新打亂、雙擊撤回）；詞語翻翻樂（學生在表達中用到詞語，老師翻牌加分，難詞 2 分）。詞語可自行輸入，繁簡並列。",
-      "tags": [
-        "分組比賽",
-        "生詞五子棋",
-        "詞語翻翻樂",
-        "繁簡並列",
-        "自訂詞語"
-      ],
-      "date": "2026-10"
-    },
-    {
-      "slug": "y9b3u2-hub",
-      "cat": "語文學習",
-      "zh": "選擇與溝通｜第二單元課件合集",
-      "en": "Choice & Communication · Unit 2 Lesson Hub",
-      "desc": "Y9B3 Unit 2 互動課件入口：單元總覽與溝通導入討論、《給媽媽的一封信》《日記一篇》《抉擇》《給表哥的電子郵件》。立體卡片扇形排列，懸停抬起、鄰卡讓位，點卡片進入各課課件。",
-      "tags": [
-        "Unit 2",
-        "課件合集",
-        "立體卡片",
-        "單元導入",
-        "四篇課文"
-      ],
-      "date": "2026-10"
-    },
-    {
-      "slug": "y9b3u2-00",
-      "cat": "語文學習",
-      "zh": "選擇與溝通｜單元導入",
-      "en": "Choice & Communication · Unit Intro",
-      "desc": "Y9B3 Unit 2 單元導入幻燈片：單元重點、評估安排和 B/C/D 自查清單，溝通的定義、看圖討論、《家有兒女》影片和問答、有效與失敗溝通對照圖，點格逐條顯示，繁簡切換。",
-      "tags": [
-        "Unit 2",
-        "單元導入",
-        "溝通",
-        "影片討論",
-        "評估標準"
-      ],
-      "date": "2026-10"
-    },
-    {
-      "slug": "y9b3u2-04",
-      "cat": "語文學習",
-      "zh": "給表哥的電子郵件｜互動課文",
-      "en": "An Email to My Cousin · Interactive Reading",
-      "desc": "Y9B3 Unit 2 第四課幻燈片：升上中學的表弟寫電郵向表哥訴說學習、交友、和父母相處三方面的煩惱。上繁下簡、點段朗讀，每頁接練習題；說說你的煩惱、總結表弟的煩惱、兩人一組出主意、重點句式仿寫、電子郵件格式、18 張詞彙卡、聽寫詞語和電郵寫作任務。",
-      "tags": [
-        "Unit 2",
-        "電子郵件",
-        "上繁下簡",
-        "點段朗讀",
-        "電郵格式",
-        "課堂標註"
-      ],
-      "date": "2026-10"
-    },
-    {
-      "slug": "y9b3u2-03",
-      "cat": "語文學習",
-      "zh": "抉擇｜互動課文",
-      "en": "Making a Choice · Interactive Reading",
-      "desc": "Y9B3 Unit 2 第三課幻燈片：爸爸和兒子的對話，上繁下簡、點段朗讀（旁白、爸爸、兒子分角色配音），每頁接練習題；導入影片與討論、反問句改陳述句、如何選擇、抉擇思維導圖、對話格式、22 張詞彙卡、情境練習和電郵寫作任務。",
-      "tags": [
-        "Unit 2",
-        "對話",
-        "上繁下簡",
-        "分角色朗讀",
-        "思維導圖",
-        "課堂標註"
-      ],
-      "date": "2026-10"
-    },
-    {
-      "slug": "y9b3u2-02",
-      "cat": "語文學習",
-      "zh": "日記一篇｜互動課文",
-      "en": "A Diary Entry · Interactive Reading",
-      "desc": "Y9B3 Unit 2 第二課幻燈片：上繁下簡、點哪段讀哪段（真人中文配音），每頁接選擇、多選、是非、問答題；角色扮演「明天的談話」、寫作手法、日記格式講解，30 張詞彙卡（例句挖空猜詞）；水彩插圖，投影大字，課堂標註。",
-      "tags": [
-        "Unit 2",
-        "日記",
-        "上繁下簡",
-        "點段朗讀",
-        "多題型練習",
-        "課堂標註"
-      ],
-      "date": "2026-10"
-    },
-    {
-      "slug": "y9b3u2",
-      "cat": "語文學習",
-      "zh": "給媽媽的一封信｜互動課文",
-      "en": "A Letter to Mom · Interactive Reading",
-      "desc": "Y9B3 Unit 2 第一課幻燈片：上繁下簡、點哪段讀哪段（真人中文配音），每段後接選擇、多選、是非、問答題，書信格式講解，詞彙翻卡；水彩插圖，投影大字、可調字號，課堂標註（螢光、改色、加粗、底線、批註）。",
-      "tags": [
-        "Unit 2",
-        "書信",
-        "上繁下簡",
-        "點段朗讀",
-        "多題型練習",
-        "課堂標註"
-      ],
-      "date": "2026-10"
-    },
-    {
       "slug": "silk-road",
-      "cat": "GCS 課程",
+      "cat": "Great China Study · GCS",
       "zh": "絲綢之路｜動畫",
       "en": "The Silk Roads · Animated Lesson",
       "desc": "九個場景的楷體動畫：張騫出使、絲路城市接力地圖、往來商品、文化交流、海上絲路與今日絲路。全程真人風格中文配音與五聲音階背景音樂，最後是有語音的四題小測驗。",
@@ -242,55 +221,102 @@
       "date": "2026-10"
     },
     {
-      "slug": "bhl/anlexiangdeyiri",
-      "cat": "文學分析 · 口試",
-      "zh": "安樂鄉的一日｜作品分析",
-      "en": "One Day in Annex Hill · Close Reading",
-      "desc": "白先勇《安樂鄉》深度閱讀引導：四個章節分層解讀，涵蓋小說表面秩序與精神牢籠、聚焦式人物描寫、原生概念對照（故鄉／祖居／家／安樂鄉）、中美文化價值衝突，以及原文朗讀與人物關係圖。",
+      "slug": "y9b3u2-hub",
+      "cat": "MYP 中文",
+      "zh": "選擇與溝通｜第二單元課件合集",
+      "en": "Choice & Communication · Unit 2 Lesson Hub",
+      "desc": "Y9B3 Unit 2 互動課件入口：單元總覽與溝通導入討論、《給媽媽的一封信》《日記一篇》《抉擇》《給表哥的電子郵件》。立體卡片扇形排列，懸停抬起、鄰卡讓位，點卡片進入各課課件。",
       "tags": [
-        "白先勇",
-        "安樂鄉",
-        "章節分析",
-        "人物描寫",
-        "文化衝突",
-        "原文朗讀"
+        "Unit 2",
+        "課件合集",
+        "立體卡片",
+        "單元導入",
+        "四篇課文"
       ],
       "date": "2026-10"
     },
     {
-      "slug": "bhl/jindanainai",
-      "cat": "文學分析 · 口試",
-      "zh": "金大奶奶｜作品分析",
-      "en": "Old Mrs. Chin · Close Reading",
-      "desc": "白先勇《金大奶奶》閱讀引導：從孩子的旁觀視角，讀出傳統大家庭中的權力、沉默與女性悲劇。四個部分分層解讀（金家秩序、被排斥者、權力衝突、悲劇餘波），附作品背景、人物介紹、IB 主題連結、CAPS 口試整理、詞彙表與自我檢查，可繁簡切換。",
+      "slug": "y9b3u2-00",
+      "cat": "MYP 中文",
+      "zh": "選擇與溝通｜單元導入",
+      "en": "Choice & Communication · Unit Intro",
+      "desc": "Y9B3 Unit 2 單元導入幻燈片：單元重點、評估安排和 B/C/D 自查清單，溝通的定義、看圖討論、《家有兒女》影片和問答、有效與失敗溝通對照圖，點格逐條顯示，繁簡切換。",
       "tags": [
-        "白先勇",
-        "金大奶奶",
-        "章節分析",
-        "女性悲劇",
-        "CAPS 口試",
-        "繁簡切換"
+        "Unit 2",
+        "單元導入",
+        "溝通",
+        "影片討論",
+        "評估標準"
       ],
       "date": "2026-10"
     },
     {
-      "slug": "classroom-challenge",
-      "cat": "課堂互動 · 分組比賽",
-      "zh": "課堂挑戰賽",
-      "en": "Classroom Challenge",
-      "desc": "分組搶答計分板：按課文難度自訂 100 / 200 / 300 分題板，全屏楷體題卡點一下翻面看答案，加分減分有真人語音鼓勵，支援半分計分、多套題板存檔，題目可從 Excel 直接貼上導入。",
+      "slug": "y9b3u2",
+      "cat": "MYP 中文",
+      "zh": "給媽媽的一封信｜互動課文",
+      "en": "A Letter to Mom · Interactive Reading",
+      "desc": "Y9B3 Unit 2 第一課幻燈片：上繁下簡、點哪段讀哪段（真人中文配音），每段後接選擇、多選、是非、問答題，書信格式講解，詞彙翻卡；水彩插圖，投影大字、可調字號，課堂標註（螢光、改色、加粗、底線、批註）。",
       "tags": [
-        "分組搶答",
-        "計分板",
-        "題卡翻面",
-        "音效語音",
-        "題庫存檔"
+        "Unit 2",
+        "書信",
+        "上繁下簡",
+        "點段朗讀",
+        "多題型練習",
+        "課堂標註"
       ],
-      "date": "2026-09"
+      "date": "2026-10"
+    },
+    {
+      "slug": "y9b3u2-02",
+      "cat": "MYP 中文",
+      "zh": "日記一篇｜互動課文",
+      "en": "A Diary Entry · Interactive Reading",
+      "desc": "Y9B3 Unit 2 第二課幻燈片：上繁下簡、點哪段讀哪段（真人中文配音），每頁接選擇、多選、是非、問答題；角色扮演「明天的談話」、寫作手法、日記格式講解，30 張詞彙卡（例句挖空猜詞）；水彩插圖，投影大字，課堂標註。",
+      "tags": [
+        "Unit 2",
+        "日記",
+        "上繁下簡",
+        "點段朗讀",
+        "多題型練習",
+        "課堂標註"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "slug": "y9b3u2-03",
+      "cat": "MYP 中文",
+      "zh": "抉擇｜互動課文",
+      "en": "Making a Choice · Interactive Reading",
+      "desc": "Y9B3 Unit 2 第三課幻燈片：爸爸和兒子的對話，上繁下簡、點段朗讀（旁白、爸爸、兒子分角色配音），每頁接練習題；導入影片與討論、反問句改陳述句、如何選擇、抉擇思維導圖、對話格式、22 張詞彙卡、情境練習和電郵寫作任務。",
+      "tags": [
+        "Unit 2",
+        "對話",
+        "上繁下簡",
+        "分角色朗讀",
+        "思維導圖",
+        "課堂標註"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "slug": "y9b3u2-04",
+      "cat": "MYP 中文",
+      "zh": "給表哥的電子郵件｜互動課文",
+      "en": "An Email to My Cousin · Interactive Reading",
+      "desc": "Y9B3 Unit 2 第四課幻燈片：升上中學的表弟寫電郵向表哥訴說學習、交友、和父母相處三方面的煩惱。上繁下簡、點段朗讀，每頁接練習題；說說你的煩惱、總結表弟的煩惱、兩人一組出主意、重點句式仿寫、電子郵件格式、18 張詞彙卡、聽寫詞語和電郵寫作任務。",
+      "tags": [
+        "Unit 2",
+        "電子郵件",
+        "上繁下簡",
+        "點段朗讀",
+        "電郵格式",
+        "課堂標註"
+      ],
+      "date": "2026-10"
     },
     {
       "slug": "y9b3u2-choice-communication",
-      "cat": "語文學習",
+      "cat": "MYP 中文",
       "zh": "Y9B3U2 詞語學習網站",
       "en": "Y9 Band 3 Unit 2 · Chinese Vocabulary",
       "desc": "四課：《給媽媽的一封信》《日記一篇》《抉擇》《給表哥的電子郵件》。拓展詞＋重點詞（田字格筆畫動畫）＋成語／句式知識，另有選詞填空、成語選詞填空、詞義選擇、句式練習與詞卡，繁簡切換＋植物積分系統。",
@@ -306,7 +332,7 @@
     },
     {
       "slug": "y9-chinese-unit3",
-      "cat": "語文學習",
+      "cat": "MYP 中文",
       "zh": "Y9 Unit 3 詞語學習網站",
       "en": "Y9 Unit 3 · Chinese Vocabulary",
       "desc": "Y9 中文詞語學習：田字格筆畫動畫配神經語音朗讀，選詞填空與重點詞練習，適合課堂與課後自修複習。",
@@ -319,8 +345,200 @@
       "date": "2026-10"
     },
     {
+      "slug": "bhl/anlexiangdeyiri",
+      "cat": "DP 中文",
+      "zh": "安樂鄉的一日｜作品分析",
+      "en": "One Day in Annex Hill · Close Reading",
+      "desc": "白先勇《安樂鄉》深度閱讀引導：四個章節分層解讀，涵蓋小說表面秩序與精神牢籠、聚焦式人物描寫、原生概念對照（故鄉／祖居／家／安樂鄉）、中美文化價值衝突，以及原文朗讀與人物關係圖。",
+      "tags": [
+        "白先勇",
+        "安樂鄉",
+        "章節分析",
+        "人物描寫",
+        "文化衝突",
+        "原文朗讀"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "slug": "bhl/anlexiangyiri",
+      "cat": "DP 中文",
+      "zh": "安樂鄉一日｜CAPS 口試整理",
+      "en": "B HL Literature · Annex Hill (Oral Prep)",
+      "desc": "《安樂鄉》舊版閱讀引導，附 CAPS 口試整理，可下載成 Word 檔。",
+      "tags": [
+        "白先勇",
+        "CAPS 口試",
+        "可下載"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "slug": "bhl/jindanainai",
+      "cat": "DP 中文",
+      "zh": "金大奶奶｜作品分析",
+      "en": "Old Mrs. Chin · Close Reading",
+      "desc": "白先勇《金大奶奶》閱讀引導：從孩子的旁觀視角，讀出傳統大家庭中的權力、沉默與女性悲劇。四個部分分層解讀（金家秩序、被排斥者、權力衝突、悲劇餘波），附作品背景、人物介紹、IB 主題連結、CAPS 口試整理、詞彙表與自我檢查，可繁簡切換。",
+      "tags": [
+        "白先勇",
+        "金大奶奶",
+        "章節分析",
+        "女性悲劇",
+        "CAPS 口試",
+        "繁簡切換"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "slug": "bhl/jimodeshiqisui",
+      "cat": "DP 中文",
+      "zh": "寂寞的十七歲｜文學遊戲",
+      "en": "Lonely Seventeen · Literary Exploration Game",
+      "desc": "白先勇《寂寞的十七歲》文學探索遊戲：13 個場景插畫配原文線索，五類共 50 道題（錯題提示、重答、文本證據與解析），最後整理 3–4 分鐘口語提綱；本機自動保存進度與草稿。",
+      "tags": [
+        "白先勇",
+        "寂寞的十七歲",
+        "文學遊戲",
+        "文本證據",
+        "文學手法",
+        "口試提綱"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "slug": "data/y13",
+      "cat": "DP 中文",
+      "zh": "十三年級數據",
+      "en": "Y13 Student Data",
+      "desc": "Y13 BSL1 成績看板（真實數據，最新版）：全班總覽與預警、紅名學生技能下滑提示、學生個人趨勢、聽說讀寫四項技能（25 分制）、課堂觀察語音輸入、中英雙語學習建議與家長版 PDF。僅老師本人登入後可以打開。",
+      "tags": [
+        "Y13",
+        "DP Chinese B",
+        "成績分析",
+        "學習建議",
+        "儀表盤"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "slug": "word-games",
+      "cat": "通用課堂工具",
+      "zh": "詞語小遊戲｜生詞五子棋・詞語翻翻樂",
+      "en": "Vocabulary Games · Word Line & Flip Cards",
+      "desc": "兩個課堂詞語遊戲：生詞五子棋（2–4 隊輪流說出生詞並在棋盤上標記，先連成一線獲勝，可選 3×3 至 6×6 棋盤、重新打亂、雙擊撤回）；詞語翻翻樂（學生在表達中用到詞語，老師翻牌加分，難詞 2 分）。詞語可自行輸入，繁簡並列。",
+      "tags": [
+        "分組比賽",
+        "生詞五子棋",
+        "詞語翻翻樂",
+        "繁簡並列",
+        "自訂詞語"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "slug": "data/demo",
+      "cat": "通用課堂工具",
+      "zh": "學習數據看板示範",
+      "en": "Demo · Sample Data",
+      "desc": "公開示範版：所有姓名與分數均為虛構。可以體驗全班總覽、名字信號燈、優先反饋名單、四項技能篩選、學生個人頁、單人模式與中英切換。改動只保存在你自己的瀏覽器裏。",
+      "tags": [
+        "示範",
+        "虛構數據",
+        "成績分析",
+        "學習建議",
+        "儀表盤"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "三年級中文 單元一",
+      "en": "Grade 3 Chinese · Unit 1",
+      "desc": "單元一學習重點：詞語朗讀、筆順動畫與練習。",
+      "tags": [
+        "Year 3",
+        "詞語",
+        "筆順"
+      ],
+      "date": "2026-10",
+      "abs": "https://teacherqq.github.io/olivia/grade3-chinese-unit1/"
+    },
+    {
+      "slug": "olivia/year3unit2",
+      "cat": "Olivia",
+      "zh": "守株待兔｜寓言動畫",
+      "en": "Waiting by the Stump for Rabbits · Fable Animation",
+      "desc": "Year 3 Unit 2 寓言《守株待兔》：剪紙立體書風格動畫（約 1 分鐘，帶拼音字幕）和拼音朗讀版（約 51 秒），一頁切換播放，可全螢幕投影。",
+      "tags": [
+        "Year 3",
+        "守株待兔",
+        "寓言",
+        "動畫",
+        "拼音"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "注音符號學習",
+      "en": "Zhuyin · Bopomofo",
+      "desc": "ㄅㄆㄇ 注音符號與聲調，每個符號都有發音。",
+      "tags": [
+        "注音",
+        "發音"
+      ],
+      "date": "2026-10",
+      "abs": "https://teacherqq.github.io/olivia/zhuyin-bopomofo/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "記憶加工島",
+      "en": "Brain Island",
+      "desc": "記憶與專注力小遊戲。",
+      "tags": [
+        "記憶",
+        "遊戲"
+      ],
+      "date": "2026-10",
+      "abs": "https://teacherqq.github.io/olivia/brain-island/"
+    },
+    {
+      "slug": "",
+      "cat": "DP 中文",
+      "zh": "BHL 文學分析與口試工作站",
+      "en": "BHL Literary Analysis & Individual Oral Hub",
+      "desc": "文學分析基本思路、常用寫作手法與人物描寫術語、五大主題分析框架、常用分析句型，以及「3–4 分鐘完整分析」的範例拆解與口試注意事項。",
+      "tags": [
+        "文學分析",
+        "個人口試",
+        "術語工具箱",
+        "分析句型",
+        "五大主題"
+      ],
+      "date": "2026-09",
+      "abs": "https://teacherqq.github.io/working/bhl-literature/"
+    },
+    {
+      "slug": "classroom-challenge",
+      "cat": "通用課堂工具",
+      "zh": "課堂挑戰賽",
+      "en": "Classroom Challenge",
+      "desc": "分組搶答計分板：按課文難度自訂 100 / 200 / 300 分題板，全屏楷體題卡點一下翻面看答案，加分減分有真人語音鼓勵，支援半分計分、多套題板存檔，題目可從 Excel 直接貼上導入。",
+      "tags": [
+        "分組搶答",
+        "計分板",
+        "題卡翻面",
+        "音效語音",
+        "題庫存檔"
+      ],
+      "date": "2026-09"
+    },
+    {
       "slug": "y9gcsb3",
-      "cat": "GCS 課程",
+      "cat": "Great China Study · GCS",
       "zh": "Y9 GCS Band 3 備課資源",
       "en": "Y9 GCS Band 3 · Teaching Materials",
       "desc": "Y9 GCS Band 3 課程備課頁面與 lesson1 教學資源，供課堂講解與學生練習使用。",
@@ -333,22 +551,8 @@
       "date": "2026-08"
     },
     {
-      "slug": "ibdp-bhl-resources",
-      "cat": "文學分析 · 口試",
-      "zh": "IBDP / BHL 教材資源",
-      "en": "IBDP / BHL Resources",
-      "desc": "IBDP 與 BHL 課程教材資源：主題探討、寫作框架與課堂可用材料，配合 BHL 文學分析與口試工作站使用。",
-      "tags": [
-        "IBDP",
-        "BHL",
-        "教材",
-        "主題探討"
-      ],
-      "date": "2026-07"
-    },
-    {
       "slug": "y9gcs",
-      "cat": "GCS 課程",
+      "cat": "Great China Study · GCS",
       "zh": "Y9 GCS 課程專區",
       "en": "Y9 GCS · Course Hub",
       "desc": "Y9 GCS 課程專區（待建），預留作為 Y9 GCS 各單元課程資源的匯集入口。",
@@ -360,20 +564,18 @@
       "date": "2026-08"
     },
     {
-      "slug": "",
-      "abs": "https://teacherqq.github.io/working/bhl-literature/",
-      "cat": "文學分析 · 口試",
-      "zh": "BHL 文學分析與口試工作站",
-      "en": "BHL Literary Analysis & Individual Oral Hub",
-      "desc": "文學分析基本思路、常用寫作手法與人物描寫術語、五大主題分析框架、常用分析句型，以及「3–4 分鐘完整分析」的範例拆解與口試注意事項。",
+      "slug": "ibdp-bhl-resources",
+      "cat": "DP 中文",
+      "zh": "IBDP / BHL 教材資源",
+      "en": "IBDP / BHL Resources",
+      "desc": "IBDP 與 BHL 課程教材資源：主題探討、寫作框架與課堂可用材料，配合 BHL 文學分析與口試工作站使用。",
       "tags": [
-        "文學分析",
-        "個人口試",
-        "術語工具箱",
-        "分析句型",
-        "五大主題"
+        "IBDP",
+        "BHL",
+        "教材",
+        "主題探討"
       ],
-      "date": "2026-09"
+      "date": "2026-07"
     }
   ]
 }
