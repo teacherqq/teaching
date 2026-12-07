@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="zh-Hant" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明朝的建立與滅亡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ead6; --paper2:#e9dcc0; --ink:#2b2420; --ink2:#5a4a3c;
+  --celadon:#8fb3ab; --celadon-d:#4f7f78; --ochre:#a8672f; --cinnabar:#b23a2e; --gold:#c9a24a;
+  --kai:"Kaiti TC","Kaiti SC","STKaiti","BiauKai","DFKai-SB","KaiTi","楷体","LXGW WenKai TC","AR PL UKai TW",serif;
+  --en:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1d1915;color:var(--ink);font-family:var(--kai);font-weight:700;overflow:hidden}
+#wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
+#stage{position:relative;width:min(100%,1680px,calc((100vh - 76px)*16/9));aspect-ratio:16/9;background:var(--paper);
+  border-radius:10px;overflow:hidden;container-type:inline-size;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.35;
+  background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.6),transparent 60%),radial-gradient(ellipse at 90% 90%,rgba(168,103,47,.18),transparent 60%)}
+i,.en{font-family:var(--en);font-style:italic;font-weight:600;color:var(--ink2)}
+
+/* scenes */
+.scene{position:absolute;left:0;right:0;top:0;bottom:21%;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;z-index:2}
+.scene.on{opacity:1;visibility:visible}
+.bgimg{position:absolute;inset:0;background-size:cover;background-position:center}
+.kb{animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-3%,-2%)}}
+.dim::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(243,234,214,.55),rgba(243,234,214,.8))}
+.dark::after{content:"";position:absolute;inset:0;background:rgba(20,16,12,.55)}
+
+.pop{opacity:0;transform:translateY(1.6cqw) scale(.97);transition:opacity .7s,transform .7s;pointer-events:none}
+.pop.show{opacity:1;transform:none;pointer-events:auto}
+.pop.gone{opacity:0!important;transform:translateY(-1cqw) scale(.98)!important;pointer-events:none!important}
+.panel{position:absolute;inset:4% 4% 3% 4%;display:flex;align-items:center;justify-content:center;gap:3cqw}
+.panel.right{left:24%}
+
+.ph{background:#fff;padding:.6cqw;border-radius:.6cqw;box-shadow:0 .5cqw 1.6cqw rgba(60,40,20,.25);position:relative}
+.ph img{display:block;max-width:100%;max-height:100%;border-radius:.3cqw}
+.ph figcaption{font-size:2.35cqw;text-align:center;padding:.5cqw .3cqw .1cqw;line-height:1.25}
+.ph figcaption i{display:block;font-size:2.08cqw}
+.card{background:rgba(255,250,238,.94);border:.18cqw solid var(--ochre);border-radius:1cqw;padding:1.4cqw 1.8cqw;box-shadow:0 .4cqw 1.4cqw rgba(60,40,20,.2)}
+#tl h3{font-size:2.6cqw}#tl .card p{font-size:2.4cqw;line-height:1.3}#tl .card p i,#tl h3 i{font-size:1.7cqw}#tl .card{padding:.8cqw 1cqw;text-align:center}#tl .tlmap{display:block;width:100%;height:21cqw;object-fit:contain;margin:.4cqw 0;border-radius:.6cqw}
+.card h3{font-size:3.20cqw;color:var(--cinnabar);margin-bottom:.4cqw}
+.card p{font-size:2.70cqw;line-height:1.45}
+.card p i,.card h3 i{display:block;font-size:2.13cqw;line-height:1.3;color:var(--ink2)}
+.title{position:absolute;top:3%;left:0;right:0;text-align:center;font-size:3.20cqw;color:var(--ink);z-index:3}
+.title i{display:block;font-size:1.95cqw}
+.seal{display:inline-block;background:var(--cinnabar);color:#fff6e8;border-radius:.4cqw;padding:.2cqw .7cqw;font-size:2.24cqw;transform:rotate(-4deg);box-shadow:0 .2cqw .6cqw rgba(0,0,0,.25)}
+.big{font-size:5.40cqw;color:var(--cinnabar);letter-spacing:.3cqw;text-shadow:0 .2cqw 0 rgba(255,255,255,.7)}
+
+/* subtitles */
+#subs{position:absolute;left:0;right:0;bottom:0;height:21%;z-index:5;background:linear-gradient(rgba(43,36,32,.88),rgba(30,25,22,.95));
+  color:#fbf3e2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 5%;text-align:center}
+#subZh{font-size:2.63cqw;line-height:1.3}
+#subs.long #subZh{font-size:2.3cqw;line-height:1.25}
+#subs.long #subEn{font-size:1.75cqw;line-height:1.2}
+#subs.xlong #subZh{font-size:2.1cqw}
+#subs.xlong #subEn{font-size:1.55cqw}
+#subEn{font-family:var(--en);font-style:italic;font-weight:500;font-size:2.08cqw;color:#e6d3ae;margin-top:.3cqw;line-height:1.25}
+
+/* Lao Zhang */
+.lz{position:absolute;width:15%;bottom:0;left:2%;z-index:4;filter:drop-shadow(0 .3cqw .4cqw rgba(0,0,0,.25))}
+.lz img{width:100%;display:block;animation:bob 2.6s ease-in-out infinite}
+.lz.flip img{transform:scaleX(-1)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -.6cqw}}
+.lz.shake img{animation:shake .35s linear infinite}
+@keyframes shake{0%,100%{translate:0 0;rotate:0deg}25%{translate:-.4cqw .3cqw;rotate:-3deg}75%{translate:.4cqw .3cqw;rotate:3deg}}
+.bubble{position:absolute;background:#fffdf6;border:.18cqw solid var(--ink);border-radius:2cqw;padding:1cqw 1.6cqw;font-size:2.24cqw;line-height:1.35;z-index:4;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}
+.bubble i{display:block;font-size:1.76cqw}
+.bubble::after{content:"";position:absolute;left:12%;bottom:-1.3cqw;border:.7cqw solid transparent;border-top:.9cqw solid var(--ink)}
+
+#hud{position:absolute;top:1.2%;right:1.2%;z-index:6;background:rgba(255,250,238,.92);border:.15cqw solid var(--gold);border-radius:3cqw;
+  padding:.35cqw 1.1cqw;font-size:1.89cqw;display:none}
+#hud i{font-size:1.52cqw}
+
+/* choice overlay */
+#choice{position:absolute;left:0;right:0;top:0;bottom:21%;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(40,30,20,.45);backdrop-filter:blur(2px)}
+#choice.on{display:flex}
+.cbox{position:relative;width:92%;background:var(--paper);border:.3cqw solid var(--ochre);border-radius:1.6cqw;padding:2cqw 2.4cqw 2cqw 14%;box-shadow:0 1cqw 3cqw rgba(0,0,0,.4)}
+.cbox .lz{width:14%;left:-1%;bottom:-.3cqw}
+.cbox .tag{position:absolute;top:-1.6cqw;left:14%;background:var(--cinnabar);color:#fff;font-size:2.08cqw;padding:.2cqw 1cqw;border-radius:.5cqw}
+.cq{font-size:3.30cqw;line-height:1.3}
+.cq i{display:block;font-size:2.24cqw;margin-top:.2cqw}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqw;margin-top:1.4cqw}
+.opt{font-family:var(--kai);font-weight:700;background:#fffaf0;border:.2cqw solid var(--celadon-d);border-radius:1cqw;padding:1.2cqw .8cqw;cursor:pointer;font-size:3.40cqw;color:var(--ink);transition:transform .15s,background .2s;line-height:1.25}
+.opt .ico{display:block;font-size:3.60cqw}
+.opt i{display:block;font-size:2.35cqw;margin-top:.2cqw}
+#g3opts .opt{font-size:4.00cqw;padding:1.8cqw 1cqw}
+#g3opts .opt i{font-size:2.58cqw}
+.opt:hover{transform:translateY(-.3cqw);background:#f1f7f4}
+.opt.wrong{background:#f6d6cf;border-color:var(--cinnabar);animation:no .4s}
+.opt.right{background:#d5ecd9;border-color:#3d8a55}
+.opt:disabled{cursor:default}
+@keyframes no{25%{transform:translateX(-.6cqw)}75%{transform:translateX(.6cqw)}}
+.fb{margin-top:1.2cqw;min-height:4.6cqw;font-size:2.58cqw;line-height:1.35}
+.fb i{display:block;font-size:1.76cqw}
+.fb.ok{color:#2f6f43}.fb.no{color:var(--cinnabar)}
+.cont{margin-top:.6cqw;display:none}
+
+/* buttons */
+.btn{font-family:var(--kai);font-weight:700;background:var(--cinnabar);color:#fff6e8;border:none;border-radius:3cqw;padding:.8cqw 2.4cqw;font-size:2.24cqw;cursor:pointer;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.25)}
+.btn i{color:#ffe7c4;font-size:1.69cqw;display:block}
+.btn:hover{filter:brightness(1.08)}
+
+/* games */
+.gwrap{position:absolute;inset:3% 3% 2% 3%;display:flex;flex-direction:column;align-items:center}
+.gtitle{font-size:2.80cqw;color:var(--cinnabar)}
+.gtitle i{font-size:1.82cqw;display:block;text-align:center}
+.slots{display:grid;gap:1.2cqw;width:100%;margin-top:1.4cqw}
+.slot{border:.2cqw dashed var(--ochre);border-radius:1cqw;background:rgba(255,250,238,.85);min-height:12cqw;padding:.8cqw;text-align:center;cursor:pointer;transition:background .2s}
+.slot .lab{font-size:3.20cqw;color:var(--ink)}
+.slot .lab i{display:block;font-size:2.13cqw}
+.slot.hot{background:#eef6f2}
+.slot.done{border-style:solid;border-color:#3d8a55;background:#e3f2e6}
+.slot.bad{animation:no .4s;background:#f6d6cf}
+.gbtns{display:flex;gap:1.6cqw;justify-content:center;align-items:center}
+.btn.redo{background:#6b5a45}
+.grow{display:flex;align-items:center;gap:1.6cqw;width:100%;margin-top:1cqw}.grow .gfb{flex:1;margin-top:0}
+#g1 .gtitle i,#g2 .gtitle i,#g1 .qnum i,#g2 .qnum i{display:inline;margin-left:1.2cqw}
+#g1 .gwrap,#g2 .gwrap{inset:2% 3% 2% 3%}
+#g1 .pool,#g2 .pool{flex-wrap:nowrap}#g1 .pool .gcard,#g2 .pool .gcard{flex:0 1 auto}
+.grow{margin-top:auto!important}
+#g1 .slots,#g2 .slots,#g1 .pool,#g2 .pool{flex-shrink:0}
+.cleared{font-size:3.4cqw;color:#2f6f43;font-weight:700;align-self:center}.cleared i{display:inline!important;margin-left:1.2cqw}
+.pool{display:flex;flex-wrap:wrap;gap:1cqw;justify-content:center;margin-top:1.4cqw;min-height:7cqw}
+.gcard{background:#fffdf6;border:.2cqw solid var(--celadon-d);border-radius:.9cqw;padding:.8cqw 1.2cqw;font-size:2.80cqw;cursor:grab;user-select:none;max-width:44cqw;line-height:1.25;box-shadow:0 .2cqw .6cqw rgba(0,0,0,.12)}
+.gcard i{display:block;font-size:2.34cqw}
+.gcard.sel{outline:.3cqw solid var(--gold);transform:translateY(-.3cqw)}
+.slot .gcard{cursor:pointer;margin:.5cqw auto 0;border-color:#3d8a55}
+.gfb{margin-top:1cqw;font-size:2.50cqw;min-height:4.2cqw;text-align:center;line-height:1.3}
+.gfb i{display:block;font-size:2.13cqw}
+.gfb.ok{color:#2f6f43}.gfb.no{color:var(--cinnabar)}
+.qnum{font-size:2.58cqw;color:var(--ink2)}
+
+/* controls */
+#bar{width:min(100%,1680px,calc((100vh - 76px)*16/9));display:flex;align-items:center;gap:10px;color:#f3ead6;font-family:var(--kai);font-size:15px;flex-wrap:wrap}
+#bar button{background:#3a322b;color:#f3ead6;border:1px solid #5b4f44;border-radius:8px;height:34px;min-width:38px;padding:0 10px;font-size:16px;cursor:pointer;font-family:inherit}
+#bar button:hover{background:#4a4037}
+#bar button.off{opacity:.45}
+#prog{flex:1;min-width:120px;height:12px;background:#3a322b;border-radius:6px;position:relative;cursor:pointer;overflow:hidden}
+#fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--celadon),var(--gold));width:0;transition:width .4s}
+.tick{position:absolute;top:0;bottom:0;width:2px;background:#1d1915}
+#count{min-width:54px;text-align:center}
+
+/* start */
+#start{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;background:linear-gradient(rgba(243,234,214,.55),rgba(243,234,214,.35)),url(img/slide_cover.webp) center/cover}
+#start h1,#start small{background:rgba(251,244,228,.88);padding:.6cqw 2cqw;border-radius:1cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}
+#start h1{font-size:5.00cqw;color:var(--ink)}
+#start h1 i{display:block;font-size:2.24cqw;text-align:center}
+#start .btn{font-size:2.60cqw;padding:1cqw 3cqw}
+#start small{font-size:1.82cqw;color:var(--ink2)}
+
+@media (prefers-reduced-motion:reduce){.kb,.lz img{animation:none!important}.pop{transition:none}}
+
+/* English same size as Chinese */
+.scene i,#choice i,#hud i,#start i,.gwrap i{font-size:1em!important;line-height:1.2!important}
+#subEn{font-size:2.63cqw!important}
+#subs.long #subEn{font-size:2.3cqw!important}
+#subs.xlong #subEn{font-size:2.1cqw!important}
+
+.title{font-size:2.8cqw!important;top:2%!important}
+.title i{font-size:.85em!important}
+#stage:has(#choice.on) #subs,#stage:has(#g1.on) #subs,#stage:has(#g2.on) #subs,#stage:has(#g3.on) #subs,#stage:has(#end.on) #subs{display:none}
+#choice{bottom:0!important}
+#g1,#g2,#g3,#end{bottom:0!important}
+
+html:fullscreen #stage{width:min(100%,calc((100vh - 60px)*16/9))}
+html:fullscreen #bar{width:min(100%,calc((100vh - 60px)*16/9))}
+
+#subEn{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif!important;font-style:normal!important;font-weight:600!important;color:#2b2420!important;
+ background:#f6e7b8;padding:.25cqw 1.2cqw;border-radius:.6cqw;margin-top:.5cqw!important;box-shadow:0 .15cqw .4cqw rgba(0,0,0,.3);display:inline-block}
+#subEn:empty{display:none}
+#start h1{text-align:center}
+#start h1 i{font-size:.5em!important;margin-top:.4cqw}
+
+/* Ming lesson additions */
+.xm{position:absolute;width:15%;bottom:0;left:2%;z-index:9;pointer-events:none}
+.xm img{width:100%;display:block;animation:bob 2.6s ease-in-out infinite;
+  filter:drop-shadow(0 0 .45cqw rgba(255,252,242,.95)) drop-shadow(0 .3cqw .45cqw rgba(0,0,0,.3))}
+/* Keep picture cards clear of Xiao Sima's corner so he floats on clean paper. */
+.scene .panel{padding-left:15%}
+.node{display:inline-block;background:#fffaf0;border:.2cqw solid var(--ochre);border-radius:.7cqw;padding:.6cqw 1.2cqw;font-size:2.9cqw}
+.chart{display:flex;align-items:center;justify-content:center;gap:1cqw;font-size:3cqw;width:100%}
+.chart .x{color:var(--cinnabar);font-size:4cqw}
+.cimg{display:none;float:right;max-width:28%;height:15cqw;object-fit:contain;background:#fff;border:.15cqw solid var(--ochre);border-radius:.8cqw;margin-left:1cqw}
+.fb:after,.cbox:after{content:"";display:block;clear:both}
+#poll{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(40,30,20,.45);backdrop-filter:blur(2px)}
+#poll.on{display:flex}
+.pbox{position:relative;width:88%;background:var(--paper);border:.3cqw solid var(--ochre);border-radius:1.6cqw;padding:2.2cqw 2.6cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.4)}
+.pbox::before{content:"";position:absolute;inset:0;background:url(img/slide_qing_army.webp) center/cover;opacity:.10;border-radius:1.4cqw;pointer-events:none}
+.pbox .tag{position:absolute;top:-1.5cqw;left:5%;background:var(--cinnabar);color:#fff;font-size:2.08cqw;padding:.2cqw 1cqw;border-radius:.5cqw}
+.pq{font-size:3.10cqw;line-height:1.3}
+.pq i{display:block;font-size:2.20cqw;margin-top:.3cqw}
+.popts{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;margin-top:1.6cqw}
+.popt{font-family:var(--kai);font-weight:700;background:#fffaf0;border:.2cqw solid var(--celadon-d);border-radius:1cqw;padding:1.4cqw;font-size:2.80cqw;cursor:pointer;color:var(--ink)}
+.popt i{display:block;font-size:2.10cqw;margin-top:.3cqw}
+.popt.sel{background:#d5ecd9;border-color:#3d8a55}
+.pfb{margin-top:1.2cqw;min-height:3.4cqw;font-size:2.45cqw;line-height:1.35}
+.pfb i{display:block;font-size:1.85cqw}
+#credits{position:absolute;inset:0;z-index:14;display:none;background:rgba(243,234,214,.98);padding:4% 6%;overflow:auto;font-size:2.1cqw;line-height:1.5}
+#credits.on{display:block}
+#credits h2{font-size:3cqw;color:var(--cinnabar);margin-bottom:1cqw}
+#credits p{margin:.5cqw 0}
+#credits button{position:absolute;right:4%;top:3%}
+#stage:has(#poll.on) #subs{display:none}
+/* readability: force every inline English line onto its own row */
+.scene i,.gwrap i{display:block!important;font-size:.78em!important;line-height:1.28!important;margin-top:.18cqw}
+.scene .en i,.scene .seal+i,.scene .big+i{display:block!important}
+.scene .en{line-height:1.35}
+.scene .en i{font-size:.86em!important;margin-top:.35cqw!important}
+/* bigger captions and card text */
+.ph figcaption{font-size:2.7cqw!important}
+.ph figcaption i{font-size:2.35cqw!important}
+.card h3{font-size:3.55cqw!important}
+.card p{font-size:3.05cqw!important}
+.card p i,.card h3 i{font-size:2.45cqw!important}
+.title{font-size:3.45cqw!important}
+.title i{font-size:2.35cqw!important}
+/* Subtitles stay legible even over a bright white map or image. */
+#subs{background:linear-gradient(rgba(28,23,20,.97),rgba(22,18,16,.99))!important}
+#subZh{font-size:3.1cqw!important;text-shadow:0 .12cqw .3cqw rgba(0,0,0,.9)}
+#subEn{font-size:2.7cqw!important}
+#subs.long #subZh{font-size:2.65cqw!important}
+#subs.long #subEn{font-size:2.25cqw!important}
+#subs.xlong #subZh{font-size:2.45cqw!important}
+#subs.xlong #subEn{font-size:2.05cqw!important}
+.node{font-size:3.2cqw!important}
+.chart{font-size:3.3cqw!important}
+/* two-column seal + English text, no overlap */
+.sealrow{display:flex;align-items:center;justify-content:center;gap:2.4cqw;width:100%}
+.sealrow .txt{text-align:left;max-width:56%}
+.sealrow .txt .en{font-size:2.8cqw}
+/* subtle real-image backdrop */
+.wash{opacity:.30}
+.wash.soft{opacity:.20}
+/* Zheng He animated route - full screen */
+.voyage-full{position:absolute;inset:0;z-index:2}
+.voyage-full .voyage-wrap{position:absolute;inset:0;width:100%;height:100%;line-height:0}
+.voyage-full .voyage-wrap img{width:100%;height:100%;object-fit:fill;display:block}
+.voyage-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.voyage-svg .route{fill:none;stroke:#f6d169;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 .5cqw rgba(255,215,90,.85))}
+.voyage-svg .port{fill:#e23c2e;stroke:#fff8e8;stroke-width:2;opacity:0}
+.voyage-svg .port-label{fill:#7a1c12;font-family:var(--kai);font-weight:700;font-size:17px;
+  paint-order:stroke;stroke:#fff8e8;stroke-width:3px;opacity:0}
+.voyage-svg .ship{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.vg-replay{position:absolute;right:2%;top:2%;cursor:pointer;background:rgba(28,22,18,.9);
+  border:.15cqw solid var(--gold);color:#f6ead2;border-radius:.5cqw;padding:.4cqw 1.1cqw;font-size:2.1cqw;z-index:3}
+.vg-replay i{display:none!important}
+#s5 .title{z-index:6;text-shadow:0 .15cqw .4cqw rgba(0,0,0,.95),0 0 .8cqw rgba(0,0,0,.9)}
+#s5 .title i{color:#fff8e8;text-shadow:0 .15cqw .4cqw rgba(0,0,0,.95),0 0 .8cqw rgba(0,0,0,.9)}
+
+</style>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div id="wrap">
+<div id="stage">
+
+<!-- S0 cover -->
+
+<!-- S0 cover -->
+<section class="scene" id="s0">
+  <div class="bgimg kb" style="background-image:url(img/slide_cover.webp)"></div>
+  <div class="xm pop" data-at="01-1"><img src="img/xm1.png" alt="小司馬"></div>
+  <div class="card pop" data-at="01-2" data-hide="01-3" style="position:absolute;left:4%;top:8%;max-width:36%"><h3>穿越時空的小史官<i>A little time-travelling historian</i></h3><p>跟小司馬回到六百多年前<i>Go back over 600 years with Xiao Sima</i></p></div>
+  <div class="pop" data-at="01-3" style="position:absolute;left:5%;top:30%;max-width:66%;background:rgba(28,22,18,.86);padding:1.6cqw 2.4cqw;border-radius:1cqw;border:.2cqw solid var(--gold);box-shadow:0 .6cqw 1.8cqw rgba(0,0,0,.45)">
+    <div class="big" style="color:#f3d98a;text-shadow:0 .25cqw .5cqw rgba(0,0,0,.55)">明朝的建立與滅亡</div>
+    <div class="en" style="font-size:2.7cqw;margin-top:.8cqw;color:#f6ead2">The Rise and Fall of the Ming Dynasty</div>
+  </div>
+</section>
+
+<!-- S1 goals -->
+<section class="scene" id="s1">
+  <div class="bgimg dim" style="background-image:url(img/slide_palace.webp)"></div>
+  <div class="title">學習目標 <i>Learning Goals</i></div>
+  <div class="panel" style="top:18%;flex-wrap:wrap;gap:1.2cqw 2cqw">
+    <div class="card pop" data-at="02-1" style="width:42%"><h3>① 明朝怎樣建立？<i>How was the Ming founded?</i></h3></div>
+    <div class="card pop" data-at="02-2" style="width:42%"><h3>② 皇帝怎樣集權？<i>How did emperors gain power?</i></h3></div>
+    <div class="card pop" data-at="02-3" style="width:42%"><h3>③ 鄭和為什麼有名？<i>Why is Zheng He famous?</i></h3></div>
+    <div class="card pop" data-at="02-3" style="width:42%"><h3>④ 明朝怎樣滅亡？<i>How did the Ming fall?</i></h3></div>
+  </div>
+</section>
+
+<!-- S2 founding -->
+<section class="scene" id="s2">
+  <div class="title">元末動亂與明朝建立 <i>The Late Yuan and the Founding of the Ming</i></div>
+  <div class="xm pop" data-at="03-1"><img src="img/xm2.png" alt="小司馬"></div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="03-1" data-hide="03-2" style="width:34%"><img src="img/yuannote.webp"><figcaption>元朝紙幣<i>Yuan paper money</i></figcaption></figure>
+    <div class="card pop" data-at="03-1" data-hide="03-2" style="width:44%"><h3>錢越多，越不值錢<i>Too much money, higher prices</i></h3><p>朝廷亂印紙幣，物價暴漲<i>The court printed too much money</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="03-2" data-hide="03-3" style="width:44%"><img src="img/disaster.webp"><figcaption>天災與饑荒<i>Disasters and famine</i></figcaption></figure>
+    <div class="card pop" data-at="03-2" data-hide="03-3" style="width:38%"><h3>百姓活不下去<i>People could not survive</i></h3><p>旱災、水災接連發生<i>Droughts and floods came one after another</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="03-3" data-hide="03-4" style="width:44%"><img src="img/redturban.webp"><figcaption>紅巾軍起事<i>The Red Turban uprisings</i></figcaption></figure>
+    <div class="card pop" data-at="03-3" data-hide="03-4" style="width:38%"><h3>各地爆發民變<i>Uprisings broke out everywhere</i></h3></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="03-4" data-hide="03-5" style="width:44%"><img src="img/zhuarmy.webp"><figcaption>朱元璋<i>Zhu Yuanzhang</i></figcaption></figure>
+    <div class="card pop" data-at="03-4" data-hide="03-5" style="width:38%"><h3>先壯大，再統一<i>Grow strong, then unite</i></h3><p>打敗對手，控制東南<i>He defeated his rivals in the southeast</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="03-5" data-hide="03-6" style="width:32%"><img src="img/slide_taizu.webp"><figcaption>明太祖<i>Emperor Taizu</i></figcaption></figure>
+    <figure class="ph pop" data-at="03-5" data-hide="03-6" style="width:32%"><img src="img/nanjingwall.webp"><figcaption>應天（今南京）<i>Yingtian, today's Nanjing</i></figcaption></figure>
+    <div class="pop" data-at="03-5" data-hide="03-6" style="text-align:center;width:26%"><div class="big">1368</div><div class="en">建立明朝<i>Founding of the Ming</i></div></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="03-6" data-hide="03-7" style="width:48%"><img src="img/slide_map1424.webp"><figcaption>攻下大都，元朝滅亡<i>Dadu falls; the Yuan ends</i></figcaption></figure>
+    <div class="card pop" data-at="03-6" data-hide="03-7" style="width:36%"><h3>北伐成功<i>The northern campaign won</i></h3><p>元皇帝逃往漠北<i>The Yuan emperor fled north</i></p></div>
+  </div>
+  <div class="panel pop" data-at="03-7" style="flex-direction:column;gap:1cqw">
+    <div class="big">統一全國</div><div class="en" style="font-size:2.4cqw">China was united again</div>
+  </div>
+</section>
+
+<!-- S3 centralisation -->
+<section class="scene" id="s3">
+  <div class="bgimg wash soft" style="background-image:url(img/slide_palace.webp)"></div>
+  <div class="title">明太祖集權 <i>Emperor Taizu Takes All the Power</i></div>
+  <div class="xm pop" data-at="04-1"><img src="img/xm3.png" alt="小司馬"></div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="04-1" data-hide="04-2" style="width:32%"><img src="img/slide_taizu.webp"><figcaption>明太祖朱元璋<i>Zhu Yuanzhang, Emperor Taizu</i></figcaption></figure>
+    <div class="card pop" data-at="04-1" data-hide="04-2" style="width:44%"><h3>君主集權<i>Autocratic monarchy</i></h3><p>皇帝要把權力抓在自己手裡<i>The emperor held all power himself</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="04-2" data-hide="04-3" style="width:40%"><img src="img/slide_princes_map.webp"><figcaption>分封藩王<i>Princes guarding the frontier</i></figcaption></figure>
+    <div class="bubble pop" data-at="04-2" data-hide="04-3" style="width:38%">朕把兒子和孫子封為藩王！<i>I make my sons and grandsons princes!</i></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <div class="card pop" data-at="04-3" data-hide="04-4" style="width:62%;border-color:var(--cinnabar);text-align:center"><h3>⚠️ 藩王有自己的軍隊<i>Each prince had his own army</i></h3><p>他們會不會不聽中央的話？<i>Might they disobey the central government?</i></p></div>
+  </div>
+  <div class="panel pop" data-at="04-4" data-hide="04-5" style="top:17%;flex-direction:column">
+    <div class="en" style="font-size:2.4cqw">以前 Before<i style="display:block">The old system</i></div>
+    <div class="chart"><span class="node">皇帝<br><i>Emperor</i></span><span>➜</span><span class="node">丞相<br><i>Chancellor</i></span><span>➜</span><span class="node">六部<br><i>Six ministries</i></span></div>
+  </div>
+  <div class="panel pop" data-at="04-5" data-hide="04-6" style="top:17%;flex-direction:column">
+    <div class="en" style="font-size:2.4cqw">太祖之後 After Taizu<i style="display:block">The new system</i></div>
+    <div class="chart"><span class="node">丞相 <span class="x">❌</span><br><i>No chancellor</i></span></div>
+    <div class="chart"><span class="node">皇帝<br><i>Emperor</i></span><span>➜</span><span class="node">六部<br><i>Six ministries</i></span></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="04-6" style="width:42%"><img src="img/jinyiwei.webp"><figcaption>錦衣衛<i>The Embroidered Uniform Guard</i></figcaption></figure>
+    <div class="card pop" data-at="04-6" style="width:40%"><h3>秘密監視<i>Secret police</i></h3><p>暗中監視大臣和百姓<i>They spied on officials and people</i></p></div>
+  </div>
+</section>
+
+<!-- S4 Jingnan -->
+<section class="scene" id="s4">
+  <div class="bgimg wash soft" style="background-image:url(img/slide_map1424.webp)"></div>
+  <div class="title">靖難之變與明成祖 <i>The Jingnan Rebellion and Emperor Chengzu</i></div>
+  <div class="xm pop" data-at="05-1"><img src="img/xm3.png" alt="小司馬"></div>
+  <div class="panel pop" data-at="05-1" data-hide="05-2" style="gap:2cqw">
+    <figure class="ph" style="width:22%"><img src="img/slide_taizu.webp"><figcaption>明太祖<i>Emperor Taizu</i></figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:1cqw;width:66%">
+      <div class="en" style="font-size:2.7cqw;text-align:center">明太祖的家庭<i>Taizu's family</i></div>
+      <div class="chart"><span class="node">明太祖<br><i>Emperor Taizu</i></span><span>➜</span><span class="node">明惠帝 朱允炆<br><i>Emperor Hui</i></span></div>
+      <div class="chart"><span class="node">燕王 朱棣<br><i>Zhu Di, Prince of Yan</i></span><span>➜</span><span class="node">明成祖<br><i>Emperor Chengzu</i></span></div>
+    </div>
+    <figure class="ph" style="width:22%"><img src="img/slide_chengzu.webp"><figcaption>明成祖<i>Emperor Chengzu</i></figcaption></figure>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="05-2" data-hide="05-3" style="width:40%"><img src="img/slide_princes_map.webp"><figcaption>明初藩王分封<i>Ming princes' fiefs</i></figcaption></figure>
+    <div class="card pop" data-at="05-2" data-hide="05-3" style="width:44%"><h3>削藩<i>Cut the princes' power</i></h3><p>惠帝想削弱藩王的勢力<i>Emperor Hui wanted weaker princes</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="05-3" data-hide="05-4" style="width:48%"><img src="img/slide_map1424.webp"><figcaption>靖難之變<i>The Jingnan Rebellion</i></figcaption></figure>
+    <div class="card pop" data-at="05-3" data-hide="05-4" style="width:38%"><h3>燕王起兵<i>The Prince of Yan rebelled</i></h3><p>他是太祖第四子，駐守北方<i>Taizu's fourth son, guarding the north</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="05-4" data-hide="05-5" style="width:34%"><img src="img/slide_chengzu.webp"><figcaption>明成祖<i>Emperor Chengzu</i></figcaption></figure>
+    <div class="card pop" data-at="05-4" data-hide="05-5" style="width:44%"><h3>打敗惠帝，當上皇帝<i>He won and became emperor</i></h3></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="05-5" data-hide="05-6" style="width:34%"><img src="img/slide_chengzu.webp"><figcaption>明成祖<i>Emperor Chengzu</i></figcaption></figure>
+    <div class="card pop" data-at="05-5" data-hide="05-6" style="width:48%;border-color:var(--cinnabar)"><h3>收回藩王兵權<i>Chengzu took the armies back</i></h3><p>親身經歷過靖難，他知道藩王掌兵的危險<i>He had seen the danger of princes with armies</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="05-6" style="width:44%"><img src="img/slide_palace.webp"><figcaption>北京：新的首都<i>Beijing: the new capital</i></figcaption></figure>
+    <div class="card pop" data-at="05-6" style="width:40%"><h3>南京 ➜ 北京<i>Nanjing to Beijing</i></h3><p>中央直接守衛北方邊防<i>The court guarded the northern border</i></p></div>
+  </div>
+</section>
+
+<!-- S5 voyages -->
+<section class="scene" id="s5">
+  <div class="title">鄭和下西洋 <i>Zheng He's Voyages</i></div>
+  <div class="xm pop" data-at="06-1"><img src="img/xm4.png" alt="小司馬"></div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="06-1" data-hide="06-2" style="width:34%"><img src="img/slide_zhenghe_temple.webp"><figcaption>鄭和<i>Zheng He</i></figcaption></figure>
+    <div class="card pop" data-at="06-1" data-hide="06-2" style="width:44%"><h3>宦官航海家<i>A eunuch admiral</i></h3><p>成祖派他訪問西洋各國<i>Chengzu sent him across the seas</i></p></div>
+  </div>
+  <div class="panel pop" data-at="06-2" data-hide="06-3" style="flex-direction:column;gap:1cqw">
+    <div class="big">1405 – 1433</div>
+    <div class="en" style="font-size:2.8cqw">七次下西洋<i>Seven great voyages</i></div>
+  </div>
+  <div class="voyage-full pop" data-at="06-3" data-hide="06-4">
+    <div class="voyage-wrap">
+      <img src="img/slide_voyage_map.webp" alt="鄭和航海圖">
+      <svg class="voyage-svg" id="voyageSvg" viewBox="0 0 900 557" preserveAspectRatio="none" aria-hidden="true">
+          <path class="route" d="M712,137 C700,150 690,178 675,196 C648,222 620,250 592,283 C575,303 560,330 545,360
+                                 C532,388 520,408 505,427 C486,430 470,420 452,410 C430,398 408,382 388,363
+                                 C362,340 336,326 306,313 C276,300 250,286 224,258 C201,232 186,206 186,182
+                                 C150,196 118,226 96,260 C80,285 70,313 62,343 C55,368 48,392 40,414"
+                pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">
+            <animate class="route-dash" attributeName="stroke-dashoffset" values="100;0" dur="8s" fill="freeze"/>
+          </path>
+          <g class="vports">
+            <circle class="port" cx="712" cy="137" r="7"><animate attributeName="opacity" values="0;1;1" dur="8s" keyTimes="0;.06;1" fill="freeze"/></circle>
+            <circle class="port" cx="592" cy="283" r="7"><animate attributeName="opacity" values="0;0;1;1" dur="8s" keyTimes="0;.24;.28;1" fill="freeze"/></circle>
+            <circle class="port" cx="505" cy="427" r="7"><animate attributeName="opacity" values="0;0;1;1" dur="8s" keyTimes="0;.52;.56;1" fill="freeze"/></circle>
+            <circle class="port" cx="306" cy="313" r="7"><animate attributeName="opacity" values="0;0;1;1" dur="8s" keyTimes="0;.68;.72;1" fill="freeze"/></circle>
+            <circle class="port" cx="186" cy="182" r="7"><animate attributeName="opacity" values="0;0;1;1" dur="8s" keyTimes="0;.80;.84;1" fill="freeze"/></circle>
+            <circle class="port" cx="40" cy="414" r="7"><animate attributeName="opacity" values="0;0;1;1" dur="8s" keyTimes="0;.94;.98;1" fill="freeze"/></circle>
+            <text class="port-label" x="712" y="124" text-anchor="middle">劉家港<animate attributeName="opacity" values="0;1;1" dur="8s" keyTimes="0;.06;1" fill="freeze"/></text>
+            <text class="port-label" x="592" y="270" text-anchor="middle">占城<animate attributeName="opacity" values="0;0;1;1" dur="8s" keyTimes="0;.24;.28;1" fill="freeze"/></text>
+            <text class="port-label" x="505" y="414" text-anchor="middle">滿剌加<animate attributeName="opacity" values="0;0;1;1" dur="8s" keyTimes="0;.52;.56;1" fill="freeze"/></text>
+            <text class="port-label" x="306" y="300" text-anchor="middle">古里<animate attributeName="opacity" values="0;0;1;1" dur="8s" keyTimes="0;.68;.72;1" fill="freeze"/></text>
+            <text class="port-label" x="186" y="169" text-anchor="middle">忽魯謨斯<animate attributeName="opacity" values="0;0;1;1" dur="8s" keyTimes="0;.80;.84;1" fill="freeze"/></text>
+            <text class="port-label" x="40" y="401" text-anchor="middle">木骨都束<animate attributeName="opacity" values="0;0;1;1" dur="8s" keyTimes="0;.94;.98;1" fill="freeze"/></text>
+            <g class="ship">
+              <animateMotion dur="8s" fill="freeze" rotate="0" path="M712,137 C700,150 690,178 675,196 C648,222 620,250 592,283 C575,303 560,330 545,360 C532,388 520,408 505,427 C486,430 470,420 452,410 C430,398 408,382 388,363 C362,340 336,326 306,313 C276,300 250,286 224,258 C201,232 186,206 186,182 C150,196 118,226 96,260 C80,285 70,313 62,343 C55,368 48,392 40,414"/>
+              <path d="M0,-19 L15,-3 L0,-3 Z" fill="#e23c2e" stroke="#fff8e8" stroke-width="1.6"/>
+              <path d="M-2,-19 L-13,-3 L-2,-3 Z" fill="#f6d169" stroke="#fff8e8" stroke-width="1.6"/>
+              <path d="M-18,-1 L18,-1 L13,8 L-13,8 Z" fill="#8b5a2b" stroke="#fff8e8" stroke-width="1.6"/>
+            </g>
+          </g>
+      </svg>
+    </div>
+    <button class="vg-replay" type="button" onclick="document.getElementById('voyageSvg').setCurrentTime(0)">🔄 重播路線<i>Replay route</i></button>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="06-4" data-hide="06-5" style="width:58%"><img src="img/slide_zhenghe_art.webp"><figcaption>龐大的船隊<i>An enormous fleet</i></figcaption></figure>
+    <div class="card pop" data-at="06-4" data-hide="06-5" style="width:30%"><h3>兩百多艘船<i>Over 200 ships</i></h3><p>兩三萬人<i>20,000–30,000 sailors</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="06-5" style="width:46%"><img src="img/shipyard.webp"><figcaption>寶船複製品<i>Replica of a treasure ship</i></figcaption></figure>
+    <div class="card pop" data-at="06-5" style="width:40%"><h3>長約 138 米<i>About 138 metres long</i></h3><p>九支桅杆，十二張帆<i>9 masts, 12 sails</i></p></div>
+  </div>
+</section>
+
+<!-- S6 effects -->
+<section class="scene" id="s6">
+  <div class="bgimg wash soft" style="background-image:url(img/slide_zhenghe_art.webp)"></div>
+  <div class="title">下西洋的影響 <i>Effects of the Voyages</i></div>
+  <div class="xm pop" data-at="07-1"><img src="img/xm4.png" alt="小司馬"></div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="07-1" data-hide="07-2" style="width:40%"><img src="img/giraffe.webp"><figcaption>《麒麟圖》：長頸鹿來朝貢<i>Tribute giraffe, a Ming painting</i></figcaption></figure>
+    <div class="card pop" data-at="07-1" data-hide="07-2" style="width:44%"><h3>① 國威遠播<i>The Ming's fame spread</i></h3><p>各國看到富強的明朝，紛紛來朝貢<i>Countries saw a rich, strong Ming and sent envoys</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="07-2" data-hide="07-3" style="width:48%"><img src="img/tribute.webp"><figcaption>各國使者來朝貢<i>Envoys bring tribute</i></figcaption></figure>
+    <div class="card pop" data-at="07-2" data-hide="07-3" style="width:38%"><h3>有的國王親自來<i>Some kings came in person</i></h3></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="07-3" data-hide="07-4" style="width:34%"><img src="img/porcelain.webp"><figcaption>中國瓷器<i>Chinese porcelain</i></figcaption></figure>
+    <div class="card pop" data-at="07-3" data-hide="07-4" style="width:44%"><h3>② 促進貿易<i>Trade grew</i></h3><p>絲綢、瓷器、茶葉 ➜ 寶石、香料<i>Silk, porcelain, tea for gems and spices</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="07-4" data-hide="07-5" style="width:52%"><img src="img/slide_bowl.webp"><figcaption>明代青瓷碗<i>A Ming celadon bowl</i></figcaption></figure>
+    <div class="card pop" data-at="07-4" data-hide="07-5" style="width:34%"><h3>③ 文化交流<i>Cultural exchange</i></h3><p>中國文化技術傳出去，外國寶物帶回來<i>Ideas and treasures travelled both ways</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="07-5" style="width:50%"><img src="img/slide_voyage_map.webp"><figcaption>航海圖與地理知識<i>Sea charts and geography</i></figcaption></figure>
+    <div class="card pop" data-at="07-5" style="width:36%"><h3>航海圖和書籍<i>Charts and books</i></h3><p>中國人認識了更多航海知識<i>Chinese sailors learned more</i></p></div>
+  </div>
+</section>
+
+<!-- S7 fall -->
+<section class="scene" id="s7">
+  <div class="bgimg wash soft" style="background-image:url(img/slide_ming_jin_map.webp)"></div>
+  <div class="title">明朝滅亡 <i>The Fall of the Ming</i></div>
+  <div class="xm pop" data-at="08-1"><img src="img/xm2.png" alt="小司馬"></div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="08-1" data-hide="08-2" style="width:34%"><img src="img/nurhaci.webp"><figcaption>努爾哈赤<i>Nurhaci</i></figcaption></figure>
+    <div class="card pop" data-at="08-1" data-hide="08-2" style="width:44%"><h3>東北的女真族強大<i>The Jurchen grew strong</i></h3><p>建立「後金」<i>They founded the Later Jin</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="08-2" data-hide="08-3" style="width:30%"><img src="img/nurhaci.webp"><figcaption>努爾哈赤<i>Nurhaci</i></figcaption></figure>
+    <div class="pop" data-at="08-2" data-hide="08-3" style="width:56%;text-align:center">
+      <div class="big" style="font-size:4.2cqw">女真 ➜ 滿洲</div>
+      <div class="card" style="display:inline-block;margin-top:1cqw"><p>Jurchen becomes Manchu<i>後金 ➜ 清　Later Jin becomes Qing</i></p></div>
+    </div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="08-3" data-hide="08-4" style="width:44%"><img src="img/tax.webp"><figcaption>不斷加稅<i>Taxes kept rising</i></figcaption></figure>
+    <div class="card pop" data-at="08-3" data-hide="08-4" style="width:40%"><h3>百姓更窮了<i>People grew poorer</i></h3><p>為了應付邊患<i>To pay for the frontier war</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="08-4" data-hide="08-5" style="width:44%"><img src="img/disaster.webp"><figcaption>天災又起<i>More disasters</i></figcaption></figure>
+    <div class="card pop" data-at="08-4" data-hide="08-5" style="width:40%"><h3>民變再度爆發<i>Uprisings broke out again</i></h3></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="08-5" data-hide="08-6" style="width:30%"><img src="img/lizicheng.webp"><figcaption>李自成<i>Li Zicheng</i></figcaption></figure>
+    <figure class="ph pop" data-at="08-5" data-hide="08-6" style="width:30%"><img src="img/slide_chongzhen_hill.webp"><figcaption>崇禎自縊<i>Chongzhen's death</i></figcaption></figure>
+    <div class="pop" data-at="08-5" data-hide="08-6" style="text-align:center;width:26%"><div class="big">1644</div><div class="en">明朝滅亡<i>The Ming falls</i></div></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="08-6" data-hide="08-7" style="width:52%"><img src="img/slide_ming_jin_map.webp"><figcaption>山海關<i>Shanhai Pass</i></figcaption></figure>
+    <div class="card pop" data-at="08-6" data-hide="08-7" style="width:34%"><h3>吳三桂開關<i>Wu Sangui opened the gate</i></h3><p>引清兵入關<i>He let the Qing army in</i></p></div>
+  </div>
+  <div class="panel" style="top:16%">
+    <figure class="ph pop" data-at="08-7" style="width:56%"><img src="img/slide_qing_army.webp"><figcaption>清兵入關<i>The Qing enter the pass</i></figcaption></figure>
+    <div class="card pop" data-at="08-7" style="width:30%"><h3>滿洲統治中原<i>The Manchus rule China</i></h3></div>
+  </div>
+</section>
+
+<!-- S8 poll -->
+<section class="scene" id="s8">
+  <div class="bgimg dim" style="background-image:url(img/slide_qing_army.webp)"></div>
+  <div class="title">想一想 <i>Think About It</i></div>
+  <div class="xm pop" data-at="09-1"><img src="img/xm1.png" alt="小司馬"></div>
+  <div class="panel pop" data-at="09-1" data-hide="09-2" style="flex-direction:column;gap:1.2cqw">
+    <div class="en" style="font-size:2.6cqw">明朝是亡於民變，還是亡於邊族入侵？<i style="display:block">Uprising from within, or invasion from the frontier?</i></div>
+    <div class="chart"><span class="node">A 民變<i>Uprising</i></span><span class="x">vs</span><span class="node">B 邊患<i>Frontier threat</i></span></div>
+  </div>
+  <div class="panel pop" data-at="09-2" data-hide="09-3" style="flex-direction:column;gap:1cqw">
+    <span class="seal">A · 民變</span><div class="card" style="width:70%;text-align:center"><p>李自成攻破北京時，清兵還沒有入關<i>When Li Zicheng took Beijing, the Qing had not entered yet</i></p></div>
+  </div>
+  <div class="panel pop" data-at="09-3" data-hide="09-4" style="flex-direction:column;gap:1cqw">
+    <span class="seal">B · 邊患</span><div class="card" style="width:70%;text-align:center"><p>打仗要加稅，百姓不滿，才引起民變<i>War meant higher taxes, which angered people</i></p></div>
+  </div>
+  <div class="panel pop" data-at="09-4" style="flex-direction:column;gap:1cqw">
+    <div class="card" style="width:72%;text-align:center"><h3>兩種說法都有道理<i>Both have a point</i></h3><p>你選哪一個？記得說出理由！<i>Which do you choose? Give your reason!</i></p></div>
+  </div>
+</section>
+
+<!-- S9 summary -->
+<section class="scene" id="s9">
+  <div class="title">本課小結 <i>Summary</i></div>
+  <div class="xm pop" data-at="10-5"><img src="img/xm4.png" alt="小司馬"></div>
+  <div class="panel" style="top:17%;gap:1.4cqw">
+    <div class="card pop" data-at="10-1" style="width:22%;text-align:center"><h3>1368<i>1368</i></h3><p>朱元璋建立明朝<i>Zhu Yuanzhang founds the Ming</i></p></div>
+    <div class="card pop" data-at="10-2" style="width:22%;text-align:center"><h3>集權<i>Power</i></h3><p>太祖、成祖加強君權<i>Taizu and Chengzu strengthen it</i></p></div>
+    <div class="card pop" data-at="10-3" style="width:22%;text-align:center"><h3>1405<i>1405</i></h3><p>鄭和遠航至非洲<i>Zheng He sails to Africa</i></p></div>
+    <div class="card pop" data-at="10-4" style="width:22%;text-align:center"><h3>1644<i>1644</i></h3><p>李自成攻破北京<i>Li Zicheng takes Beijing</i></p></div>
+  </div>
+  <div class="pop" data-at="10-5" style="position:absolute;right:4%;bottom:3%"><button class="btn" onclick="P.next()">⚔️ 開始闖關！<i>Start the challenges!</i></button></div>
+</section>
+
+<!-- G1 -->
+<section class="scene" id="g1">
+  <div class="bgimg" style="background-image:url(img/slide_map1424.webp);opacity:.42"></div>
+  <div class="gwrap">
+    <div class="gtitle">第一關 · 明朝大事排排看<i>Level 1 · Put the Events in the Right Year</i></div>
+    <div class="qnum">點卡片，再點年份（也可拖過去）<i>Tap a card, then a year, or drag it</i></div>
+    <div class="slots" id="g1slots" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div class="pool" id="g1pool"></div>
+    <div class="grow"><div class="gfb" id="g1fb"></div><div class="gbtns"><button class="btn redo" onclick="Games.G1.setup()">↺ 全部重來<i>Start over</i></button><button class="btn" id="g1next" style="display:none" onclick="P.next()">下一關 ➜<i>Next</i></button></div></div>
+  </div>
+</section>
+
+<!-- G2 -->
+<section class="scene" id="g2">
+  <div class="bgimg" style="background-image:url(img/slide_voyage_map.webp);opacity:.42"></div>
+  <div class="gwrap">
+    <div class="gtitle">第二關 · 這是誰做的？<i>Level 2 · Who Did It?</i></div>
+    <div class="qnum">把每件事送給正確的人<i>Match each action to the right person</i></div>
+    <div class="slots" id="g2slots" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div class="pool" id="g2pool"></div>
+    <div class="grow"><div class="gfb" id="g2fb"></div><div class="gbtns"><button class="btn redo" onclick="Games.G2.setup()">↺ 全部重來<i>Start over</i></button><button class="btn" id="g2next" style="display:none" onclick="P.next()">下一關 ➜<i>Next</i></button></div></div>
+  </div>
+</section>
+
+<!-- G3 -->
+<section class="scene" id="g3">
+  <div class="bgimg" style="background-image:url(img/slide_palace.webp);opacity:.40"></div>
+  <div class="gwrap">
+    <div class="gtitle">最後一關 · 總複習小測驗<i>Final Level · Review Quiz</i></div>
+    <div class="qnum" id="g3num"></div>
+    <div class="cq" id="g3q" style="margin-top:1.4cqw;text-align:center"></div>
+    <div class="opts" id="g3opts" style="width:96%"></div>
+    <div class="gfb" id="g3fb"></div>
+    <button class="btn" id="g3next" style="display:none" onclick="G3.next()">下一題 ➜<i>Next</i></button>
+  </div>
+</section>
+
+<!-- End -->
+<section class="scene" id="end">
+  <div class="bgimg dim" style="background-image:url(img/slide_cover.webp)"></div>
+  <div class="gwrap" style="justify-content:center;gap:1.6cqw">
+    <div id="endIcon" style="font-size:7.00cqw">🏆</div>
+    <div class="card" style="text-align:center;min-width:50%">
+      <p>小司馬闖關星數 <i>Xiao Sima's stars</i></p><p id="endLife" style="font-size:3.00cqw;color:var(--cinnabar)"></p>
+      <p style="margin-top:.8cqw">總複習小測驗 <i>Review quiz</i></p><p id="endQuiz" style="font-size:3.00cqw;color:var(--cinnabar)"></p>
+    </div>
+    <div class="gbtns"><button class="btn" onclick="P.go(0)">🔁 再看一次<i>Watch again</i></button><button class="btn" onclick="document.getElementById('credits').classList.add('on')">📖 圖片來源<i>Image credits</i></button></div>
+  </div>
+  <div id="credits">
+    <h2>圖片來源 Image credits</h2>
+    <p>真實圖片：原課件的皇宮、帝王畫像、藩王分封圖、鄭和航海圖、明朝地圖、文物與歷史劇照；其餘來自 Wikimedia Commons，包括《麒麟圖》長頸鹿朝貢圖與努爾哈赤朝服像。<i>Real images from the original lesson slides and Wikimedia Commons.</i></p><p>少量情境圖（小司馬、天災、朝貢、加稅）為 AI 生成。<i>Only a few illustrations are AI-generated.</i></p>
+    <p>Bairuilong (CC BY-SA 4.0) — 大都地圖; Pixelflake (CC BY-SA 3.0) — 紫禁城; 玖巧仔 (CC BY-SA 3.0) — 靖難之變; Mingdynastyavenger (CC BY-SA 4.0) — 錦衣衛; User:Vmenkov (CC BY-SA 3.0) — 南京城門、寶船; Nyx Ning (CC BY-SA 3.0) — 山海關; そらみみ (CC BY-SA 4.0) — 景山碑; PHGCOM (CC BY-SA 3.0) — 元朝紙幣; CEphoto, Uwe Aranas (CC BY-SA 3.0) — 鄭和像; Vmenkov (CC BY 1.0) — 航海圖。</p>
+    <p>Public domain: 明太祖、明成祖、努爾哈赤、長頸鹿圖、青花瓷、李自成像、紅巾軍形勢圖 (CC0)。<i>All images from Wikimedia Commons.</i></p>
+    <button class="btn" onclick="document.getElementById('credits').classList.remove('on')">✕ 關閉<i>Close</i></button>
+  </div>
+</section>
+
+
+<div id="hud">小司馬闖關星數 ⭐ <span id="hudN">0</span>/6 <i>Xiao Sima's stars</i></div>
+
+<div id="poll"><div class="pbox">
+  <div class="tag">想一想 · Think about it</div>
+  <div class="pq">明朝是亡於民變，還是亡於邊族入侵？<i>Uprising from within, or invasion from the frontier?</i></div>
+  <div class="popts">
+    <button class="popt" data-k="rebel">🔥 A · 亡於民變<i>Fell because of uprisings</i></button>
+    <button class="popt" data-k="frontier">🛡️ B · 亡於邊患<i>Fell because of the frontier threat</i></button>
+  </div>
+  <div class="pfb" id="pfb"></div>
+</div></div>
+
+<div id="choice"><div class="cbox">
+  <div class="tag">幫小司馬做決定 · Help Xiao Sima decide</div>
+  <div class="xm"><img src="img/xm2.png" alt="小司馬"></div>
+  <img id="cimg" class="cimg" src="" alt="">
+  <div class="cq" id="cq"></div>
+  <div class="opts" id="copts"></div>
+  <div class="fb" id="cfb"></div>
+</div></div>
+
+<div id="subs"><div id="subZh"></div><div id="subEn"></div></div>
+
+<div id="start">
+  <h1>明朝的建立與滅亡<i>The Rise and Fall of the Ming Dynasty</i></h1>
+  <button class="btn" id="startBtn">🔊 開始上課<i>Start the lesson</i></button>
+  <small>← → 翻頁 · 空格 暫停 · F 全屏　Arrow keys to skip · Space to pause · F for fullscreen</small>
+</div>
+</div>
+
+<div id="bar">
+  <button id="bPrev" title="上一頁 Previous">⏮</button>
+  <button id="bPlay" title="暫停 Pause">⏸</button>
+  <button id="bNext" title="下一頁 Next">⏭</button>
+  <div id="prog"><div id="fill"></div></div>
+  <span id="count">1/14</span>
+  <button id="bVoice" title="配音 Voice">🔊 配音</button>
+  <button id="bSpeed" title="語速：點擊切換 1× / 1.2× / 1.5×　Speed: click to change">語速 1×</button>
+  <button id="bMusic" title="音樂 Music">🎵 音樂</button>
+  <button id="bSub" title="字幕 Subtitles">字幕</button>
+  <button id="bFull" title="全屏 Fullscreen (F)">⛶ 全屏</button>
+</div>
+</div>
+
+<script>
+
+const LINES={"01-1":{"zh":"大家好！我是小司馬，一個會穿越時空的小史官。","en":"Hi everyone! I'm Xiao Sima, a little historian who can travel through time.","role":"小司馬"},"01-2":{"zh":"今天，我們跟小司馬一起回到六百多年前的中國。","en":"Today, let's go back more than 600 years with Xiao Sima.","role":"旁白"},"01-3":{"zh":"這一課是：明朝的建立與滅亡。","en":"Today's lesson: The Rise and Fall of the Ming Dynasty.","role":"旁白"},"02-1":{"zh":"這節課有四個問題。第一，明朝是怎樣建立的？","en":"We have four questions. First, how was the Ming Dynasty founded?","role":"旁白"},"02-2":{"zh":"第二，明朝皇帝怎樣把權力抓在自己手上？","en":"Second, how did Ming emperors keep power in their own hands?","role":"旁白"},"02-3":{"zh":"第三，鄭和為什麼這麼有名？第四，明朝是怎樣滅亡的？","en":"Third, why is Zheng He so famous? Fourth, how did the Ming Dynasty fall?","role":"旁白"},"03-1":{"zh":"元朝末年，政治腐敗。朝廷又亂印紙幣，東西越來越貴。","en":"In the late Yuan, the government was corrupt. It printed too much paper money, so prices kept going up.","role":"旁白"},"03-2":{"zh":"再加上天災很多，老百姓的生活非常困苦。","en":"There were also many natural disasters. Ordinary people lived a very hard life.","role":"旁白"},"03-3":{"zh":"於是，各地爆發了大規模的民變。","en":"So large-scale uprisings broke out everywhere.","role":"旁白"},"C1-q":{"zh":"元朝末年，為什麼會發生民變？","en":"Why did uprisings break out in the late Yuan?","role":"小司馬"},"C1-A":{"zh":"答對了！政治腐敗、物價暴漲，再加上天災，百姓活不下去。","en":"Correct! Corruption, soaring prices and disasters made life impossible.","role":"旁白"},"C1-B":{"zh":"不對哦。問題是朝廷亂印紙幣，東西變得很貴。再想想！","en":"Not quite. The court printed too much money and prices soared. Try again!","role":"旁白"},"C1-C":{"zh":"不對哦。主要的問題在國內：政治腐敗，天災又多。再試一次！","en":"Not quite. The main problems were at home: corruption and disasters. Try again!","role":"旁白"},"03-4":{"zh":"民變領袖朱元璋，先壯大自己的力量，再打敗其他對手，控制了東南地區。","en":"Rebel leader Zhu Yuanzhang first grew stronger, then defeated his rivals and took control of the southeast.","role":"旁白"},"03-5":{"zh":"公元一三六八年，朱元璋在應天，也就是今天的南京，稱帝，建立明朝。他就是明太祖。","en":"In 1368, Zhu Yuanzhang became emperor in Yingtian, today's Nanjing. He founded the Ming Dynasty and became Emperor Taizu of Ming.","role":"旁白"},"03-6":{"zh":"明太祖派兵北伐，攻下大都。元朝皇帝逃到漠北，元朝滅亡了。","en":"Taizu sent troops north and captured Dadu. The Yuan emperor fled to Mongolia, and the Yuan Dynasty fell.","role":"旁白"},"03-7":{"zh":"後來，明太祖消滅了各地剩下的勢力，統一全國。","en":"Later, Taizu defeated the remaining local powers and unified China.","role":"旁白"},"04-1":{"zh":"明太祖當上皇帝以後，想把權力牢牢抓在自己手裡。這叫「君主集權」。","en":"As emperor, Taizu wanted to hold all power tightly. This is called \"autocratic monarchy\".","role":"旁白"},"04-2":{"zh":"朕把很多兒子和孫子封為藩王，帶兵守衛邊疆。","en":"I made many of my sons and grandsons feudal princes, to lead troops and guard the borders.","role":"明太祖"},"04-3":{"zh":"可是，藩王有自己的軍隊，人數又多，以後可能不聽中央的話。","en":"But the princes had their own armies, and there were many of them. Later, they might not obey the central government.","role":"旁白"},"04-4":{"zh":"太祖還做了一件大事。以前，皇帝下面有丞相，丞相下面才是六部。","en":"Taizu did one more big thing. Before, there was a chancellor under the emperor, and the six ministries were under the chancellor.","role":"旁白"},"04-5":{"zh":"太祖廢除了丞相，由皇帝直接管理六部。所有大權，都在皇帝一個人手上。","en":"Taizu abolished the chancellor and ran the six ministries himself. All power was in the emperor's hands.","role":"旁白"},"C2-q":{"zh":"明太祖廢除了哪一個官職？","en":"Which official post did Taizu abolish?","role":"小司馬"},"C2-A":{"zh":"六部還在，只是由皇帝直接管理。再想想！","en":"The six ministries stayed; the emperor ran them directly. Try again!","role":"旁白"},"C2-B":{"zh":"答對了！太祖廢除丞相，自己直接管理六部。","en":"Correct! Taizu abolished the chancellor and ran the six ministries himself.","role":"旁白"},"C2-C":{"zh":"哈哈，皇帝怎麼會廢除自己呢？再試一次！","en":"Ha! The emperor wouldn't abolish himself! Try again!","role":"旁白"},"04-6":{"zh":"太祖又設立了特務組織「錦衣衛」，暗中監視大臣和百姓。","en":"Taizu also set up a secret police, the Embroidered Uniform Guard, to spy on officials and ordinary people.","role":"旁白"},"05-1":{"zh":"明太祖死後，他的孫子朱允炆當上皇帝，就是明惠帝。","en":"After Taizu died, his grandson Zhu Yunwen became Emperor Hui of Ming.","role":"旁白"},"05-2":{"zh":"惠帝擔心藩王的勢力太大，於是開始「削藩」，減少藩王的權力。","en":"Emperor Hui feared the princes were too strong, so he began to cut their power.","role":"旁白"},"C3-q":{"zh":"如果你是手握重兵的藩王，權力要被削掉，你可能會怎麼做？","en":"If you were a prince with a big army and your power was being cut, what might you do?","role":"小司馬"},"C3-A":{"zh":"沒錯！燕王朱棣就是這樣做的。","en":"Right! That's exactly what Zhu Di, Prince of Yan, did.","role":"旁白"},"C3-B":{"zh":"有些藩王是這樣，但是燕王不願意。再想想！","en":"Some princes did, but the Prince of Yan refused. Try again!","role":"旁白"},"C3-C":{"zh":"燕王沒有逃走，他選擇了打仗。再試一次！","en":"He didn't run away; he chose to fight. Try again!","role":"旁白"},"05-3":{"zh":"燕王朱棣是太祖的第四個兒子，駐守北方，兵力很強。他起兵反抗，歷史上叫「靖難之變」。","en":"Zhu Di, Prince of Yan, was Taizu's fourth son. He guarded the north with a strong army. He rebelled. This is called the Jingnan Rebellion.","role":"旁白"},"05-4":{"zh":"燕王打敗了惠帝，當上皇帝，就是明成祖。","en":"He defeated Emperor Hui and became Emperor Chengzu of Ming.","role":"旁白"},"05-5":{"zh":"成祖自己做過藩王，最清楚藩王有多危險。所以他收回了藩王的兵權。","en":"Chengzu had been a prince himself, so he knew the danger best. He took away the princes' armies.","role":"旁白"},"05-6":{"zh":"他又把首都從南京遷到北京，由中央直接管理北方的邊防。","en":"He moved the capital from Nanjing to Beijing, so the central government could guard the northern border directly.","role":"旁白"},"06-1":{"zh":"明成祖的時候，國家越來越強大。成祖派宦官鄭和出海，訪問「西洋」各國。","en":"Under Chengzu, the country grew strong. He sent the eunuch Zheng He to visit lands across the \"Western Seas\".","role":"旁白"},"06-2":{"zh":"從一四零五年到一四三三年，鄭和多次下西洋。《明史》說一共是七次。","en":"From 1405 to 1433, Zheng He sailed many times. The History of Ming says seven times.","role":"旁白"},"06-3":{"zh":"船隊經過東南亞，到達印度洋和波斯灣，最遠到了非洲東岸，訪問了三十多個國家和地區。","en":"The fleet passed Southeast Asia, reached the Indian Ocean and the Persian Gulf, and went as far as the east coast of Africa, visiting over 30 countries and regions.","role":"旁白"},"06-4":{"zh":"船隊非常大：最多有兩百多艘船，每次有兩三萬人，有官員、士兵、翻譯、水手和醫生。","en":"The fleet was huge: up to 200 ships, with 20,000 to 30,000 people each time: officials, soldiers, interpreters, sailors and doctors.","role":"旁白"},"C4-q":{"zh":"最大的寶船大約有多長？","en":"About how long was the biggest treasure ship?","role":"小司馬"},"C4-A":{"zh":"太短了！那只是一輛巴士的長度。再想想！","en":"Too short! That's only about as long as a bus. Try again!","role":"旁白"},"C4-B":{"zh":"答對了！寶船長約一百三十八米，比一個足球場還長！","en":"Correct! About 138 metres, longer than a football pitch!","role":"旁白"},"C4-C":{"zh":"太長了！那比一公里還長。再試一次！","en":"Too long! That's more than a kilometre. Try again!","role":"旁白"},"06-5":{"zh":"最大的寶船長約一百三十八米，有九支桅杆、十二張帆。","en":"The largest treasure ship was about 138 metres long, with 9 masts and 12 sails.","role":"旁白"},"07-1":{"zh":"鄭和下西洋有什麼影響？第一，國威遠播。各國看到船隊，知道明朝又富又強。","en":"What were the effects? First, the Ming's fame spread. Other countries saw the fleet and knew the Ming was rich and strong.","role":"旁白"},"07-2":{"zh":"很多國家派使者來中國朝貢，有的國王還親自來見明朝皇帝。","en":"Many countries sent envoys to pay tribute, and some kings even came in person.","role":"旁白"},"07-3":{"zh":"第二，促進貿易。船隊用中國的絲綢、瓷器、茶葉，換回外國的寶石、香料和珍奇動物。","en":"Second, trade grew. The fleet traded Chinese silk, porcelain and tea for gems, spices and rare animals.","role":"旁白"},"C5-q":{"zh":"看看這幅畫！這種動物原本生活在非洲，鄭和的時代被送到中國。牠是什麼？","en":"Look at this painting! This animal comes from Africa and was sent to China in Zheng He's time. What is it?","role":"小司馬"},"C5-A":{"zh":"答對了！當時的人叫牠「麒麟」，以為牠是吉祥的神獸。","en":"Correct! People then called it a \"qilin\", a lucky magical animal.","role":"旁白"},"C5-B":{"zh":"大象的鼻子很長，可是這隻動物是脖子很長。再想想！","en":"Elephants have long trunks, but this animal has a long neck. Try again!","role":"旁白"},"C5-C":{"zh":"獅子沒有這麼長的脖子。再試一次！","en":"Lions don't have such long necks. Try again!","role":"旁白"},"07-4":{"zh":"第三，文化交流。鄭和把中國的文化和技術帶到各地，又把外國的寶物帶回中國。","en":"Third, cultural exchange. Zheng He spread Chinese culture and skills abroad, and brought foreign treasures back.","role":"旁白"},"07-5":{"zh":"船員畫的航海圖和寫的書，讓中國人知道更多航海和地理知識。","en":"The sea charts and books made by the crew taught Chinese people more about sailing and geography.","role":"旁白"},"08-1":{"zh":"時間來到明朝末年。東北的女真族強大起來，建立了「後金」。","en":"Now we come to the late Ming. The Jurchen people in the northeast grew strong and founded the Later Jin.","role":"旁白"},"08-2":{"zh":"後來，女真改名叫「滿洲」，國號也改為「清」。","en":"Later, the Jurchen were renamed the Manchu, and the Later Jin became the Qing.","role":"旁白"},"08-3":{"zh":"為了對付邊患，明朝不斷加稅，老百姓更窮了。","en":"To deal with this threat, the Ming kept raising taxes, and people grew even poorer.","role":"旁白"},"08-4":{"zh":"再加上天災不斷，終於又爆發了大規模的民變。","en":"With more natural disasters, large uprisings broke out again.","role":"旁白"},"C6-q":{"zh":"公元一六四四年，誰攻破了北京？","en":"In 1644, who captured Beijing?","role":"小司馬"},"C6-A":{"zh":"答對了！民變領袖李自成攻破了北京。","en":"Correct! The rebel leader Li Zicheng captured Beijing.","role":"旁白"},"C6-B":{"zh":"朱元璋是明朝的開國皇帝，早就去世了。再想想！","en":"Zhu Yuanzhang founded the Ming and died long before. Try again!","role":"旁白"},"C6-C":{"zh":"鄭和是明朝初年的航海家，不是民變領袖。再試一次！","en":"Zheng He was an early Ming sailor, not a rebel. Try again!","role":"旁白"},"08-5":{"zh":"一六四四年，李自成攻破北京，明思宗，也就是崇禎皇帝，在景山自殺。明朝滅亡了。","en":"In 1644, Li Zicheng took Beijing. Emperor Sizong, also called Chongzhen, killed himself on Jingshan Hill. The Ming Dynasty fell.","role":"旁白"},"08-6":{"zh":"後來，守衛山海關的將軍吳三桂，引清兵入關。","en":"Later, Wu Sangui, the general guarding Shanhai Pass, let the Qing army in.","role":"旁白"},"08-7":{"zh":"清兵佔領北京，滿洲人從此統治中原。","en":"The Qing army took Beijing, and the Manchus began to rule China.","role":"旁白"},"09-1":{"zh":"想一想：明朝是亡於民變，還是亡於邊族入侵？","en":"Think: did the Ming fall because of uprisings, or because of invaders from the frontier?","role":"小司馬"},"09-2":{"zh":"有人說是民變：李自成攻破北京的時候，清兵還沒有入關。","en":"Some say uprisings: when Li Zicheng took Beijing, the Qing army hadn't entered yet.","role":"旁白"},"09-3":{"zh":"也有人說是邊患：為了打仗不斷加稅，百姓不滿，才引起民變。","en":"Others say the frontier threat: endless war meant higher taxes, which angered people and caused the uprisings.","role":"旁白"},"09-4":{"zh":"兩種說法都有道理。你選哪一個？記得說出你的理由！","en":"Both have a point. Which do you choose? Remember to give your reason!","role":"小司馬"},"10-1":{"zh":"我們來總結一下。一三六八年，朱元璋建立明朝。","en":"Let's sum up. In 1368, Zhu Yuanzhang founded the Ming.","role":"旁白"},"10-2":{"zh":"明太祖和明成祖，加強了君主集權。","en":"Emperors Taizu and Chengzu made the emperor's power even stronger.","role":"旁白"},"10-3":{"zh":"鄭和多次下西洋，最遠到達非洲東岸。","en":"Zheng He sailed many times, as far as the east coast of Africa.","role":"旁白"},"10-4":{"zh":"一六四四年，李自成攻破北京，明朝滅亡。","en":"In 1644, Li Zicheng took Beijing and the Ming Dynasty fell.","role":"旁白"},"10-5":{"zh":"現在，來幫小司馬闖關吧！","en":"Now, help Xiao Sima through the challenges!","role":"小司馬"},"G1":{"zh":"第一關：明朝大事排排看！把每件事放到正確的年份。","en":"Level 1: Put Ming events in order! Put each event under the right year.","role":"小司馬"},"G2":{"zh":"第二關：這是誰做的？把每件事送給正確的人。","en":"Level 2: Who did it? Match each action to the right person.","role":"小司馬"},"G3":{"zh":"最後一關：總複習小測驗，加油！","en":"Final level: the review quiz. Good luck!","role":"小司馬"},"Q1":{"zh":"朱元璋在哪裡建立明朝？","en":"Where did Zhu Yuanzhang found the Ming?","role":"旁白"},"E1":{"zh":"朱元璋在應天，就是今天的南京稱帝。後來成祖遷都北京。","en":"He became emperor in Yingtian, today's Nanjing. Later Chengzu moved the capital to Beijing.","role":"旁白"},"Q2":{"zh":"明太祖為什麼要廢除丞相？","en":"Why did Taizu abolish the chancellor?","role":"旁白"},"E2":{"zh":"沒有丞相，皇帝直接管理六部，大權都在皇帝手上。","en":"Without a chancellor, the emperor ran the six ministries and held all power.","role":"旁白"},"Q3":{"zh":"下面哪一項是鄭和下西洋的影響？","en":"Which was an effect of Zheng He's voyages?","role":"旁白"},"E3":{"zh":"下西洋讓明朝國威遠播，促進了貿易和文化交流。","en":"The voyages spread the Ming's fame and boosted trade and cultural exchange.","role":"旁白"},"Q4":{"zh":"誰引清兵入關？","en":"Who let the Qing army in?","role":"旁白"},"E4":{"zh":"山海關守將吳三桂引清兵入關，清兵佔領了北京。","en":"Wu Sangui, guarding Shanhai Pass, let the Qing in, and they took Beijing.","role":"旁白"},"OK":{"zh":"答對了！","en":"Correct!","role":"旁白"},"NO":{"zh":"哎呀，答錯了。","en":"Oops, that's wrong.","role":"旁白"},"S1":{"zh":"全部答對！小司馬為你點讚！","en":"All correct! Xiao Sima is proud of you!","role":"小司馬"},"S0":{"zh":"再複習一下，你會更棒！","en":"Review once more and you'll do even better!","role":"小司馬"}};
+const DUR={"01-1":4.51,"01-2":4.59,"01-3":3.95,"02-1":5.39,"02-2":4.67,"02-3":6.27,"03-1":6.27,"03-2":4.75,"03-3":3.31,"03-4":6.99,"03-5":9.39,"03-6":7.23,"03-7":4.99,"04-1":7.07,"04-2":5.31,"04-3":6.35,"04-4":7.47,"04-5":7.63,"04-6":5.79,"05-1":5.87,"05-2":6.19,"05-3":9.31,"05-4":4.43,"05-5":7.23,"05-6":6.27,"06-1":7.79,"06-2":7.79,"06-3":8.51,"06-4":9.55,"06-5":5.95,"07-1":8.59,"07-2":6.27,"07-3":9.63,"07-4":9.07,"07-5":6.35,"08-1":6.27,"08-2":4.67,"08-3":5.15,"08-4":5.15,"08-5":9.71,"08-6":4.99,"08-7":4.43,"09-1":5.23,"09-2":5.95,"09-3":6.67,"09-4":5.31,"10-1":5.15,"10-2":4.11,"10-3":4.43,"10-4":4.75,"10-5":2.75,"C1-A":6.35,"C1-B":6.51,"C1-C":7.07,"C1-q":3.31,"C2-A":4.99,"C2-B":4.91,"C2-C":4.83,"C2-q":2.91,"C3-A":3.55,"C3-B":5.15,"C3-C":4.59,"C3-q":5.47,"C4-A":4.75,"C4-B":5.63,"C4-C":4.43,"C4-q":2.91,"C5-A":5.39,"C5-B":6.11,"C5-C":3.87,"C5-q":7.63,"C6-A":4.19,"C6-B":5.55,"C6-C":5.95,"C6-q":3.87,"E1":6.51,"E2":5.39,"E3":5.55,"E4":5.55,"G1":6.19,"G2":5.15,"G3":3.71,"NO":2.03,"OK":1.31,"Q1":2.83,"Q2":2.91,"Q3":3.71,"Q4":2.27,"S0":2.67,"S1":3.15};
+const AUDIO=null;
+const AUDIO_V='1796656329';
+const src=id=>`audio/${id}.mp3?v=${AUDIO_V}`;
+/* speech rate: 1x / 1.2x / 1.5x, remembered between visits */
+const SPEEDS=[1,1.2,1.5];
+let SPEED=1;
+try{const _s=parseFloat(localStorage.getItem('mingSpeed'));if(SPEEDS.includes(_s))SPEED=_s}catch(e){}
+function applySpeed(){
+  const b=$('#bSpeed');if(b)b.textContent=`語速 ${SPEED}×`;
+  if(V.cur)try{V.cur.playbackRate=SPEED}catch(e){}
+  if(VX.cur)try{VX.cur.playbackRate.value=SPEED}catch(e){}
+  document.querySelectorAll('audio').forEach(a=>{try{a.playbackRate=SPEED}catch(e){}});
+  try{localStorage.setItem('mingSpeed',String(SPEED))}catch(e){}
+}
+const CHOICES={
+ C1:{opts:[["🏛️","政治腐敗、天災多","Corruption and disasters",1],["💰","皇帝太有錢","The emperor was rich",0],["🌍","外國來攻打","Foreign invaders",0]]},
+ C2:{opts:[["🏢","六部","Six ministries",0],["📜","丞相","Chancellor",1],["👑","皇帝","Emperor",0]]},
+ C3:{opts:[["⚔️","起兵反抗","Fight back",1],["🤝","交出軍隊","Give up the army",0],["🚪","逃到外國","Flee abroad",0]]},
+ C4:{opts:[["🚌","約 13 米","About 13 m",0],["⛵","約 138 米","About 138 m",1],["🏞️","約 1380 米","About 1380 m",0]]},
+ C5:{opts:[["🦒","長頸鹿","Giraffe",1],["🐘","大象","Elephant",0],["🦁","獅子","Lion",0]]},
+ C6:{opts:[["🔥","李自成","Li Zicheng",1],["👑","朱元璋","Zhu Yuanzhang",0],["⛵","鄭和","Zheng He",0]]},
+};
+const SCENES=[
+ {id:'s0',steps:['01-1','01-2','01-3']},
+ {id:'s1',steps:['02-1','02-2','02-3']},
+ {id:'s2',steps:['03-1','03-2','03-3',{c:'C1'},'03-4','03-5','03-6','03-7'],hud:1},
+ {id:'s3',steps:['04-1','04-2','04-3','04-4','04-5',{c:'C2'},'04-6'],hud:1},
+ {id:'s4',steps:['05-1','05-2',{c:'C3'},'05-3','05-4','05-5','05-6'],hud:1},
+ {id:'s5',steps:['06-1','06-2','06-3','06-4',{c:'C4'},'06-5'],hud:1},
+ {id:'s6',steps:['07-1','07-2','07-3',{c:'C5'},'07-4','07-5'],hud:1},
+ {id:'s7',steps:['08-1','08-2','08-3','08-4',{c:'C6'},'08-5','08-6','08-7'],hud:1},
+ {id:'s8',steps:['09-1','09-2','09-3','09-4',{poll:1}]},
+ {id:'s9',steps:['10-1','10-2','10-3','10-4','10-5'],hold:1},
+ {id:'g1',steps:['G1'],game:'G1',hold:1},
+ {id:'g2',steps:['G2'],game:'G2',hold:1},
+ {id:'g3',steps:['G3'],game:'G3',hold:1},
+ {id:'end',steps:[],game:'END',hold:1},
+];
+const YEAR={y1368:'1368',y1399:'1399',y1405:'1405',y1644:'1644'};
+const WHO={taizu:'明太祖',chengzu:'明成祖',zhenghe:'鄭和',lizicheng:'李自成'};
+
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- background music: guqin-style pentatonic loop ---------- */
+const M={el:null,on:true,base:.24,duck:.07,talking:false,timer:null,
+ start(){
+  if(!this.el){this.el=new Audio('audio/bgm.mp3');this.el.loop=true;this.el.volume=0;this.el.play().catch(()=>{})}
+  else{this.el.play().catch(()=>{})}
+  if(!this.timer)this.timer=setInterval(()=>this.step(),80);
+  this.step();
+ },
+ step(){
+  if(!this.el)return;
+  const t=(this.on&&P.started&&!P.paused)?(this.talking?this.duck:this.base):0;
+  const v=this.el.volume;
+  if(Math.abs(v-t)>.004)this.el.volume=v+(t-v)*.3;
+ },
+ fade(){this.step()},
+};
+
+/* ---------- audio playback ---------- */
+const VX={ctx:null,buf:{},cur:null};
+function vctx(){if(!VX.ctx){try{VX.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return VX.ctx}
+function b64buf(d){const b=atob(d.slice(d.indexOf(',')+1));const u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);return u.buffer}
+function getBuf(id){const c=vctx();if(!c)return Promise.reject();if(VX.buf[id])return Promise.resolve(VX.buf[id]);
+ return new Promise((ok,no)=>{c.decodeAudioData(b64buf(AUDIO[id]),b=>{VX.buf[id]=b;ok(b)},no)})}
+const V={on:true,cur:null,
+ play(id,tok){return new Promise(res=>{
+  if(this.stop)this.stop();
+  let fin=false,a=null,bs=null,chk=null;
+  const done=()=>{if(fin)return;fin=true;clearInterval(chk);if(this.stop===done)this.stop=null;
+    if(a)a.pause();if(bs){try{bs.onended=null;bs.stop()}catch(e){}}if(VX.cur===bs)VX.cur=null;M.talking=false;M.fade();res()};
+  this.stop=done;M.talking=true;M.fade();
+  const timed=()=>{if(fin)return;clearInterval(chk);const ms=(DUR[id]||3)*1000/SPEED;let t=0;chk=setInterval(()=>{if(!P.paused)t+=100;if(t>=ms||tok!==P.tok)done()},100)};
+  if(!this.on||!AUDIO&&!src(id)){timed();return}
+  chk=setInterval(()=>{if(tok!==P.tok)done()},150);
+  if(AUDIO){
+    getBuf(id).then(b=>{if(fin)return;const c=VX.ctx;bs=c.createBufferSource();bs.buffer=b;bs.connect(c.destination);bs.playbackRate.value=SPEED;bs.onended=done;VX.cur=bs;
+      if(!P.paused&&c.state==='suspended')c.resume();bs.start();
+      setTimeout(()=>{if(!fin&&c.state!=='running'&&!P.paused){try{bs.onended=null;bs.stop()}catch(e){}timed()}},1500);
+    }).catch(timed);
+    return}
+  a=this.cur=new Audio(src(id));a.playbackRate=SPEED;a.onended=done;a.onerror=()=>{a=null;timed()};
+  if(!P.paused)a.play().catch(()=>{a=null;timed()});
+ })},
+ pause(){this.cur&&this.cur.pause();VX.ctx&&VX.ctx.state==='running'&&VX.ctx.suspend()},
+ resume(){this.cur&&!this.cur.ended&&this.cur.play().catch(()=>{});VX.ctx&&VX.ctx.resume()}
+};
+async function waitPlay(tok){while(P.paused&&tok===P.tok)await sleep(120)}
+async function pausableSleep(ms,tok){let t=0;while(t<ms&&tok===P.tok){await sleep(100);if(!P.paused)t+=100}}
+
+function setSub(id){const L=LINES[id];$('#subs').classList.toggle('long',!!L&&(L.zh.length>32||L.en.length>100));$('#subs').classList.toggle('xlong',!!L&&(L.zh.length>44||L.en.length>130));$('#subZh').textContent=L?L.zh:'';$('#subEn').textContent=L?L.en:''}
+async function say(id,tok){setSub(id);await waitPlay(tok);if(tok!==P.tok)return;await V.play(id,tok);if(tok===P.tok&&V.on)await pausableSleep(700,tok)}
+
+
+/* ---------- celebration: chime + confetti ---------- */
+function cheerSound(big){const c=vctx();if(!c)return;if(c.state==='suspended')c.resume();const t0=c.currentTime+.02;
+ const out=c.createGain();out.gain.value=.28;out.connect(c.destination);
+ const notes=big?[523.25,659.25,783.99,1046.5,1318.5,1567.98]:[659.25,783.99,1046.5,1318.5];
+ notes.forEach((f,k)=>{const t=t0+k*.085;[1,2].forEach((h,hi)=>{const o=c.createOscillator(),g=c.createGain();o.type=hi?'sine':'triangle';o.frequency.value=f*h;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(hi?.12:.5,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+(k===notes.length-1?1.1:.45));
+  o.connect(g);g.connect(out);o.start(t);o.stop(t+1.2)})});
+ for(let k=0;k<(big?14:7);k++){const t=t0+.3+Math.random()*.7,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=2000+Math.random()*2500;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(out);o.start(t);o.stop(t+.3)}}
+function confetti(big){const st=$('#stage');let cv=$('#confetti');if(!cv){cv=document.createElement('canvas');cv.id='confetti';
+  cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:30';st.appendChild(cv)}
+ const W=cv.width=st.clientWidth*devicePixelRatio,H=cv.height=st.clientHeight*devicePixelRatio,x=cv.getContext('2d');
+ const cols=['#c0392b','#e6a817','#2f8f5b','#2f6fb0','#e85d9e','#f3d36b','#8e44ad'];const N=big?260:140,ps=[];
+ for(let i=0;i<N;i++){const side=i%2?1:0;ps.push({x:side?W*.95:W*.05,y:H*.85,vx:(side?-1:1)*(W*(.004+Math.random()*.012)),vy:-H*(.018+Math.random()*.02),
+  r:(6+Math.random()*8)*devicePixelRatio,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[i%cols.length],sh:Math.random()<.3})}
+ const g=H*.0006,t0=performance.now();cancelAnimationFrame(confetti.raf);
+ (function f(now){x.clearRect(0,0,W,H);const age=now-t0;
+  ps.forEach(p=>{p.vy+=g;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-age/3200);
+   if(p.sh){x.beginPath();x.arc(0,0,p.r*.45,0,7);x.fill()}else x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});
+  if(age<3300)confetti.raf=requestAnimationFrame(f);else x.clearRect(0,0,W,H)})(t0)}
+function celebrate(big){try{cheerSound(big)}catch(e){}try{confetti(big)}catch(e){}}
+
+/* ---------- player ---------- */
+const P={i:0,tok:0,paused:false,started:false,life:0,lifeDone:{},
+ sceneEl(i){return document.getElementById(SCENES[i].id)},
+ reset(el){el.querySelectorAll('.pop').forEach(e=>e.classList.remove('show','gone'))},
+ activate(el,id){el.querySelectorAll(`[data-at~="${id}"]`).forEach(e=>{e.classList.add('show');e.classList.remove('gone')});
+  el.querySelectorAll(`[data-hide~="${id}"]`).forEach(e=>e.classList.add('gone'))},
+ async go(i){
+  if(i<0||i>=SCENES.length)return;
+  const tok=++this.tok;this.i=i;V.pause();$('#choice').classList.remove('on');
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));
+  const sc=SCENES[i],el=this.sceneEl(i);this.reset(el);el.classList.add('on');
+  $('#hud').style.display=sc.hud?'block':'none';
+  if(i===0){this.life=0;this.lifeDone={};$('#hudN').textContent=0}
+  this.ui();setSub(null);
+  if(sc.game)Games[sc.game].setup();
+  await pausableSleep(700,tok);
+  for(let k=0;k<sc.steps.length;k++){
+   if(tok!==this.tok)return;
+   const st=sc.steps[k];this.stepFrac=k/sc.steps.length;this.ui();
+   if(typeof st==='string'){this.activate(el,st);el.querySelectorAll('.voyage-svg').forEach(s=>{try{s.setCurrentTime(0)}catch(e){}});el.querySelectorAll('.lz').forEach(z=>z.classList.toggle('shake',st==='09-5'));await say(st,tok);await pausableSleep(450,tok)}
+   else if(st.c){await Choice.run(st.c,tok);}
+   else if(st.poll){await Poll.run(tok);}
+  }
+  if(tok!==this.tok)return;
+  this.stepFrac=1;this.ui();
+  if(!sc.hold){await pausableSleep(900,tok);if(tok===this.tok)this.go(i+1)}
+ },
+ next(){this.go(Math.min(this.i+1,SCENES.length-1))}, prev(){this.go(Math.max(this.i-1,0))},
+ toggle(){this.paused=!this.paused;this.paused?V.pause():V.resume();M.fade();this.ui()},
+ ui(){$('#bPlay').textContent=this.paused?'▶':'⏸';$('#count').textContent=`${this.i+1}/${SCENES.length}`;
+  const f=(this.i+(this.stepFrac||0))/SCENES.length;$('#fill').style.width=(f*100)+'%'},
+ addLife(c){if(!this.lifeDone[c]){this.lifeDone[c]=1;this.life++;$('#hudN').textContent=this.life}},
+};
+
+/* ---------- choice questions ---------- */
+const Choice={async run(c,tok){
+  const box=$('#choice'),opts=$('#copts'),fb=$('#cfb'),q=LINES[c+'-q'];
+  $('#cq').innerHTML=`${q.zh}<i>${q.en}</i>`;fb.innerHTML='';fb.className='fb';opts.innerHTML='';
+  let firstTry=true,solved=false,busy=false;
+  const finish=new Promise(res=>{
+   CHOICES[c].opts.forEach((o,idx)=>{const b=document.createElement('button');b.className='opt';
+    b.innerHTML=`<span class="ico">${o[0]}</span>${o[1]}<i>${o[2]}</i>`;
+    b.onclick=async()=>{if(busy||solved)return;busy=true;const key=c+'-'+'ABC'[idx],L=LINES[key];
+     fb.innerHTML=`${L.zh}<i>${L.en}</i>`;
+     if(o[3]){solved=true;b.classList.add('right');fb.className='fb ok';celebrate();if(firstTry)P.addLife(c);
+      opts.querySelectorAll('.opt').forEach(x=>x.disabled=true);await say(key,tok);await pausableSleep(500,tok);res()}
+     else{firstTry=false;b.classList.add('wrong');b.disabled=true;fb.className='fb no';await say(key,tok);setSub(c+'-q')}
+     busy=false};
+    opts.appendChild(b)});
+   const watch=setInterval(()=>{if(tok!==P.tok){clearInterval(watch);res()}},200);
+  });
+  const ci=$('#cimg');if(ci){if(c==='C5'){ci.src='img/giraffe.webp';ci.style.display='block'}else{ci.style.display='none'}}
+  box.classList.add('on');await say(c+'-q',tok);
+  await finish;box.classList.remove('on');
+}};
+
+/* ---------- games ---------- */
+function dragGame(cfg){ // generic place-the-card game
+ const slots=$(cfg.slots),pool=$(cfg.pool),fb=$(cfg.fb),nextBtn=$(cfg.next);
+ slots.innerHTML='';pool.innerHTML='';fb.innerHTML='';fb.className='gfb';nextBtn.style.display='none';
+ let sel=null,left=cfg.items.length;
+ const place=(card,slot)=>{const it=cfg.items[card.dataset.i];
+  if(slot.dataset.k===it.k){slot.classList.remove('bad');slot.classList.add('done');celebrate();card.classList.remove('sel');card.draggable=false;slot.appendChild(card);
+   card.onclick=e=>{e.stopPropagation();undo(card,slot)};
+   fb.className='gfb ok';fb.innerHTML=`✅ 對了！${it.ok}<i>Correct! ${it.oke}</i>`;sel=null;
+   if(--left===0){pool.innerHTML=`<div class="cleared">🎉 過關了！<i>Level cleared!</i></div>`;nextBtn.style.display='inline-block'}}
+  else{slot.classList.remove('bad');void slot.offsetWidth;slot.classList.add('bad');setTimeout(()=>slot.classList.remove('bad'),900);fb.className='gfb no';
+   fb.innerHTML=`❌ ${cfg.wrong(it)}<i>${cfg.wronge(it)}</i>`}};
+ const undo=(card,slot)=>{ // tap a placed card to take it back
+  slot.classList.remove('done','bad');card.draggable=true;pool.querySelector('.cleared')?.remove();pool.appendChild(card);left++;nextBtn.style.display='none';
+  card.onclick=()=>{pool.querySelectorAll('.gcard').forEach(x=>x.classList.remove('sel'));sel=card;card.classList.add('sel')};
+  fb.className='gfb';fb.innerHTML='↩️ 已撤回，可以重新放。<i>Undone. Place it again.</i>'};
+ cfg.slotsDef.forEach(s=>{const d=document.createElement('div');d.className='slot';d.dataset.k=s.k;
+  d.innerHTML=`<div class="lab">${s.zh}<i>${s.en}</i></div>`;
+  d.onclick=()=>{if(sel&&!d.classList.contains('done'))place(sel,d)};
+  d.ondragover=e=>{e.preventDefault();d.classList.add('hot')};d.ondragleave=()=>d.classList.remove('hot');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('hot');const c=pool.querySelector(`[data-i="${e.dataTransfer.getData('text')}"]`);if(c&&!d.classList.contains('done'))place(c,d)};
+  slots.appendChild(d)});
+ cfg.items.map((it,i)=>[it,i]).sort(()=>Math.random()-.5).forEach(([it,i])=>{const c=document.createElement('div');c.className='gcard';c.dataset.i=i;c.draggable=true;
+  c.innerHTML=`${it.zh}<i>${it.en}</i>`;
+  c.onclick=()=>{pool.querySelectorAll('.gcard').forEach(x=>x.classList.remove('sel'));sel=c;c.classList.add('sel')};
+  c.ondragstart=e=>e.dataTransfer.setData('text',String(i));pool.appendChild(c)});
+}
+const Games={
+ G1:{setup(){dragGame({slots:'#g1slots',pool:'#g1pool',fb:'#g1fb',next:'#g1next',
+  slotsDef:[{k:'y1368',zh:'① 1368',en:'1368'},{k:'y1399',zh:'② 1399',en:'1399'},{k:'y1405',zh:'③ 1405',en:'1405'},{k:'y1644',zh:'④ 1644',en:'1644'}],
+  items:[{k:'y1368',zh:'朱元璋建立明朝',en:'Zhu Yuanzhang founds the Ming',ok:'1368年，朱元璋建立明朝。',oke:'In 1368, Zhu Yuanzhang founded the Ming.'},
+   {k:'y1399',zh:'燕王起兵（靖難之變）',en:'The Prince of Yan rebels',ok:'1399年，燕王朱棣起兵。',oke:'In 1399, Zhu Di, Prince of Yan, rebelled.'},
+   {k:'y1405',zh:'鄭和第一次下西洋',en:"Zheng He's first voyage",ok:'1405年，鄭和第一次下西洋。',oke:'In 1405, Zheng He made his first voyage.'},
+   {k:'y1644',zh:'李自成攻破北京',en:'Li Zicheng takes Beijing',ok:'1644年，李自成攻破北京。',oke:'In 1644, Li Zicheng captured Beijing.'}],
+  wrong:it=>`再想想，這件事發生在${YEAR[it.k]}年。`,wronge:it=>`Not quite: this happened in ${YEAR[it.k]}.`})}},
+ G2:{setup(){dragGame({slots:'#g2slots',pool:'#g2pool',fb:'#g2fb',next:'#g2next',
+  slotsDef:[{k:'taizu',zh:'明太祖',en:'Emperor Taizu'},{k:'chengzu',zh:'明成祖',en:'Emperor Chengzu'},{k:'zhenghe',zh:'鄭和',en:'Zheng He'},{k:'lizicheng',zh:'李自成',en:'Li Zicheng'}],
+  items:[{k:'taizu',zh:'廢丞相、設錦衣衛',en:'Abolish chancellor, set up guard',ok:'明太祖廢除丞相，設立錦衣衛。',oke:'Taizu abolished the chancellor and set up the guard.'},
+   {k:'chengzu',zh:'遷都北京、收回兵權',en:'Move capital, take back armies',ok:'明成祖遷都北京，收回藩王兵權。',oke:"Chengzu moved the capital and took back the princes' armies."},
+   {k:'zhenghe',zh:'七次下西洋',en:'Seven voyages',ok:'鄭和七次下西洋，最遠到非洲。',oke:'Zheng He sailed seven times, as far as Africa.'},
+   {k:'lizicheng',zh:'攻破北京',en:'Capture Beijing',ok:'李自成攻破北京，明朝滅亡。',oke:'Li Zicheng took Beijing and the Ming fell.'}],
+  wrong:it=>`再想想，這是${WHO[it.k]}做的事。`,wronge:it=>`Not quite: this was done by ${WHO[it.k]}.`})}},
+ G3:{setup(){G3.start()}},
+ END:{setup(){const q=G3.score;$('#endLife').textContent=`⭐ ${P.life} / 6`;$('#endQuiz').textContent=`${q} / 4`;
+  $('#endIcon').textContent=(q===4&&P.life>=5)?'🏆':'👍';setSub(null)}},
+};
+
+const QUIZ=[
+ {opts:[['應天（南京）','Yingtian (Nanjing)',1],['大都','Dadu',0],['西安',"Xi'an",0]]},
+ {opts:[['把大權集中到自己手上','Keep all power himself',1],['丞相太老了','The chancellor was old',0],['為了省錢','To save money',0]]},
+ {opts:[['促進貿易和文化交流','Boost trade and cultural exchange',1],['元朝滅亡','The Yuan fell',0],['明朝滅亡','The Ming fell',0]]},
+ {opts:[['吳三桂','Wu Sangui',1],['李自成','Li Zicheng',0],['明成祖','Emperor Chengzu',0]]},
+];
+const G3={n:0,score:0,start(){this.n=0;this.score=0;this.show()},
+ async show(){const tok=P.tok,n=this.n,q=LINES['Q'+(n+1)],box=$('#g3opts'),fb=$('#g3fb');
+  $('#g3num').innerHTML=`第 ${n+1} / 4 題 <i>Question ${n+1} of 4</i>`;$('#g3q').innerHTML=`${q.zh}<i>${q.en}</i>`;
+  fb.innerHTML='';fb.className='gfb';$('#g3next').style.display='none';box.innerHTML='';
+  QUIZ[n].opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`${o[0]}<i>${o[1]}</i>`;
+   b.onclick=async()=>{box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    const E=LINES['E'+(n+1)];
+    if(o[2]){this.score++;celebrate();b.classList.add('right');fb.className='gfb ok';fb.innerHTML=`✅ 答對了！${E.zh}<i>Correct! ${E.en}</i>`}
+    else{b.classList.add('wrong');box.querySelectorAll('.opt').forEach((x,j)=>{if(QUIZ[n].opts[j][2])x.classList.add('right')});
+     fb.className='gfb no';fb.innerHTML=`❌ 哎呀，答錯了。${E.zh}<i>Oops! ${E.en}</i>`}
+    $('#g3next').style.display='inline-block';
+    await say(o[2]?'OK':'NO',tok);await say('E'+(n+1),tok)};
+   box.appendChild(b)});
+  await pausableSleep(400,tok);if(tok===P.tok)say('Q'+(n+1),tok)},
+ async next(){const tok=P.tok;V.pause();
+  if(this.n<3){this.n++;this.show()}
+  else{$('#g3opts').innerHTML='';$('#g3q').innerHTML=`得分 ${this.score} / 4 <i>Score: ${this.score} of 4</i>`;$('#g3num').innerHTML='';$('#g3next').style.display='none';
+   const k=this.score===4?'S1':'S0';celebrate(true);$('#g3fb').className='gfb ok';$('#g3fb').innerHTML=`${this.score===4?'🏆':'👍'} ${LINES[k].zh}<i>${LINES[k].en}</i>`;
+   await say(k,tok);await pausableSleep(800,tok);if(tok===P.tok)P.next()}}
+};
+
+
+/* ---------- unscored class poll ---------- */
+const Poll={async run(tok){
+  const box=$('#poll'),fb=$('#pfb');fb.innerHTML='';
+  box.querySelectorAll('.popt').forEach(b=>b.classList.remove('sel'));
+  const answer=new Promise(res=>{
+    box.querySelectorAll('.popt').forEach(b=>b.onclick=()=>{
+      box.querySelectorAll('.popt').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+      const k=b.dataset.k;
+      fb.innerHTML=k==='rebel'
+        ? '✅ 你選了民變。李自成先攻破北京。<i>You chose the uprising. Li Zicheng took Beijing first.</i>'
+        : '✅ 你選了邊患。加稅引起民變。<i>You chose the frontier. Higher taxes caused unrest.</i>';
+      celebrate();setTimeout(res,1400);
+    });
+    const watch=setInterval(()=>{if(tok!==P.tok){clearInterval(watch);res()}},200);
+  });
+  box.classList.add('on');await answer;box.classList.remove('on');
+}};
+
+/* ---------- controls ---------- */
+$('#startBtn').onclick=()=>{if(P.started)return;const c=vctx();if(c&&c.state==='suspended')c.resume();$('#start').style.display='none';$('#startBtn').blur();P.started=true;M.start();P.go(0)};
+$('#bPrev').onclick=()=>P.prev();$('#bNext').onclick=()=>P.next();$('#bPlay').onclick=()=>P.toggle();
+function toggleFull(){const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}}catch(e){}}
+$('#bFull').onclick=toggleFull;
+document.addEventListener('fullscreenchange',()=>{$('#bFull').textContent=document.fullscreenElement?'⛶ 退出全屏':'⛶ 全屏'});
+document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.repeat)toggleFull()});
+$('#bVoice').onclick=e=>{V.on=!V.on;e.target.classList.toggle('off',!V.on);if(!V.on)V.pause()};
+$('#bMusic').onclick=e=>{M.on=!M.on;e.target.classList.toggle('off',!M.on);M.fade()};
+$('#bSpeed').onclick=()=>{SPEED=SPEEDS[(SPEEDS.indexOf(SPEED)+1)%SPEEDS.length];applySpeed()};
+applySpeed();
+$('#bSub').onclick=e=>{const s=$('#subs');const h=s.style.visibility==='hidden';s.style.visibility=h?'visible':'hidden';e.target.classList.toggle('off',!h)};
+$('#prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();P.go(Math.floor((e.clientX-r.left)/r.width*SCENES.length))};
+for(let k=1;k<SCENES.length;k++){const t=document.createElement('div');t.className='tick';t.style.left=(k/SCENES.length*100)+'%';$('#prog').appendChild(t)}
+document.addEventListener('keydown',e=>{if(!P.started)return;if(e.key==='ArrowRight')P.next();else if(e.key==='ArrowLeft')P.prev();else if(e.key===' '){e.preventDefault();P.toggle()}});
+window.P=P;window.G3=G3;
+</script>
+</body>
+</html>
