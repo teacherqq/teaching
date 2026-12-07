@@ -792,9 +792,9 @@ const SFX = "SUQzBAAAAAAtTVRTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMABHRU9CAAAtKgAAA2FwcGx
   const bytes = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
   function unlock(){
     if (!ctx) ctx = new AC();
-    if (ctx.state === 'suspended') ctx.resume();
     if (!decodePromise) {
-      decodePromise = new Promise((resolve, reject) => ctx.decodeAudioData(bytes(SFX), resolve, reject))
+      decodePromise = (ctx.state === 'suspended' ? ctx.resume() : Promise.resolve())
+        .then(() => new Promise((resolve, reject) => ctx.decodeAudioData(bytes(SFX), resolve, reject)))
         .then(b => {
           buf = b;
           if (pendingTick !== null) {
@@ -804,6 +804,14 @@ const SFX = "SUQzBAAAAAAtTVRTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMABHRU9CAAAtKgAAA2FwcGx
           }
         })
         .catch(() => { decodePromise = null; });
+    } else if (ctx.state === 'suspended') {
+      ctx.resume().then(() => {
+        if (pendingTick !== null && buf) {
+          const speed = pendingTick;
+          pendingTick = null;
+          tick(speed);
+        }
+      });
     }
   }
   addEventListener('pointerdown', unlock, {capture: true});
