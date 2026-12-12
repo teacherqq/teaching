@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epic 風格互動中文漫畫圖書館</title>
+  <link rel="stylesheet" href="styles.css?v=12" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Epic!-Style Navigation Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <button id="btn-back-library" class="back-library-btn hidden" title="返回漫畫書架">
+          <span>📚</span>
+          <span id="label-back-library">書架</span>
+        </button>
+        <div class="brand-logo" id="brand-logo-home" role="button" tabindex="0" title="回到漫畫圖書館">
+          <span class="logo-book">📖</span>
+          <span class="logo-epic">epic!</span>
+        </div>
+        <div class="book-meta">
+          <h1 id="book-title" class="book-title">互動中文漫畫圖書館</h1>
+          <span id="chapter-badge" class="chapter-badge hidden">第 1 頁：開頭 · 日常的困惑</span>
+        </div>
+      </div>
+
+      <div class="controls-group">
+        <!-- Reader-Only Zoom & Classroom Display Controls -->
+        <div id="reader-only-controls" class="reader-only-controls hidden">
+          <div class="zoom-controls" role="group" aria-label="漫畫縮放">
+            <button id="btn-zoom-out" class="zoom-btn" title="縮小漫畫">−</button>
+            <button id="btn-zoom-reset" class="zoom-level-btn" title="滿寬顯示（不截斷左右文字）">100%</button>
+            <button id="btn-zoom-in" class="zoom-btn" title="放大漫畫">＋</button>
+            <button id="btn-fit-page" class="zoom-fit-btn" title="整頁完整顯示">整頁</button>
+          </div>
+
+          <button id="btn-classroom-mode" class="pill-toggle" title="隱藏側邊欄，讓漫畫全幅放大展示給學生">
+            <span>📺</span>
+            <span id="label-classroom">大屏展示</span>
+          </button>
+
+          <button id="btn-pinyin" class="pill-toggle active" title="顯示或隱藏生詞拼音">
+            <span class="pill-dot"></span>
+            <span id="label-pinyin">拼音</span>
+          </button>
+
+          <button id="btn-autoturn" class="pill-toggle active" title="讀完本頁後自動翻到下一頁">
+            <span class="pill-dot"></span>
+            <span id="label-autoturn">自動翻頁</span>
+          </button>
+
+          <div class="speed-selector">
+            <span id="label-speed" class="speed-label">語速</span>
+            <select id="speed-select" aria-label="朗讀語速">
+              <option value="0.72">0.7x</option>
+              <option value="0.95" selected>1.0x</option>
+              <option value="1.2">1.2x</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Global Controls (Always Visible on Library & Reader) -->
+        <div class="script-toggle" role="group" aria-label="繁體簡體切換">
+          <button id="btn-tc" class="script-btn active" data-lang="tc">繁體</button>
+          <button id="btn-sc" class="script-btn" data-lang="sc">简体</button>
+        </div>
+
+        <button id="btn-vocab-book" class="vocab-book-btn">
+          <span>⭐</span>
+          <span id="label-saved-vocab">生詞本</span>
+          <span id="saved-count" class="saved-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== Library Bookshelf Home View ==================== -->
+    <section id="library-view" class="library-view" aria-label="漫畫圖書館書架">
+      <div class="library-hero">
+        <div class="library-hero-text">
+          <span class="hero-kicker" id="lib-kicker">✨ Epic! 風格課堂互動閱讀</span>
+          <h2 class="hero-heading" id="lib-heading">互動中文漫畫圖書館</h2>
+          <p class="hero-subtitle" id="lib-subtitle">選擇一本漫畫書，支援繁簡即時切換、標準普通話真人朗讀、生詞自動凸顯與學生開口朗讀評分！</p>
+        </div>
+        <div class="library-stats">
+          <div class="stat-pill"><strong id="stat-books">3</strong> <span id="label-stat-books">本漫畫書</span></div>
+          <div class="stat-pill"><strong id="stat-pages">10</strong> <span id="label-stat-pages">頁故事</span></div>
+          <div class="stat-pill star-stat">⭐ <strong id="lib-star-count">0</strong> <span id="label-stat-stars">朗讀星星</span></div>
+        </div>
+      </div>
+
+      <div id="bookshelf-grid" class="bookshelf-grid">
+        <!-- Dynamically rendered book cards -->
+      </div>
+    </section>
+
+    <!-- ==================== Reader Stage (Hidden when on Bookshelf) ==================== -->
+    <main id="reader-stage" class="reader-stage hidden">
+      <!-- Left: Comic Viewer Canvas -->
+      <section class="comic-stage" aria-label="漫畫閱讀區">
+        <button id="btn-prev-page" class="page-nav-btn prev" aria-label="上一頁" title="上一頁 (←)">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="comic-frame-wrapper">
+          <div id="comic-scroll-viewport" class="comic-scroll-viewport">
+            <div id="comic-frame" class="comic-frame">
+              <img id="comic-img" src="assets/tc/page1.jpg" alt="漫畫頁面" draggable="false" />
+              <!-- Interactive Bubble Hotspots Layer -->
+              <div id="hotspot-layer" class="hotspot-layer"></div>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-next-page" class="page-nav-btn next" aria-label="下一頁" title="下一頁 (→)">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Right: Epic! Read-to-Me Companion Panel -->
+      <aside class="companion-panel" aria-label="同步朗讀與生詞區">
+        <!-- Mode Switch Tabs: Keep Auto-Read + Add Inline Student Scoring (Never blocks comic!) -->
+        <div class="companion-mode-tabs" role="tablist">
+          <button type="button" id="tab-auto-read" class="mode-tab-btn active" role="tab" aria-selected="true">
+            <span>🔊</span>
+            <span id="label-tab-auto">自動朗讀</span>
+          </button>
+          <button type="button" id="tab-student-score" class="mode-tab-btn" role="tab" aria-selected="false">
+            <span>🎤</span>
+            <span id="label-tab-student">學生朗讀評分</span>
+            <span id="star-tally" class="star-tally-inline" title="本課獲得的朗讀星星">⭐ 0</span>
+          </button>
+        </div>
+
+        <!-- Live Read-Along Karaoke Card (Always visible in Auto-Read mode) -->
+        <div id="read-along-card" class="read-along-card">
+          <div class="card-header">
+            <div class="status-pill">
+              <span id="reading-indicator" class="pulse-dot"></span>
+              <span id="label-reading-now">正在朗讀</span>
+            </div>
+            <span id="speaker-badge" class="speaker-badge">旁白</span>
+          </div>
+
+          <!-- Prominent Auto-Read Controls right inside the card -->
+          <div class="card-play-bar">
+            <button type="button" id="btn-card-play" class="play-main-btn card-play-btn">
+              <span id="card-play-icon" class="play-icon">▶</span>
+              <span id="card-play-label">自動朗讀</span>
+            </button>
+            <button type="button" id="btn-card-stop" class="dock-icon-btn" title="停止朗讀" aria-label="停止朗讀">⏹</button>
+          </div>
+
+          <div id="karaoke-text" class="karaoke-text" aria-live="polite">
+            <!-- Dynamically rendered with word/char spans & highlighted vocab pills -->
+          </div>
+
+          <div class="segment-nav-row">
+            <button id="btn-prev-seg" class="seg-step-btn" title="上一句">⏮</button>
+            <div class="seg-progress-track">
+              <div id="seg-progress-fill" class="seg-progress-fill"></div>
+            </div>
+            <span id="seg-counter" class="seg-counter">1 / 9</span>
+            <button id="btn-next-seg" class="seg-step-btn" title="下一句">⏭</button>
+          </div>
+        </div>
+
+        <!-- Live Vocabulary Spotlight Card (Docked cleanly in right sidebar — NEVER covers the comic!) -->
+        <div id="vocab-spotlight" class="vocab-spotlight hidden" role="status" aria-live="polite">
+          <div class="spotlight-header-row">
+            <span class="spotlight-tag" id="spotlight-tag">✨ 生詞凸顯</span>
+            <span id="spotlight-pinyin" class="spotlight-pinyin"></span>
+          </div>
+          <div class="spotlight-word-row">
+            <span id="spotlight-word" class="spotlight-word"></span>
+          </div>
+          <p id="spotlight-meaning" class="spotlight-meaning"></p>
+        </div>
+
+        <!-- Inline Student Read-Aloud & Instant Scoring Panel (Side-by-side with comic, non-blocking!) -->
+        <div id="student-practice-panel" class="student-practice-panel hidden">
+          <div class="practice-panel-header">
+            <span id="practice-seg-badge" class="chapter-badge">第 1 頁 · 第 1 句</span>
+            <button type="button" id="btn-practice-demo" class="mini-demo-btn">
+              🔊 <span id="label-practice-demo">聽示範</span>
+            </button>
+          </div>
+
+          <div class="practice-target-box">
+            <div class="practice-target-label" id="label-practice-target">看著左側漫畫，大聲朗讀這句：</div>
+            <div id="practice-target-text" class="practice-target-text"></div>
+          </div>
+
+          <div class="practice-controls">
+            <button type="button" id="btn-practice-mic" class="practice-mic-btn">
+              <span id="mic-btn-icon">🎤</span>
+              <span id="mic-btn-label">開始錄音朗讀</span>
+            </button>
+            <button type="button" id="btn-practice-replay" class="dict-action-btn secondary hidden">
+              ▶ <span id="label-practice-replay">回放錄音</span>
+            </button>
+          </div>
+
+          <div id="practice-live-box" class="practice-live-box hidden">
+            <div class="live-label" id="label-practice-heard">🎙️ 辨識到的語音：</div>
+            <div id="practice-transcript" class="practice-transcript"></div>
+          </div>
+
+          <div id="practice-result" class="practice-result hidden">
+            <div class="result-top">
+              <div class="result-score-ring">
+                <span id="result-score-num">95</span>
+                <span class="score-unit">分</span>
+              </div>
+              <div class="result-summary">
+                <div id="result-stars" class="result-stars">⭐⭐⭐</div>
+                <p id="result-comment" class="result-comment"></p>
+              </div>
+            </div>
+
+            <div class="result-diff-section">
+              <div class="result-sublabel" id="label-result-diff">逐字反饋（綠＝正確，橘＝再練）：</div>
+              <div id="result-diff-chars" class="result-diff-chars"></div>
+            </div>
+
+            <div id="result-vocab-section" class="result-vocab-section hidden">
+              <div class="result-sublabel" id="label-result-vocab">本句生詞（點擊聽示範）：</div>
+              <div id="result-vocab-chips" class="result-vocab-chips"></div>
+            </div>
+
+            <div class="result-footer-actions">
+              <button type="button" id="btn-practice-retry" class="dict-action-btn secondary">🔁 <span id="label-practice-retry">再讀一次</span></button>
+              <button type="button" id="btn-practice-next" class="dict-action-btn primary">➡ <span id="label-practice-next">下一句</span></button>
+            </div>
+          </div>
+
+          <div id="practice-error-box" class="voice-status-box error hidden"></div>
+        </div>
+
+        <!-- Page Vocabulary Deck -->
+        <div class="vocab-deck-card">
+          <div class="deck-header">
+            <div>
+              <h2 id="vocab-panel-title" class="deck-title">本頁生詞</h2>
+              <p id="vocab-panel-hint" class="deck-hint">朗讀時自動凸顯 · 點擊查看釋義與發音</p>
+            </div>
+            <span id="vocab-count-badge" class="vocab-count-badge">8 詞</span>
+          </div>
+
+          <div id="vocab-list" class="vocab-list">
+            <!-- Dynamically rendered vocab cards -->
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Epic! Read-to-Me Player Bar -->
+    <footer id="player-dock" class="player-dock hidden">
+      <div class="dock-left">
+        <button id="btn-play-toggle" class="play-main-btn">
+          <span id="play-icon" class="play-icon">▶</span>
+          <span id="play-label">自動朗讀</span>
+        </button>
+        <button id="btn-stop" class="dock-icon-btn" title="停止朗讀" aria-label="停止朗讀">⏹</button>
+        <button id="btn-dock-practice" class="practice-dock-btn" title="學生開口朗讀並獲得即時反饋">
+          <span>🎤</span>
+          <span id="label-dock-practice">學生朗讀</span>
+        </button>
+      </div>
+
+      <div class="dock-center">
+        <div id="page-dots" class="page-dots" role="tablist" aria-label="頁碼導覽">
+          <!-- Page pills 1..5 -->
+        </div>
+        <span id="page-counter" class="page-counter">第 1 / 5 頁</span>
+      </div>
+
+      <div class="dock-right">
+        <span id="tts-notice" class="tts-notice hidden"></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Tap-to-Define Dictionary Modal (Epic! Word Lookup) -->
+  <div id="dict-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dict-word">
+    <div class="dict-card">
+      <button id="btn-close-dict" class="modal-close-btn" aria-label="關閉">✕</button>
+      <div class="dict-hero">
+        <div id="dict-word" class="dict-word">勤能補拙</div>
+        <div id="dict-pinyin" class="dict-pinyin">qín néng bǔ zhuō</div>
+      </div>
+
+      <div class="dict-actions">
+        <button id="btn-dict-speak" class="dict-action-btn primary">
+          🔊 <span id="label-pronounce">朗讀生詞</span>
+        </button>
+        <button id="btn-dict-save" class="dict-action-btn secondary">
+          ⭐ <span id="label-save-word">加入生詞本</span>
+        </button>
+      </div>
+
+      <div class="dict-section">
+        <div id="label-meaning" class="dict-section-title">釋義</div>
+        <p id="dict-meaning" class="dict-section-body"></p>
+      </div>
+
+      <div class="dict-section">
+        <div id="label-example" class="dict-section-title">例句</div>
+        <p id="dict-example" class="dict-section-body example"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ElevenLabs Voice Settings Modal -->
+  <div id="voice-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="voice-modal-title">
+    <div class="dict-card voice-card">
+      <button id="btn-close-voice" class="modal-close-btn" aria-label="關閉">✕</button>
+      <h2 id="voice-modal-title" class="saved-modal-title">🎙️ 朗讀語音設定 (ElevenLabs)</h2>
+
+      <div class="voice-field">
+        <label class="voice-label" id="label-tts-engine">語音引擎</label>
+        <div class="engine-switch">
+          <button type="button" id="btn-engine-browser" class="engine-btn active" data-engine="browser">瀏覽器內建語音</button>
+          <button type="button" id="btn-engine-elevenlabs" class="engine-btn" data-engine="elevenlabs">✨ ElevenLabs 真人語音</button>
+        </div>
+      </div>
+
+      <div id="elevenlabs-config" class="elevenlabs-config hidden">
+        <div class="voice-field">
+          <label class="voice-label" for="el-api-key" id="label-el-key">ElevenLabs API Key</label>
+          <div class="key-input-row">
+            <input type="password" id="el-api-key" class="voice-input" placeholder="sk_..." autocomplete="off" />
+            <button type="button" id="btn-load-voices" class="dict-action-btn primary small-btn">載入聲音</button>
+          </div>
+          <p class="voice-help" id="label-el-help">API Key 僅儲存在您的本機瀏覽器中，不會上傳至其他伺服器。</p>
+        </div>
+
+        <div class="voice-field">
+          <label class="voice-label" for="el-voice-select" id="label-el-voice">選擇聲音（支援您的自訂／複製聲音）</label>
+          <select id="el-voice-select" class="voice-select">
+            <option value="21m00Tcm4TlvDq8ikWAM">Rachel (預設示範，請先載入您的聲音)</option>
+          </select>
+        </div>
+
+        <div class="voice-field">
+          <label class="voice-label" for="el-model-select" id="label-el-model">語音模型</label>
+          <select id="el-model-select" class="voice-select">
+            <option value="eleven_v4" selected>Eleven v4（旗艦模型，表現力最佳，推薦）</option>
+            <option value="eleven_v4_turbo">Eleven v4 Turbo（低延遲極速朗讀）</option>
+            <option value="eleven_v3">Eleven v3（高表現力模型）</option>
+            <option value="eleven_multilingual_v2">Multilingual v2（經典多語模型）</option>
+            <option value="eleven_flash_v2_5">Flash v2.5（省額度極速）</option>
+          </select>
+        </div>
+
+        <div class="voice-status-box hidden" id="el-status-box"></div>
+
+        <div class="voice-actions">
+          <button type="button" id="btn-test-el" class="dict-action-btn secondary">🔊 <span id="label-test-el">試聽語音</span></button>
+          <button type="button" id="btn-save-el" class="dict-action-btn primary">💾 <span id="label-save-el">儲存並套用</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Vocabulary Book Modal -->
+  <div id="saved-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="dict-card saved-card">
+      <button id="btn-close-saved" class="modal-close-btn" aria-label="關閉">✕</button>
+      <h2 id="saved-modal-title" class="saved-modal-title">⭐ 生詞本</h2>
+      <div id="saved-modal-list" class="saved-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Completion Celebration Modal -->
+  <div id="finish-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="dict-card finish-card">
+      <div class="finish-trophy">🏆</div>
+      <h2 id="finish-title" class="finish-title">🎉 恭喜讀完《勤能補拙》！</h2>
+      <p id="finish-desc" class="finish-desc">你已經完成了全部 5 頁的朗讀與生詞學習！</p>
+      <div class="finish-actions">
+        <button id="btn-read-again" class="dict-action-btn secondary">🔁 <span id="label-read-again">再讀一次</span></button>
+        <button id="btn-finish-library" class="dict-action-btn primary">📚 <span id="label-finish-library">回書架看下一本</span></button>
+        <button id="btn-finish-vocab" class="dict-action-btn secondary">⭐ <span id="label-review-vocab">複習生詞本</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=12"></script>
+  <script src="books-extra.js?v=12"></script>
+  <script src="app.js?v=12"></script>
+</body>
+</html>
