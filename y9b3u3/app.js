@@ -1168,7 +1168,66 @@
     step();
   }
 
+  function playPreGeneratedAudio(audioKey, text, sessionId, onFinishNext = true) {
+    const startTimes = (typeof AUDIO_MANIFEST !== 'undefined' && AUDIO_MANIFEST[audioKey]) || [];
+    const hasAlignment = Array.isArray(startTimes) && startTimes.length > 0;
+    const audio = new Audio(`audio/${audioKey}.mp3`);
+    audio.playbackRate = state.rate;
+    state.currentAudio = audio;
+    el.ttsNotice.classList.add('hidden');
+
+    function syncLoop() {
+      if (sessionId !== state.playSessionId || !state.isPlaying || state.isPaused || !state.currentAudio) return;
+      const t = audio.currentTime;
+      if (hasAlignment) {
+        let charIdx = 0;
+        for (let i = 0; i < startTimes.length; i += 1) {
+          if (t >= startTimes[i]) charIdx = i;
+          else break;
+        }
+        highlightCharPosition(Math.min(charIdx, text.length - 1));
+      } else if (audio.duration > 0) {
+        const ratio = Math.min(1, t / audio.duration);
+        highlightCharPosition(Math.floor(ratio * text.length));
+      }
+      state.audioRafId = requestAnimationFrame(syncLoop);
+    }
+
+    audio.onplay = () => {
+      if (sessionId !== state.playSessionId) return;
+      if (onFinishNext) state.audioRafId = requestAnimationFrame(syncLoop);
+    };
+
+    audio.onended = () => {
+      if (sessionId !== state.playSessionId) return;
+      clearSyncTimer();
+      if (onFinishNext) {
+        highlightCharPosition(text.length);
+        if (state.isPlaying && !state.isPaused) {
+          state.syncTimer = setTimeout(() => advanceAfterSegment(sessionId), 420);
+        }
+      }
+    };
+
+    audio.onerror = () => {
+      if (sessionId !== state.playSessionId) return;
+      if (state.ttsEngine === 'elevenlabs' && state.elApiKey) {
+        speakWithElevenLabs(text, sessionId);
+      } else {
+        speakWithBrowserTTS(text, sessionId);
+      }
+    };
+
+    audio.play().catch(() => {
+      if (sessionId === state.playSessionId) {
+        speakWithBrowserTTS(text, sessionId);
+      }
+    });
+  }
+
   function speakCurrentSegment() {
+    const book = getBook();
+    const page = getPage();
     const seg = getSegment();
     const text = seg[state.lang];
     const sessionId = ++state.playSessionId;
@@ -1178,6 +1237,14 @@
     renderSegment();
     highlightCharPosition(0);
 
+    // 1. Prefer pre-generated ElevenLabs v4 + Xinghe MP3 + exact timestamps (works everywhere incl. GitHub Pages!)
+    const audioKey = `${book.id}_p${page.id}_s${state.segmentIndex}`;
+    if (typeof AUDIO_MANIFEST !== 'undefined' && Object.prototype.hasOwnProperty.call(AUDIO_MANIFEST, audioKey)) {
+      playPreGeneratedAudio(audioKey, text, sessionId, true);
+      return;
+    }
+
+    // 2. Otherwise use live ElevenLabs API if configured locally
     if (state.ttsEngine === 'elevenlabs' && state.elApiKey) {
       speakWithElevenLabs(text, sessionId);
       return;
@@ -1311,7 +1378,33 @@
     updatePlayButtonUI();
   }
 
-  async function speakSingleWord(wordText) {
+  async function speakSingleWord(wordText, explicitAudioKey = null) {
+    // 1. Prefer pre-generated ElevenLabs v4 + Xinghe MP3 clip if available
+    let preKey = explicitAudioKey;
+    if (!preKey && typeof AUDIO_MANIFEST !== 'undefined') {
+      const allVocab = getAllVocabMap();
+      for (const v of allVocab.values()) {
+        if (v.tc === wordText || v.sc === wordText) {
+          if (Object.prototype.hasOwnProperty.call(AUDIO_MANIFEST, `vocab_${v.id}`)) {
+            preKey = `vocab_${v.id}`;
+            break;
+          }
+        }
+      }
+    }
+    if (preKey && typeof AUDIO_MANIFEST !== 'undefined' && Object.prototype.hasOwnProperty.call(AUDIO_MANIFEST, preKey)) {
+      try {
+        if (state.currentAudio) state.currentAudio.pause();
+        const audio = new Audio(`audio/${preKey}.mp3`);
+        audio.playbackRate = Math.max(0.8, state.rate);
+        state.currentAudio = audio;
+        await audio.play();
+        return;
+      } catch (_) {
+        // Fall through to live TTS
+      }
+    }
+
     if (state.ttsEngine === 'elevenlabs' && state.elApiKey) {
       try {
         if (state.currentAudio) state.currentAudio.pause();
@@ -2039,8 +2132,11 @@
     });
 
     el.btnPracticeDemo.addEventListener('click', () => {
+      const book = getBook();
+      const page = getPage();
       const seg = getSegment();
-      speakSingleWord(seg[state.lang]);
+      const segKey = `${book.id}_p${page.id}_s${state.segmentIndex}`;
+      speakSingleWord(seg[state.lang], segKey);
     });
 
     el.btnPracticeMic.addEventListener('click', () => {
