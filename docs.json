@@ -608,6 +608,23 @@
         "主題探討"
       ],
       "date": "2026-07"
+    },
+    {
+      "cat": "MYP 中文",
+      "zh": "勤能補拙｜證據閱讀闖關",
+      "en": "Qin Neng Bu Zhu · Evidence Reading Quest",
+      "desc": "把《勤能補拙》原文放在遊戲右側，學生每找出一個課文證據就前進一步；支援繁簡切換、楷體大字、ElevenLabs v4 Xinghe 朗讀，以及問題朗讀。",
+      "tags": [
+        "Y9",
+        "閱讀理解",
+        "證據閱讀",
+        "繁簡切換",
+        "ElevenLabs v4",
+        "互動遊戲"
+      ],
+      "date": "2026-12",
+      "abs": "https://teacherqq.github.io/teaching/y9b3u3/game1/%E5%8B%A4%E8%83%BD%E8%A3%9C%E6%8B%99_%E7%B9%81%E7%B0%A1%E6%9C%97%E8%AE%80%E7%89%885.html",
+      "cover": "covers/cover-y9b3u3-game1.png"
     }
   ]
 }
