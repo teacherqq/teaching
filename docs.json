@@ -9,6 +9,24 @@
   ],
   "docs": [
     {
+      "slug": "personal/tiechu-mozhen",
+      "cat": "MYP 中文",
+      "zh": "鐵杵可以磨成針嗎？｜教師介紹動畫",
+      "en": "The Riverside Needle Workshop · Y9",
+      "desc": "九年級閱讀遊戲《河畔製針坊》。跟著學生比較兩種製針方法，想一想為甚麼同樣努力，成果卻不同。",
+      "tags": [
+        "Y9",
+        "MYP Y9",
+        "Y9B3U3",
+        "閱讀理解",
+        "教師介紹動畫",
+        "鐵杵磨成針",
+        "河畔製針坊"
+      ],
+      "date": "2026-12",
+      "cover": "personal/tiechu-mozhen/cover.jpg"
+    },
+    {
       "slug": "y9b3u3",
       "cat": "MYP 中文",
       "zh": "互動中文漫畫圖書館｜勤能補拙・鐵杵磨針・兩小兒辯日",
