@@ -657,6 +657,23 @@
       "date": "2026-12",
       "abs": "https://teacherqq.github.io/teaching/y9b3u3/game1/%E5%8B%A4%E8%83%BD%E8%A3%9C%E6%8B%99_%E7%B9%81%E7%B0%A1%E6%9C%97%E8%AE%80%E7%89%885.html",
       "cover": "covers/cover-y9b3u3-game1.png"
+    },
+    {
+      "slug": "personal/qineng-buzhu",
+      "cat": "MYP 中文",
+      "zh": "勤能補拙｜教師介紹動畫",
+      "en": "Qin Neng Bu Zhu · Teacher Introduction Animation",
+      "desc": "用 71 秒動畫介紹 Y9 閱讀闖關遊戲：學生從「他養金魚」回到課文證據，找對「每天雙眼盯著……」後，小書童前進一步。",
+      "tags": [
+        "Y9",
+        "教師介紹",
+        "閱讀理解",
+        "原文尋證",
+        "ElevenLabs v4"
+      ],
+      "date": "2026-12",
+      "abs": "https://teacherqq.github.io/teaching/personal/qineng-buzhu/",
+      "cover": "personal/qineng-buzhu/cover.jpg"
     }
   ]
 }
