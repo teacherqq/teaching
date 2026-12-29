@@ -150,6 +150,36 @@
     {
       "slug": "",
       "cat": "Olivia",
+      "zh": "Maths 2B 互動練習簿",
+      "en": "My Pals Are Here! Maths 2B Interactive",
+      "desc": "2B 原版書頁搬上 iPad：完整 Workbook（203 頁）與 Pupil's Book 單頁版（146 頁），預設滑動縮放、點鉛筆手寫、全螢幕與 74 頁自動批改。",
+      "tags": [
+        "數學",
+        "Year 2",
+        "iPad",
+        "自動批改"
+      ],
+      "date": "2026-12",
+      "abs": "https://teacherqq.github.io/olivia/maths-2b/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "Maths 3A 互動練習簿",
+      "en": "My Pals Are Here! Maths 3A Interactive",
+      "desc": "3A 原版書頁搬上 iPad：完整 Workbook（185 頁、1,779 個自動偵測填空框）與 Pupil's Book 單頁版（154 頁），支援 Apple Pencil 手寫、滑動縮放與全螢幕。",
+      "tags": [
+        "數學",
+        "Year 3",
+        "iPad",
+        "手寫"
+      ],
+      "date": "2026-12",
+      "abs": "https://teacherqq.github.io/olivia/maths-3a/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
       "zh": "單元二聽寫｜亡羊補牢・守株待兔",
       "en": "Unit 2 Dictation · Fables",
       "desc": "兩篇寓言的聽寫練習，聽音頻寫字、看筆順。",
