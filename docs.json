@@ -150,6 +150,77 @@
     {
       "slug": "",
       "cat": "Olivia",
+      "zh": "MAP Grade 3 在線互動題庫",
+      "en": "MAP Grade 3 Interactive Quiz & Adaptive Mock",
+      "desc": "完整三年級 MAP 題庫（140 套、1,615 題：數學 588 / 語言運用 606 / 閱讀 421），含 81 張配圖、大字楷體排版、英語朗讀、真實 MAP 自適應模考（防亂猜提醒、暫停續考）與錯題分析。",
+      "tags": [
+        "MAP",
+        "Year 3",
+        "自適應模考",
+        "錯題分析"
+      ],
+      "date": "2026-12",
+      "abs": "https://teacherqq.github.io/olivia/map-grade3/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "三年級中文 單元二",
+      "en": "Grade 3 Chinese · Unit 2",
+      "desc": "單元二學習重點：詞語朗讀、筆順動畫與練習。",
+      "tags": [
+        "Year 3",
+        "詞語",
+        "筆順"
+      ],
+      "date": "2026-11",
+      "abs": "https://teacherqq.github.io/olivia/grade3-chinese-unit2/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "單元二聽寫｜半途而廢",
+      "en": "Unit 2 Dictation · Halfway",
+      "desc": "成語寓言《半途而廢》的聽寫練習，聽音頻寫字、即時檢查。",
+      "tags": [
+        "Year 3",
+        "聽寫",
+        "寓言"
+      ],
+      "date": "2026-12",
+      "abs": "https://teacherqq.github.io/olivia/dictation-halfway/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "單元二聽寫｜守株待兔",
+      "en": "Unit 2 Dictation · Shouzhu Daitu",
+      "desc": "成語寓言《守株待兔》的聽寫練習，聽音頻寫字、即時檢查。",
+      "tags": [
+        "Year 3",
+        "聽寫",
+        "寓言"
+      ],
+      "date": "2026-11",
+      "abs": "https://teacherqq.github.io/olivia/dictation-shouzhu/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
+      "zh": "Olivia 聽寫練習",
+      "en": "Olivia's Dictation",
+      "desc": "語文詞語聽寫練習入口，點擊聽發音並核對字形。",
+      "tags": [
+        "Year 3",
+        "聽寫",
+        "發音"
+      ],
+      "date": "2026-11",
+      "abs": "https://teacherqq.github.io/olivia/dictation/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
       "zh": "Maths 2B 互動練習簿",
       "en": "My Pals Are Here! Maths 2B Interactive",
       "desc": "2B 原版書頁搬上 iPad：完整 Workbook（203 頁）與 Pupil's Book 單頁版（146 頁），預設滑動縮放、點鉛筆手寫、全螢幕與 74 頁自動批改。",
