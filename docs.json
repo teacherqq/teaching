@@ -165,6 +165,21 @@
     {
       "slug": "",
       "cat": "Olivia",
+      "zh": "MAP 官方詞彙圖文閃卡（1,983 詞）",
+      "en": "MAP Growth Vocabulary Flashcards (1,983 Words)",
+      "desc": "完整去重收錄 MAP 官方數學與閱讀詞彙 + K–G12 高頻詞共 1,983 詞，全部配備實圖、雙語例句、大字楷體排版、ElevenLabs eleven_v4 (Ava) 原版美式發音、全寬／全屏模式與 4 大趣味闖關（含智慧干擾項例句填空）。",
+      "tags": [
+        "MAP",
+        "詞彙閃卡",
+        "ElevenLabs",
+        "趣味闖關"
+      ],
+      "date": "2027-01",
+      "abs": "https://teacherqq.github.io/olivia/map-vocab/"
+    },
+    {
+      "slug": "",
+      "cat": "Olivia",
       "zh": "三年級中文 單元二",
       "en": "Grade 3 Chinese · Unit 2",
       "desc": "單元二學習重點：詞語朗讀、筆順動畫與練習。",
